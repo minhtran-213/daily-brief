@@ -241,47 +241,61 @@ def render_issue(issue: dict, all_dates: list) -> str:
     }}
     .is-hidden {{ display: none !important; }}
 
-    /* Slide-over Reader Drawer */
+    /* Large Centered Reader Modal */
     .drawer-backdrop {{
       position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
       opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
     }}
     .drawer-backdrop.is-open {{ opacity: 1; pointer-events: auto; }}
     .drawer {{
-      position: fixed; top: 0; right: 0; height: 100%; width: min(560px, 100vw);
-      background: var(--surface); border-left: 1px solid var(--border);
-      transform: translateX(100%); transition: transform .22s cubic-bezier(.22,1,.36,1);
-      z-index: 50; display: flex; flex-direction: column;
-      box-shadow: -12px 0 36px rgba(0,0,0,.18);
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
     }}
-    .drawer.is-open {{ transform: translateX(0); }}
+    .drawer.is-open {{
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }}
     .drawer-head {{
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 14px 20px; border-bottom: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
     }}
     .drawer-close {{
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-weight: 600;
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
     }}
-    .drawer-body {{ padding: 22px 24px 32px; overflow-y: auto; flex: 1; }}
+    .drawer-body {{ padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }}
     .drawer-title {{
-      font-family: 'Newsreader', Georgia, serif; font-size: 25px; line-height: 1.28; margin: 0 0 14px;
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
     }}
-    .drawer-block {{ margin-bottom: 20px; }}
+    .drawer-block {{ margin-bottom: 24px; }}
     .drawer-label {{
       font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 6px;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
     }}
-    .drawer-tldr {{ margin: 0; font-size: 15px; color: var(--text); }}
-    .drawer-list {{ margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }}
+    .drawer-tldr {{ margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }}
+    .drawer-list {{ margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }}
     .drawer-why {{
-      background: var(--surface-2); border-left: 3px solid var(--drawer-accent, var(--brand));
-      padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 14px; margin: 0;
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
     }}
     .drawer-actions {{
-      display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 24px;
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
       border-top: 1px solid var(--border); background: var(--surface);
+    }}
+    @media (max-width: 640px) {{
+      .drawer {{ width: 96vw; height: 92vh; border-radius: 10px; }}
+      .drawer-head, .drawer-actions {{ padding: 12px 16px; }}
+      .drawer-body {{ padding: 20px 18px 28px; }}
+      .drawer-title {{ font-size: 24px; }}
     }}
     .btn-primary, .btn-secondary {{
       border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
