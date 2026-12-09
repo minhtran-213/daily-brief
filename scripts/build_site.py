@@ -408,6 +408,14 @@ def render_issue(issue: dict, all_dates: list) -> str:
       sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
     }}));
 
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {{
+      archiveSelect.addEventListener('change', () => {{
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${{v}}.html`;
+      }});
+    }}
+
     const searchBox = document.getElementById('searchBox');
     searchBox.addEventListener('input', () => {{
       const q = searchBox.value.trim().toLowerCase();

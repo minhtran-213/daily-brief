@@ -231,7 +231,8 @@
       </a>
       <div class="tools">
         <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
-        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-08" selected>2026-12-08</option></select>
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-09" >2026-12-09</option>
+<option value="2026-12-08" selected>2026-12-08</option></select>
         <button class="theme-btn" id="themeBtn" type="button">Dark</button>
       </div>
     </div>
@@ -530,6 +531,14 @@
       const f = p.dataset.filter;
       sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
     }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
 
     const searchBox = document.getElementById('searchBox');
     searchBox.addEventListener('input', () => {

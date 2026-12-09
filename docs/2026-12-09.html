@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-09</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Large Centered Reader Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .drawer.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
+    }
+    .drawer-block { margin-bottom: 24px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
+    }
+    .drawer-tldr { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .drawer { width: 96vw; height: 92vh; border-radius: 10px; }
+      .drawer-head, .drawer-actions { padding: 12px 16px; }
+      .drawer-body { padding: 20px 18px 28px; }
+      .drawer-title { font-size: 24px; }
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-09 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Thứ Tư, 09/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-09" selected>2026-12-09</option>
+<option value="2026-12-08" >2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI, Agents &amp; Robotics</button>
+<button class="pill" data-filter="security" style="--dot:#b45309"><span class="pill-dot"></span>Security &amp; AppSec</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>Microsoft tung bản vá Patch Tuesday tháng 12/2026 kỷ lục: xử lý hơn 1.500 lỗ hổng cùng 4 zero-day (trong đó có Exchange Zero-Day).</li>
+<li>An ninh mạng nóng với loạt vụ tấn công mới: hacker dùng LLM đánh cắp auth secrets trên hệ thống Apereo CAS và mã độc macOS mới (LawfulRAT) viết bằng Rust ẩn mình sau màn hình ảo.</li>
+<li>Google DeepMind ra mắt Gemini Decisions API xử lý 1.000 câu hỏi phân loại/chấm điểm trong vài mili-giây; hãng robot hình người AgiBot (Trung Quốc) đặt mục tiêu thương mại hóa trong 2 năm.</li>
+<li>Thị trường Crypto: GameStop bán sạch toàn bộ vị thế 500 triệu USD Bitcoin chịu lỗ; Strategy cảnh báo nâng cấp chống lượng tử cho Bitcoin có thể kéo dài tới giữa 2027.</li>
+<li>BĐS TP.HCM: Giá căn hộ lõi trung tâm ghi nhận nhịp giảm mạnh về quanh 102 triệu/m2, trong khi 4 dự án tại Thủ Thiêm được cấp phép bán cho người nước ngoài.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="security" data-article-id="cover-ms-patch" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">Security &amp; AppSec</span>
+        <span class="mono-tag">MUST-READ · ZERO-DAY</span>
+        <span class="mono-tag">Krebs / BleepingComputer</span>
+      </div>
+      <h1 class="cover-title">Microsoft vá kỷ lục 1.541 lỗ hổng trong Patch Tuesday tháng 12, cảnh báo 4 Zero-Day</h1>
+      <p class="cover-summary">Đợt cập nhật bảo mật tháng 12/2026 của Microsoft ghi nhận quy mô lớn kỷ lục với 1.541 lỗ hổng trên Windows và phần mềm liên quan, trong đó có 4 lỗ hổng zero-day (nổi bật là lỗ hổng trên Microsoft Exchange đang bị khai thác hoặc có nguy cơ cao).</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Lỗ hổng Exchange và Windows Server luôn nằm trong nhóm bị nhóm ransomware khai thác nhanh nhất sau khi bản vá được công bố.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">3 tin</span>
+          </div>
+          <p class="section-angle">Cloudflare tiếp tục đẩy mạnh công cụ cho developer (cf CLI 1.0 GA), còn bản đồ hạ tầng Internet cho thấy Big Tech đã vượt quân đội Mỹ về sở hữu IPv4.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-cf-cli" data-search="cloudflare cli (cf) 1.0 chính thức phát hành bản ổn định (ga) cloudflare chính thức đưa công cụ dòng lệnh cf lên phiên bản 1.0 ga, giúp quản lý dns, workers, r2 và cấu hình hạ tầng trực tiếp từ terminal hoặc ci/cd pipeline gọn hơn. cloudflare changelog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DEVOPS</span>
+                <span class="story-source">Cloudflare Changelog</span>
+              </div>
+              <h3 class="story-title">Cloudflare CLI (cf) 1.0 chính thức phát hành bản ổn định (GA)</h3>
+              <p class="story-summary">Cloudflare chính thức đưa công cụ dòng lệnh cf lên phiên bản 1.0 GA, giúp quản lý DNS, Workers, R2 và cấu hình hạ tầng trực tiếp từ terminal hoặc CI/CD pipeline gọn hơn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-ipv4" data-search="amazon, microsoft và google hiện nắm nhiều địa chỉ ipv4 hơn cả quân đội mỹ báo cáo state of the internet 2026 của ipinfo cho thấy 3 ông lớn cloud aws, azure và gcp đã gom lượng không gian địa chỉ ipv4 vượt qua cả bộ quốc phòng mỹ. ipinfo / hn" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">INFRA</span>
+                <span class="story-source">IPinfo / HN</span>
+              </div>
+              <h3 class="story-title">Amazon, Microsoft và Google hiện nắm nhiều địa chỉ IPv4 hơn cả quân đội Mỹ</h3>
+              <p class="story-summary">Báo cáo State of the Internet 2026 của IPinfo cho thấy 3 ông lớn cloud AWS, Azure và GCP đã gom lượng không gian địa chỉ IPv4 vượt qua cả Bộ Quốc phòng Mỹ.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-rustc-tpde" data-search="tăng tốc trình biên dịch rustc bằng backend tpde bài viết kỹ thuật sâu phân tích cách tích hợp tpde (một compiler backend tối ưu tốc độ sinh mã) giúp rút ngắn đáng kể thời gian biên dịch của rust trong chế độ dev. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">COMPILERS</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">Tăng tốc trình biên dịch rustc bằng backend TPDE</h3>
+              <p class="story-summary">Bài viết kỹ thuật sâu phân tích cách tích hợp TPDE (một compiler backend tối ưu tốc độ sinh mã) giúp rút ngắn đáng kể thời gian biên dịch của Rust trong chế độ dev.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI, Agents &amp; Robotics</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">AI chuyển mạnh sang tốc độ thực thi (Gemini Decisions API, Codex phòng thủ) song song với cuộc đua thương mại hóa robot hình người (AgiBot).</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-agibot" data-search="hãng robot hình người agibot (trung quốc) nhắm thương mại hóa trong 2 năm tới agibot tiết lộ đang dồn tới 70% doanh thu vào r&amp;d để đưa robot hình người tích hợp ai từ phòng lab ra triển khai thương mại thực tế trong vòng 2 năm. tech in asia" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">ROBOTICS</span>
+                <span class="story-source">Tech in Asia</span>
+              </div>
+              <h3 class="story-title">Hãng robot hình người AgiBot (Trung Quốc) nhắm thương mại hóa trong 2 năm tới</h3>
+              <p class="story-summary">AgiBot tiết lộ đang dồn tới 70% doanh thu vào R&amp;D để đưa robot hình người tích hợp AI từ phòng lab ra triển khai thương mại thực tế trong vòng 2 năm.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-gemini-decisions" data-search="google deepmind tung gemini decisions api: trả lời 1.000 câu hỏi trong vài mili-giây google deepmind phát hành gemini decisions api, cho phép đánh giá đồng thời tới 1.000 câu hỏi đúng/sai, chọn phương án hoặc chấm điểm trên dữ liệu đa phương thức mà không cần sinh văn bản dài. infoq" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">API · MUST-READ</span>
+                <span class="story-source">InfoQ</span>
+              </div>
+              <h3 class="story-title">Google DeepMind tung Gemini Decisions API: trả lời 1.000 câu hỏi trong vài mili-giây</h3>
+              <p class="story-summary">Google DeepMind phát hành Gemini Decisions API, cho phép đánh giá đồng thời tới 1.000 câu hỏi đúng/sai, chọn phương án hoặc chấm điểm trên dữ liệu đa phương thức mà không cần sinh văn bản dài.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-openai-vuln" data-search="openai dùng codex mở rộng quy mô phản ứng với lỗ hổng bảo mật nghiêm trọng openai chia sẻ cách triển khai codex để tự động đánh giá mức độ ảnh hưởng của lỗ hổng trên nhiều sản phẩm phần mềm, phối hợp vá lỗi và kiểm thử phòng thủ. openai news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AGENTS</span>
+                <span class="story-source">OpenAI News</span>
+              </div>
+              <h3 class="story-title">OpenAI dùng Codex mở rộng quy mô phản ứng với lỗ hổng bảo mật nghiêm trọng</h3>
+              <p class="story-summary">OpenAI chia sẻ cách triển khai Codex để tự động đánh giá mức độ ảnh hưởng của lỗ hổng trên nhiều sản phẩm phần mềm, phối hợp vá lỗi và kiểm thử phòng thủ.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-drone-dc" data-search="nga tìm cách bảo vệ trung tâm dữ liệu trước các đợt tấn công bằng drone sau khi 5 trung tâm dữ liệu tại 5 khu vực bị drone tập kích làm gián đoạn vận hành, bài toán phòng thủ vật lý cho hạ tầng cloud/ai đang trở thành chủ đề nóng. ieee spectrum robotics" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">ROBOTICS · INFRA</span>
+                <span class="story-source">IEEE Spectrum Robotics</span>
+              </div>
+              <h3 class="story-title">Nga tìm cách bảo vệ trung tâm dữ liệu trước các đợt tấn công bằng drone</h3>
+              <p class="story-summary">Sau khi 5 trung tâm dữ liệu tại 5 khu vực bị drone tập kích làm gián đoạn vận hành, bài toán phòng thủ vật lý cho hạ tầng cloud/AI đang trở thành chủ đề nóng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="security" style="--accent:#b45309">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Security &amp; AppSec</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">AI bắt đầu xuất hiện rõ ở cả 2 phía tấn công (đánh cắp auth secrets Apereo CAS) lẫn kiểm soát phòng thủ (Anthropic chặn phá mã ECC).</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="sec-apereo" data-search="hacker dùng ai đánh cắp auth secrets trong loạt vụ tấn công apereo cas một nhóm tấn công sử dụng framework hỗ trợ bởi llm đã xâm nhập 3 tổ chức chạy hệ thống xác thực tập trung apereo cas (nền tảng java phổ biến) để đánh cắp khóa xác thực. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">APPSEC · JAVA</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Hacker dùng AI đánh cắp auth secrets trong loạt vụ tấn công Apereo CAS</h3>
+              <p class="story-summary">Một nhóm tấn công sử dụng framework hỗ trợ bởi LLM đã xâm nhập 3 tổ chức chạy hệ thống xác thực tập trung Apereo CAS (nền tảng Java phổ biến) để đánh cắp khóa xác thực.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-macos-rat" data-search="mã độc macos mới (lawfulrat) viết bằng rust ẩn điều khiển từ xa sau màn hình ảo biến thể info-stealer mới mang tên lawfulrat viết bằng rust giả mạo thành phần hệ thống trên macos, tạo màn hình ảo để kẻ tấn công thao tác ngầm mà người dùng không thấy. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MACOS</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Mã độc macOS mới (LawfulRAT) viết bằng Rust ẩn điều khiển từ xa sau màn hình ảo</h3>
+              <p class="story-summary">Biến thể info-stealer mới mang tên LawfulRAT viết bằng Rust giả mạo thành phần hệ thống trên macOS, tạo màn hình ảo để kẻ tấn công thao tác ngầm mà người dùng không thấy.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-anthropic-ecc" data-search="anthropic chặn hành vi dùng claude phá mã hóa giữa lo ngại về lỗ hổng ecc anthropic cập nhật chính sách sử dụng và bổ sung hàng rào kỹ thuật cấm dùng claude để phát triển phương pháp mới tấn công các chuẩn mã hóa phổ biến như ecc. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTOGRAPHY</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Anthropic chặn hành vi dùng Claude phá mã hóa giữa lo ngại về lỗ hổng ECC</h3>
+              <p class="story-summary">Anthropic cập nhật chính sách sử dụng và bổ sung hàng rào kỹ thuật cấm dùng Claude để phát triển phương pháp mới tấn công các chuẩn mã hóa phổ biến như ECC.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-supply-chain" data-search="tấn công chuỗi cung ứng extendthemes tạo tài khoản admin giả trên wordpress kẻ tấn công đầu độc luồng thông báo của 8 plugin wordpress thuộc extendthemes để chèn mã độc và tự tạo tài khoản quản trị viên ẩn. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SUPPLY CHAIN</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Tấn công chuỗi cung ứng ExtendThemes tạo tài khoản admin giả trên WordPress</h3>
+              <p class="story-summary">Kẻ tấn công đầu độc luồng thông báo của 8 plugin WordPress thuộc ExtendThemes để chèn mã độc và tự tạo tài khoản quản trị viên ẩn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Tâm lý thị trường crypto rung lắc mạnh (GameStop cắt lỗ 500 triệu USD BTC) ngay trước thềm quyết định lãi suất của Fed.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-gme-btc" data-search="gamestop bán sạch toàn bộ vị thế 500 triệu usd bitcoin, chấp nhận cắt lỗ trong báo cáo kết quả quý 3/2026, gamestop xác nhận đã thoái toàn bộ lượng bitcoin trị giá 500 triệu usd và ghi nhận lỗ, chấm dứt canh bạc treasury crypto. gamestop ir / hn" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · MUST-READ</span>
+                <span class="story-source">GameStop IR / HN</span>
+              </div>
+              <h3 class="story-title">GameStop bán sạch toàn bộ vị thế 500 triệu USD Bitcoin, chấp nhận cắt lỗ</h3>
+              <p class="story-summary">Trong báo cáo kết quả quý 3/2026, GameStop xác nhận đã thoái toàn bộ lượng Bitcoin trị giá 500 triệu USD và ghi nhận lỗ, chấm dứt canh bạc treasury crypto.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-btc-quantum" data-search="strategy: nâng cấp chống máy tính lượng tử cho bitcoin có thể kéo dài tới giữa 2027 ceo strategy trao đổi với mizuho rằng dù cộng đồng có thể chốt giải pháp kỹ thuật trong vài tuần, quá trình chuyển đổi sàn giao dịch, ví và xử lý lượng coin &#x27;ngủ đông&#x27; có thể mất tới giữa năm 2027. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Strategy: Nâng cấp chống máy tính lượng tử cho Bitcoin có thể kéo dài tới giữa 2027</h3>
+              <p class="story-summary">CEO Strategy trao đổi với Mizuho rằng dù cộng đồng có thể chốt giải pháp kỹ thuật trong vài tuần, quá trình chuyển đổi sàn giao dịch, ví và xử lý lượng coin &#x27;ngủ đông&#x27; có thể mất tới giữa năm 2027.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-trump-fed" data-search="tổng thống trump gây sức ép đòi mức lãi suất thấp nhất thế giới trước giờ fed họp ngay trước thời điểm fed công bố quyết định lãi suất, ông trump tiếp tục công khai yêu cầu đưa lãi suất mỹ về mức thấp nhất, đẩy căng thẳng chính sách tiền tệ lên cao. cnbc economy" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MACRO</span>
+                <span class="story-source">CNBC Economy</span>
+              </div>
+              <h3 class="story-title">Tổng thống Trump gây sức ép đòi mức lãi suất thấp nhất thế giới trước giờ Fed họp</h3>
+              <p class="story-summary">Ngay trước thời điểm Fed công bố quyết định lãi suất, ông Trump tiếp tục công khai yêu cầu đưa lãi suất Mỹ về mức thấp nhất, đẩy căng thẳng chính sách tiền tệ lên cao.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-circle-usdc" data-search="circle thắng kiện vụ công ty y tế đòi lại 1 triệu usd usdc gửi nhầm địa chỉ tòa án bác yêu cầu buộc circle thu hồi 1 triệu usdc bị gửi nhầm do lỗi gõ sai địa chỉ ví ethereum, củng cố tiền lệ pháp lý về tính bất khả đảo ngược của giao dịch on-chain. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">STABLECOIN</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Circle thắng kiện vụ công ty y tế đòi lại 1 triệu USD USDC gửi nhầm địa chỉ</h3>
+              <p class="story-summary">Tòa án bác yêu cầu buộc Circle thu hồi 1 triệu USDC bị gửi nhầm do lỗi gõ sai địa chỉ ví Ethereum, củng cố tiền lệ pháp lý về tính bất khả đảo ngược của giao dịch on-chain.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Thị trường BĐS TP.HCM xuất hiện tín hiệu điều chỉnh giá ở khu vực lõi và đẩy mạnh định hướng về nhu cầu ở thực.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-hcm-price" data-search="giá căn hộ khu vực lõi trung tâm tp.hcm giảm mạnh về khoảng 102 triệu đồng/m2 số liệu thị trường ghi nhận mặt bằng giá căn hộ tại khu vực lõi trung tâm tp.hcm lùi về quanh mức 102 triệu đồng/m2 (giảm 39% so với quý trước) cùng đà hạ nhiệt ở phân khúc nhà liền thổ. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TP.HCM · MUST-READ</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Giá căn hộ khu vực lõi trung tâm TP.HCM giảm mạnh về khoảng 102 triệu đồng/m2</h3>
+              <p class="story-summary">Số liệu thị trường ghi nhận mặt bằng giá căn hộ tại khu vực lõi trung tâm TP.HCM lùi về quanh mức 102 triệu đồng/m2 (giảm 39% so với quý trước) cùng đà hạ nhiệt ở phân khúc nhà liền thổ.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-hcm-real-demand" data-search="thị trường bđs tp.hcm chịu áp lực sức mua, buộc phải xoay trục về nhu cầu ở thực sức mua và tổng cầu suy giảm khiến nhiều doanh nghiệp bđs tại tp.hcm buộc phải cơ cấu lại giỏ hàng, ưu tiên sản phẩm phù hợp khả năng chi trả của người mua ở thực. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TP.HCM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Thị trường BĐS TP.HCM chịu áp lực sức mua, buộc phải xoay trục về nhu cầu ở thực</h3>
+              <p class="story-summary">Sức mua và tổng cầu suy giảm khiến nhiều doanh nghiệp BĐS tại TP.HCM buộc phải cơ cấu lại giỏ hàng, ưu tiên sản phẩm phù hợp khả năng chi trả của người mua ở thực.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-legal-unlock" data-search="luật đất đai sửa đổi kỳ vọng mở lối cho hàng nghìn dự án &#x27;mắc kẹt&#x27; pháp lý các quy định mới trong luật đất đai sửa đổi được giới chuyên gia kỳ vọng sẽ tháo gỡ điểm nghẽn định giá đất và thủ tục đầu tư, khơi thông nguồn cung cho hàng nghìn dự án tồn đọng. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CHÍNH SÁCH</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Luật Đất đai sửa đổi kỳ vọng mở lối cho hàng nghìn dự án &#x27;mắc kẹt&#x27; pháp lý</h3>
+              <p class="story-summary">Các quy định mới trong Luật Đất đai sửa đổi được giới chuyên gia kỳ vọng sẽ tháo gỡ điểm nghẽn định giá đất và thủ tục đầu tư, khơi thông nguồn cung cho hàng nghìn dự án tồn đọng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-thuthiem" data-search="4 dự án tại thủ thiêm được tp.hcm cấp phép bán nhà cho người nước ngoài tp.hcm vừa công bố danh sách 4 dự án tại khu đô thị mới thủ thiêm đủ điều kiện pháp lý để bán cho tổ chức và cá nhân nước ngoài. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">THỦ THIÊM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">4 dự án tại Thủ Thiêm được TP.HCM cấp phép bán nhà cho người nước ngoài</h3>
+              <p class="story-summary">TP.HCM vừa công bố danh sách 4 dự án tại khu đô thị mới Thủ Thiêm đủ điều kiện pháp lý để bán cho tổ chức và cá nhân nước ngoài.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-ms-patch": {"title": "Microsoft vá kỷ lục 1.541 lỗ hổng trong Patch Tuesday tháng 12, cảnh báo 4 Zero-Day", "topic_name": "Security & AppSec", "tag": "MUST-READ · ZERO-DAY", "source": "Krebs / BleepingComputer", "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/", "summary": "Đợt cập nhật bảo mật tháng 12/2026 của Microsoft ghi nhận quy mô lớn kỷ lục với 1.541 lỗ hổng trên Windows và phần mềm liên quan, trong đó có 4 lỗ hổng zero-day (nổi bật là lỗ hổng trên Microsoft Exchange đang bị khai thác hoặc có nguy cơ cao).", "takeaways": ["1.541 lỗ hổng được vá trong một đợt — mức cao nhất từ trước tới nay của Patch Tuesday.", "Bao gồm 4 lỗ hổng zero-day nghiêm trọng, đặc biệt là lỗ hổng trên máy chủ Exchange cần ưu tiên vá ngay.", "Doanh nghiệp vận hành hạ tầng Windows Server / Exchange nên lập lịch rollout bản vá khẩn cấp thay vì chờ chu kỳ cuối tháng."], "why": "Lỗ hổng Exchange và Windows Server luôn nằm trong nhóm bị nhóm ransomware khai thác nhanh nhất sau khi bản vá được công bố.", "color": "#c83714"}, "eng-cf-cli": {"title": "Cloudflare CLI (cf) 1.0 chính thức phát hành bản ổn định (GA)", "topic_name": "Engineering & DevOps", "tag": "DEVOPS", "source": "Cloudflare Changelog", "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/", "summary": "Cloudflare chính thức đưa công cụ dòng lệnh cf lên phiên bản 1.0 GA, giúp quản lý DNS, Workers, R2 và cấu hình hạ tầng trực tiếp từ terminal hoặc CI/CD pipeline gọn hơn.", "takeaways": ["Thống nhất thao tác quản trị nhiều dịch vụ Cloudflare trong một CLI chính thức ổn định.", "Hữu ích cho kịch bản tự động hóa CI/CD và quản trị hạ tầng không cần bấm tay trên dashboard."], "why": "Đáng thêm vào bộ công cụ DevOps nếu BigBoss dùng Cloudflare cho domain, tunnel hoặc storage.", "color": "#1d4ed8"}, "eng-ipv4": {"title": "Amazon, Microsoft và Google hiện nắm nhiều địa chỉ IPv4 hơn cả quân đội Mỹ", "topic_name": "Engineering & DevOps", "tag": "INFRA", "source": "IPinfo / HN", "url": "https://ipinfo.io/blog/state-of-the-internet-2026", "summary": "Báo cáo State of the Internet 2026 của IPinfo cho thấy 3 ông lớn cloud AWS, Azure và GCP đã gom lượng không gian địa chỉ IPv4 vượt qua cả Bộ Quốc phòng Mỹ.", "takeaways": ["Tập trung hóa hạ tầng cloud khiến tài nguyên IPv4 ngày càng đắt đỏ và tập trung vào tay hyperscalers.", "Đẩy nhanh áp lực chuyển dịch sang IPv6 hoặc kiến trúc private networking/NAT tối ưu chi phí IP public."], "why": "Bức tranh thực tế giải thích vì sao phí IPv4 public trên cloud ngày càng tăng.", "color": "#1d4ed8"}, "eng-rustc-tpde": {"title": "Tăng tốc trình biên dịch rustc bằng backend TPDE", "topic_name": "Engineering & DevOps", "tag": "COMPILERS", "source": "Lobsters", "url": "https://technop.org/blog/tpde/", "summary": "Bài viết kỹ thuật sâu phân tích cách tích hợp TPDE (một compiler backend tối ưu tốc độ sinh mã) giúp rút ngắn đáng kể thời gian biên dịch của Rust trong chế độ dev.", "takeaways": ["Thời gian compile luôn là điểm nghẽn lớn nhất của Rust so với Go hoặc Java.", "TPDE đánh đổi một phần tối ưu runtime để đổi lấy tốc độ sinh mã máy cực nhanh khi phát triển."], "why": "Góc nhìn hay về compiler engineering và trade-off giữa tốc độ build và hiệu năng thực thi.", "color": "#1d4ed8"}, "ai-agibot": {"title": "Hãng robot hình người AgiBot (Trung Quốc) nhắm thương mại hóa trong 2 năm tới", "topic_name": "AI, Agents & Robotics", "tag": "ROBOTICS", "source": "Tech in Asia", "url": "https://www.techinasia.com/news/chinas-agibot-eyes-commercialization-2-years", "summary": "AgiBot tiết lộ đang dồn tới 70% doanh thu vào R&D để đưa robot hình người tích hợp AI từ phòng lab ra triển khai thương mại thực tế trong vòng 2 năm.", "takeaways": ["Tỷ lệ tái đầu tư R&D lên tới 70% doanh thu cho thấy mức độ khốc liệt của cuộc đua Physical AI.", "Trọng tâm thương mại hóa giai đoạn đầu là nhà máy, kho vận và tác vụ lặp lại có cấu trúc."], "why": "Tín hiệu rõ ràng cho thấy mảng Robotics AI đang rút ngắn khoảng cách từ demo sang sản phẩm thương mại.", "color": "#7c3aed"}, "ai-gemini-decisions": {"title": "Google DeepMind tung Gemini Decisions API: trả lời 1.000 câu hỏi trong vài mili-giây", "topic_name": "AI, Agents & Robotics", "tag": "API · MUST-READ", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/gemini-decisions-api/", "summary": "Google DeepMind phát hành Gemini Decisions API, cho phép đánh giá đồng thời tới 1.000 câu hỏi đúng/sai, chọn phương án hoặc chấm điểm trên dữ liệu đa phương thức mà không cần sinh văn bản dài.", "takeaways": ["Bỏ qua bước sinh token văn bản giúp giảm độ trễ xuống mức mili-giây và cắt mạnh chi phí.", "Cực kỳ phù hợp cho bài toán kiểm duyệt nội dung, định tuyến (routing), lọc tin và đánh giá rủi ro thời gian thực."], "why": "Áp dụng trực tiếp được cho các hệ thống backend/fintech cần phân loại nhanh hoặc chính pipeline lọc tin Daily Brief.", "color": "#7c3aed"}, "ai-openai-vuln": {"title": "OpenAI dùng Codex mở rộng quy mô phản ứng với lỗ hổng bảo mật nghiêm trọng", "topic_name": "AI, Agents & Robotics", "tag": "AGENTS", "source": "OpenAI News", "url": "https://openai.com/index/vulnerability-response-with-ai", "summary": "OpenAI chia sẻ cách triển khai Codex để tự động đánh giá mức độ ảnh hưởng của lỗ hổng trên nhiều sản phẩm phần mềm, phối hợp vá lỗi và kiểm thử phòng thủ.", "takeaways": ["Dùng AI agent rà soát codebase quy mô lớn khi có CVE mới giúp rút ngắn thời gian khoanh vùng từ nhiều ngày xuống vài giờ.", "Kết hợp tự động sinh test kiểm chứng bản vá trước khi đưa lên production."], "why": "Minh họa rõ cách biến AI coding agent thành trợ lý DevSecOps thực chiến.", "color": "#7c3aed"}, "ai-drone-dc": {"title": "Nga tìm cách bảo vệ trung tâm dữ liệu trước các đợt tấn công bằng drone", "topic_name": "AI, Agents & Robotics", "tag": "ROBOTICS · INFRA", "source": "IEEE Spectrum Robotics", "url": "https://spectrum.ieee.org/russian-data-centers-drone-attacks", "summary": "Sau khi 5 trung tâm dữ liệu tại 5 khu vực bị drone tập kích làm gián đoạn vận hành, bài toán phòng thủ vật lý cho hạ tầng cloud/AI đang trở thành chủ đề nóng.", "takeaways": ["Drone tự hành giá rẻ tạo ra rủi ro vật lý mới cho các cụm data center vốn chỉ quen phòng thủ mạng.", "Thúc đẩy nhu cầu về hệ thống phát hiện và đánh chặn drone tự động cho hạ tầng trọng yếu."], "why": "Góc nhìn mới về giao điểm giữa robotics tự hành và an toàn hạ tầng công nghệ.", "color": "#7c3aed"}, "sec-apereo": {"title": "Hacker dùng AI đánh cắp auth secrets trong loạt vụ tấn công Apereo CAS", "topic_name": "Security & AppSec", "tag": "APPSEC · JAVA", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/", "summary": "Một nhóm tấn công sử dụng framework hỗ trợ bởi LLM đã xâm nhập 3 tổ chức chạy hệ thống xác thực tập trung Apereo CAS (nền tảng Java phổ biến) để đánh cắp khóa xác thực.", "takeaways": ["Kẻ tấn công dùng LLM tự động hóa khâu dò tìm cấu hình yếu và trích xuất auth secrets.", "Hệ thống SSO/Central Authentication là mục tiêu giá trị cao vì một khi lộ khóa sẽ mở cửa vào toàn bộ ứng dụng nội bộ."], "why": "Cảnh báo sát sườn cho kỹ sư backend Java/Fintech: phải xoay vòng khóa ký token định kỳ và siết cấu hình SSO.", "color": "#b45309"}, "sec-macos-rat": {"title": "Mã độc macOS mới (LawfulRAT) viết bằng Rust ẩn điều khiển từ xa sau màn hình ảo", "topic_name": "Security & AppSec", "tag": "MACOS", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/", "summary": "Biến thể info-stealer mới mang tên LawfulRAT viết bằng Rust giả mạo thành phần hệ thống trên macOS, tạo màn hình ảo để kẻ tấn công thao tác ngầm mà người dùng không thấy.", "takeaways": ["Viết bằng Rust giúp mã độc khó bị phân tích ngược và qua mặt nhiều bộ quét truyền thống.", "Lợi dụng virtual display trên macOS để thao tác trình duyệt/ví/ứng dụng ngay trên máy nạn nhân mà không lộ trên màn hình chính."], "why": "BigBoss đang dùng MacBook — tuyệt đối tránh cài tool/crack không rõ nguồn và kiểm tra kỹ quyền Screen Recording / Accessibility.", "color": "#b45309"}, "sec-anthropic-ecc": {"title": "Anthropic chặn hành vi dùng Claude phá mã hóa giữa lo ngại về lỗ hổng ECC", "topic_name": "Security & AppSec", "tag": "CRYPTOGRAPHY", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/", "summary": "Anthropic cập nhật chính sách sử dụng và bổ sung hàng rào kỹ thuật cấm dùng Claude để phát triển phương pháp mới tấn công các chuẩn mã hóa phổ biến như ECC.", "takeaways": ["Phản ánh lo ngại thực tế rằng các mô hình AI suy luận mạnh có thể tăng tốc việc tìm điểm yếu toán học trong mật mã học.", "Cộng đồng nghiên cứu bảo mật đang tranh luận gay gắt giữa việc kiểm soát rủi ro và quyền nghiên cứu phòng thủ."], "why": "Liên quan trực tiếp tới tương lai của chữ ký số, ngân hàng và bảo mật ví crypto.", "color": "#b45309"}, "sec-supply-chain": {"title": "Tấn công chuỗi cung ứng ExtendThemes tạo tài khoản admin giả trên WordPress", "topic_name": "Security & AppSec", "tag": "SUPPLY CHAIN", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/", "summary": "Kẻ tấn công đầu độc luồng thông báo của 8 plugin WordPress thuộc ExtendThemes để chèn mã độc và tự tạo tài khoản quản trị viên ẩn.", "takeaways": ["Minh chứng cho kiểu tấn công gián tiếp qua cơ chế update/notification feed của bên thứ 3.", "Nhắc nhở nguyên tắc kiểm soát chặt dependency và quyền ghi của các thành phần mở rộng."], "why": "Bài học kinh điển về supply-chain security áp dụng chung cho mọi hệ thống web.", "color": "#b45309"}, "fin-gme-btc": {"title": "GameStop bán sạch toàn bộ vị thế 500 triệu USD Bitcoin, chấp nhận cắt lỗ", "topic_name": "Fintech & Markets", "tag": "CRYPTO · MUST-READ", "source": "GameStop IR / HN", "url": "https://investor.gamestop.com/news-releases/news-details/2026/GameStop-Discloses-Third-Quarter-2026-Results/default.aspx", "summary": "Trong báo cáo kết quả quý 3/2026, GameStop xác nhận đã thoái toàn bộ lượng Bitcoin trị giá 500 triệu USD và ghi nhận lỗ, chấm dứt canh bạc treasury crypto.", "takeaways": ["Áp lực biến động giá và báo cáo tài chính buộc doanh nghiệp đại chúng phải cắt lỗ mạnh tay.", "Tạo thêm lực ép tâm lý ngắn hạn lên nhóm cổ phiếu và doanh nghiệp đang ôm Bitcoin làm tài sản dự trữ."], "why": "Sự kiện lớn tác động trực tiếp tới thanh khoản và tâm lý thị trường crypto ngắn hạn.", "color": "#047857"}, "fin-btc-quantum": {"title": "Strategy: Nâng cấp chống máy tính lượng tử cho Bitcoin có thể kéo dài tới giữa 2027", "topic_name": "Fintech & Markets", "tag": "CRYPTO", "source": "The Block", "url": "https://www.theblock.co/news/markets/2026-12-08-strategy-bitcoin-quantum-upgrade-migration-2027-mizuho-451618", "summary": "CEO Strategy trao đổi với Mizuho rằng dù cộng đồng có thể chốt giải pháp kỹ thuật trong vài tuần, quá trình chuyển đổi sàn giao dịch, ví và xử lý lượng coin 'ngủ đông' có thể mất tới giữa năm 2027.", "takeaways": ["Bài toán khó nhất không phải thuật toán hậu lượng tử mà là phối hợp migration toàn hệ sinh thái.", "Các địa chỉ Bitcoin cũ không hoạt động (dormant coins) là thách thức lớn về quản trị mạng lưới."], "why": "Chủ đề nền tảng quan trọng cho nhà đầu tư crypto dài hạn.", "color": "#047857"}, "fin-trump-fed": {"title": "Tổng thống Trump gây sức ép đòi mức lãi suất thấp nhất thế giới trước giờ Fed họp", "topic_name": "Fintech & Markets", "tag": "MACRO", "source": "CNBC Economy", "url": "https://www.cnbc.com/2026/12/09/trump-fed-rate-decision-policy.html", "summary": "Ngay trước thời điểm Fed công bố quyết định lãi suất, ông Trump tiếp tục công khai yêu cầu đưa lãi suất Mỹ về mức thấp nhất, đẩy căng thẳng chính sách tiền tệ lên cao.", "takeaways": ["Thị trường tài chính thường giật mạnh hai chiều khi kỳ vọng chính trị va chạm với dữ liệu lạm phát thực tế của Fed.", "Biến động tỷ giá USD và lợi suất trái phiếu Mỹ sẽ kéo theo rung lắc ở cả chứng khoán lẫn crypto."], "why": "Cần lưu ý khung giờ công bố lãi suất Fed để tránh rủi ro quét thanh khoản cho bot trading.", "color": "#047857"}, "fin-circle-usdc": {"title": "Circle thắng kiện vụ công ty y tế đòi lại 1 triệu USD USDC gửi nhầm địa chỉ", "topic_name": "Fintech & Markets", "tag": "STABLECOIN", "source": "The Block", "url": "https://www.theblock.co/news/business/2026-12-08-circle-defeats-medtech-companys-bid-recover-1-million-usdc-lost-to-typo-451619", "summary": "Tòa án bác yêu cầu buộc Circle thu hồi 1 triệu USDC bị gửi nhầm do lỗi gõ sai địa chỉ ví Ethereum, củng cố tiền lệ pháp lý về tính bất khả đảo ngược của giao dịch on-chain.", "takeaways": ["Dù USDC có cơ chế đóng băng, đơn vị phát hành không có nghĩa vụ mặc định phải hoàn tiền cho lỗi thao tác của người dùng.", "Nhấn mạnh tầm quan trọng của whitelist địa chỉ và quy trình chuyển thử (test transaction)."], "why": "Bài học vận hành bắt buộc nếu BigBoss thao tác chuyển tiền/stablecoin hoặc viết bot giao dịch on-chain.", "color": "#047857"}, "vn-hcm-price": {"title": "Giá căn hộ khu vực lõi trung tâm TP.HCM giảm mạnh về khoảng 102 triệu đồng/m2", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TP.HCM · MUST-READ", "source": "CafeF BĐS", "url": "https://cafef.vn/gia-can-ho-nha-lien-tho-giam-manh-18826120906495268.chn", "summary": "Số liệu thị trường ghi nhận mặt bằng giá căn hộ tại khu vực lõi trung tâm TP.HCM lùi về quanh mức 102 triệu đồng/m2 (giảm 39% so với quý trước) cùng đà hạ nhiệt ở phân khúc nhà liền thổ.", "takeaways": ["Mức giảm phản ánh sự điều chỉnh cơ cấu sản phẩm mở bán mới và áp lực thanh khoản thực tế.", "Tạo dư địa đàm phán tốt hơn cho người mua ở thực có sẵn dòng tiền."], "why": "Dữ liệu trực tiếp cho kế hoạch theo dõi mặt bằng giá và chọn thời điểm mua nhà tại Sài Gòn của BigBoss.", "color": "#c83714"}, "vn-hcm-real-demand": {"title": "Thị trường BĐS TP.HCM chịu áp lực sức mua, buộc phải xoay trục về nhu cầu ở thực", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TP.HCM", "source": "CafeF BĐS", "url": "https://cafef.vn/huong-thi-truong-bat-dong-san-ve-nhu-cau-thuc-188261209065121281.chn", "summary": "Sức mua và tổng cầu suy giảm khiến nhiều doanh nghiệp BĐS tại TP.HCM buộc phải cơ cấu lại giỏ hàng, ưu tiên sản phẩm phù hợp khả năng chi trả của người mua ở thực.", "takeaways": ["Phân khúc đầu cơ giá cao chững thanh khoản, dòng tiền thật tập trung vào căn hộ vừa túi tiền có pháp lý sạch.", "Chủ đầu tư phải tung chính sách giãn tiến độ và hỗ trợ lãi suất cạnh tranh hơn để bán được hàng."], "why": "Bối cảnh thị trường đang dần nghiêng lợi thế về phía người mua ở thực.", "color": "#c83714"}, "vn-legal-unlock": {"title": "Luật Đất đai sửa đổi kỳ vọng mở lối cho hàng nghìn dự án 'mắc kẹt' pháp lý", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "CHÍNH SÁCH", "source": "CafeF BĐS", "url": "https://cafef.vn/quy-dinh-moi-mo-loi-cho-hang-nghin-du-an-mac-ket-188261209064554092.chn", "summary": "Các quy định mới trong Luật Đất đai sửa đổi được giới chuyên gia kỳ vọng sẽ tháo gỡ điểm nghẽn định giá đất và thủ tục đầu tư, khơi thông nguồn cung cho hàng nghìn dự án tồn đọng.", "takeaways": ["Nếu nguồn cung dự án cũ được gỡ vướng ra hàng trở lại, áp lực khan hiếm căn hộ tại TP.HCM sẽ hạ nhiệt.", "Giúp tăng lựa chọn có pháp lý rõ ràng cho người mua trong 1–2 năm tới."], "why": "Yếu tố nguồn cung vĩ mô quan trọng quyết định xu hướng giá nhà TP.HCM trung hạn.", "color": "#c83714"}, "vn-thuthiem": {"title": "4 dự án tại Thủ Thiêm được TP.HCM cấp phép bán nhà cho người nước ngoài", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "THỦ THIÊM", "source": "CafeF BĐS", "url": "https://cafef.vn/4-du-an-o-thu-thiem-duoc-ban-nha-cho-nguoi-nuoc-ngoai-188261209064454975.chn", "summary": "TP.HCM vừa công bố danh sách 4 dự án tại khu đô thị mới Thủ Thiêm đủ điều kiện pháp lý để bán cho tổ chức và cá nhân nước ngoài.", "takeaways": ["Việc được cấp phép bán cho người nước ngoài đồng nghĩa các dự án này đã vượt qua vòng rà soát pháp lý và an ninh quốc phòng.", "Hỗ trợ thanh khoản cho phân khúc cao cấp khu Đông TP.HCM."], "why": "Tín hiệu cập nhật về tiến độ pháp lý tại khu vực Thủ Thiêm.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>
