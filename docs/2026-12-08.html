@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-08</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Slide-over Reader Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; height: 100%; width: min(560px, 100vw);
+      background: var(--surface); border-left: 1px solid var(--border);
+      transform: translateX(100%); transition: transform .22s cubic-bezier(.22,1,.36,1);
+      z-index: 50; display: flex; flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0,0,0,.18);
+    }
+    .drawer.is-open { transform: translateX(0); }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 20px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 22px 24px 32px; overflow-y: auto; flex: 1; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 25px; line-height: 1.28; margin: 0 0 14px;
+    }
+    .drawer-block { margin-bottom: 20px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 6px;
+    }
+    .drawer-tldr { margin: 0; font-size: 15px; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 3px solid var(--drawer-accent, var(--brand));
+      padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 14px; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 14px 24px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-08 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Thứ Ba, 08/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-08" selected>2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI &amp; Agents</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>HashiCorp xác nhận hệ thống CI bị xâm nhập (HCSEC-2026-64) — đội ngũ DevOps dùng Terraform/Vault cần kiểm tra ngay khuyến nghị xoay vòng secrets.</li>
+<li>Amazon tung mô hình open-weight agentic 1.1T tham số mang tên Ergo, tăng nhiệt cuộc đua AI agent mã nguồn mở.</li>
+<li>Khảo sát CNBC cảnh báo Fed có thể còn một đợt tăng lãi suất nữa vào mùa xuân do áp lực lạm phát; Bitcoin chịu sức ép với khoản lỗ giấy 177 tỷ USD trước thềm cuộc họp Fed.</li>
+<li>Trong nước: Tín dụng toàn hệ thống cuối tháng 11 đạt 14,4% (sát trần 15%), còn Luật Đất đai 2026 siết chặt quy định ghi tên sổ đỏ và xử lý đất bỏ hoang.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="engineering" data-article-id="cover-hashicorp" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">Engineering &amp; DevOps</span>
+        <span class="mono-tag">MUST-READ · SECURITY</span>
+        <span class="mono-tag">HashiCorp / HN</span>
+      </div>
+      <h1 class="cover-title">HashiCorp xác nhận hệ thống CI bị xâm nhập (HCSEC-2026-64)</h1>
+      <p class="cover-summary">HashiCorp vừa phát thông báo bảo mật khẩn cấp liên quan đến sự cố xâm nhập vào hệ thống CI nội bộ. Do hệ sinh thái Terraform, Vault và Consul được dùng rất rộng trong hạ tầng production, các kỹ sư DevOps cần theo dõi sát phạm vi ảnh hưởng và kiểm tra quy trình xác thực artifact/secret.</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Chuỗi cung ứng CI/CD luôn là điểm yếu chí mạng — đội ngũ DevOps cần rà soát lại các phiên bản Terraform/Vault/Consul đang chạy trên production và kiểm tra log truy cập bất thường.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">3 tin</span>
+          </div>
+          <p class="section-angle">Điểm nóng hôm nay xoay quanh bảo mật hạ tầng (HashiCorp) và tối ưu vận hành/chi phí cloud (Cloudflare R2, Honeycomb).</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-r2" data-search="cloudflare công bố cập nhật biểu giá r2 cho năm 2027 cloudflare vừa đăng tải lộ trình điều chỉnh giá dịch vụ lưu trữ đối tượng r2 áp dụng từ năm 2027. đội ngũ đang dùng r2 làm storage thay s3 cần đọc kỹ để tính lại bài toán chi phí egress và operations. cloudflare changelog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CLOUD</span>
+                <span class="story-source">Cloudflare Changelog</span>
+              </div>
+              <h3 class="story-title">Cloudflare công bố cập nhật biểu giá R2 cho năm 2027</h3>
+              <p class="story-summary">Cloudflare vừa đăng tải lộ trình điều chỉnh giá dịch vụ lưu trữ đối tượng R2 áp dụng từ năm 2027. Đội ngũ đang dùng R2 làm storage thay S3 cần đọc kỹ để tính lại bài toán chi phí egress và operations.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-honeycomb" data-search="honeycomb mổ xẻ sự cố sập luồng ingestion báo cáo sự cố chi tiết về tình trạng gián đoạn luồng nhận dữ liệu telemetry của honeycomb. một case study đáng đọc cho anh em làm backend/distributed systems về cơ chế backpressure và phục hồi sự cố. honeycomb / lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">POSTMORTEM</span>
+                <span class="story-source">Honeycomb / Lobsters</span>
+              </div>
+              <h3 class="story-title">Honeycomb mổ xẻ sự cố sập luồng Ingestion</h3>
+              <p class="story-summary">Báo cáo sự cố chi tiết về tình trạng gián đoạn luồng nhận dữ liệu telemetry của Honeycomb. Một case study đáng đọc cho anh em làm backend/distributed systems về cơ chế backpressure và phục hồi sự cố.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-openai-perf" data-search="openai xây &#x27;performance factory&#x27; dùng ai agent tự tối ưu tốc độ chatgpt openai giới thiệu hệ thống performance engineering tự động dùng các codex agent để tự phát hiện, điều tra và đề xuất bản vá cho các điểm nghẽn hiệu năng trước khi ảnh hưởng người dùng. infoq" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">ARCHITECTURE</span>
+                <span class="story-source">InfoQ</span>
+              </div>
+              <h3 class="story-title">OpenAI xây &#x27;Performance Factory&#x27; dùng AI agent tự tối ưu tốc độ ChatGPT</h3>
+              <p class="story-summary">OpenAI giới thiệu hệ thống performance engineering tự động dùng các Codex agent để tự phát hiện, điều tra và đề xuất bản vá cho các điểm nghẽn hiệu năng trước khi ảnh hưởng người dùng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI &amp; Agents</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Xu hướng open-weight cho tác vụ agent tiếp tục tăng tốc với bước đi mới từ Amazon.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-ergo" data-search="amazon ra mắt ergo: mô hình open-weight 1.1t tham số chuyên cho agent amazon vừa công bố ergo, mô hình mixture-of-experts (moe) 1.1 nghìn tỷ tham số mở trọng số, tập trung mạnh vào khả năng suy luận và thực thi tác vụ dạng agent. infoq" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MUST-READ</span>
+                <span class="story-source">InfoQ</span>
+              </div>
+              <h3 class="story-title">Amazon ra mắt Ergo: mô hình open-weight 1.1T tham số chuyên cho Agent</h3>
+              <p class="story-summary">Amazon vừa công bố Ergo, mô hình Mixture-of-Experts (MoE) 1.1 nghìn tỷ tham số mở trọng số, tập trung mạnh vào khả năng suy luận và thực thi tác vụ dạng agent.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-millennium" data-search="quỹ đầu tư millennium mở rộng hợp tác triển khai chatgpt và codex với openai quỹ phòng hộ hàng đầu millennium ký thỏa thuận nhiều năm mở rộng quyền dùng chatgpt và codex, đồng thời làm việc trực tiếp với kỹ sư openai để đưa ai vào quy trình phân tích tài chính. openai news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">ENTERPRISE</span>
+                <span class="story-source">OpenAI News</span>
+              </div>
+              <h3 class="story-title">Quỹ đầu tư Millennium mở rộng hợp tác triển khai ChatGPT và Codex với OpenAI</h3>
+              <p class="story-summary">Quỹ phòng hộ hàng đầu Millennium ký thỏa thuận nhiều năm mở rộng quyền dùng ChatGPT và Codex, đồng thời làm việc trực tiếp với kỹ sư OpenAI để đưa AI vào quy trình phân tích tài chính.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-cohere" data-search="cohere tung dòng mô hình nhận diện giọng nói transcribe 2 (có bản nano) cohere phát hành bộ mô hình speech-to-text transcribe 2 gồm bản tiêu chuẩn và bản nano nhẹ hơn; simon willison đã dựng sẵn bản demo chạy live transcription ngay trên trình duyệt. simon willison" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TOOLS</span>
+                <span class="story-source">Simon Willison</span>
+              </div>
+              <h3 class="story-title">Cohere tung dòng mô hình nhận diện giọng nói Transcribe 2 (có bản Nano)</h3>
+              <p class="story-summary">Cohere phát hành bộ mô hình speech-to-text Transcribe 2 gồm bản tiêu chuẩn và bản Nano nhẹ hơn; Simon Willison đã dựng sẵn bản demo chạy live transcription ngay trên trình duyệt.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-hf-pq" data-search="hugging face bật chuẩn ssh hậu lượng tử (post-quantum ssh) trên hub hugging face chính thức hỗ trợ thuật toán trao đổi khóa hậu lượng tử cho kết nối ssh trên nền tảng hub nhằm bảo vệ kho model và dataset dài hạn. hugging face blog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SECURITY</span>
+                <span class="story-source">Hugging Face Blog</span>
+              </div>
+              <h3 class="story-title">Hugging Face bật chuẩn SSH hậu lượng tử (Post-quantum SSH) trên Hub</h3>
+              <p class="story-summary">Hugging Face chính thức hỗ trợ thuật toán trao đổi khóa hậu lượng tử cho kết nối SSH trên nền tảng Hub nhằm bảo vệ kho model và dataset dài hạn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Tâm điểm thị trường dồn vào lộ trình lãi suất của Fed; dòng tiền tổ chức vẫn âm thầm mở rộng hạ tầng crypto và stablecoin.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-fed" data-search="khảo sát fed: nỗi lo lạm phát có thể buộc fed tăng lãi suất thêm lần nữa vào mùa xuân phần lớn chuyên gia trong khảo sát của cnbc nhận định áp lực lạm phát tại mỹ đang lan rộng ngoài nhóm năng lượng, tạo sức ép lên chủ tịch fed kevin warsh sau đợt tăng tháng 12. cnbc economy" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MACRO</span>
+                <span class="story-source">CNBC Economy</span>
+              </div>
+              <h3 class="story-title">Khảo sát Fed: Nỗi lo lạm phát có thể buộc Fed tăng lãi suất thêm lần nữa vào mùa xuân</h3>
+              <p class="story-summary">Phần lớn chuyên gia trong khảo sát của CNBC nhận định áp lực lạm phát tại Mỹ đang lan rộng ngoài nhóm năng lượng, tạo sức ép lên Chủ tịch Fed Kevin Warsh sau đợt tăng tháng 12.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-btc" data-search="giới phân tích chia rẽ về bitcoin khi lỗ giấy chạm kỷ lục 177 tỷ usd trước thềm họp fed dữ liệu glassnode cho thấy tổng khoản lỗ chưa thực hiện của người nắm giữ bitcoin đã lên mức kỷ lục 177 tỷ usd, khiến thị trường giằng co mạnh giữa kỳ vọng sóng cuối năm và rủi ro điều chỉnh sâu. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Giới phân tích chia rẽ về Bitcoin khi lỗ giấy chạm kỷ lục 177 tỷ USD trước thềm họp Fed</h3>
+              <p class="story-summary">Dữ liệu Glassnode cho thấy tổng khoản lỗ chưa thực hiện của người nắm giữ Bitcoin đã lên mức kỷ lục 177 tỷ USD, khiến thị trường giằng co mạnh giữa kỳ vọng sóng cuối năm và rủi ro điều chỉnh sâu.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-ubs" data-search="ubs bắt tay galaxy giúp khách hàng giàu tại mỹ chuyển crypto sang spot etp ngân hàng ubs hợp tác với galaxy cho phép nhóm khách hàng quản lý tài sản tại mỹ chuyển đổi tài sản crypto trực tiếp sang chứng chỉ quỹ spot etp theo khung tuân thủ. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">INSTITUTIONAL</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">UBS bắt tay Galaxy giúp khách hàng giàu tại Mỹ chuyển crypto sang Spot ETP</h3>
+              <p class="story-summary">Ngân hàng UBS hợp tác với Galaxy cho phép nhóm khách hàng quản lý tài sản tại Mỹ chuyển đổi tài sản crypto trực tiếp sang chứng chỉ quỹ Spot ETP theo khung tuân thủ.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-stablecoin" data-search="stablecoin đang âm thầm đi vào hạ tầng thanh toán xuyên biên giới nhiều ngân hàng và đơn vị thanh toán quốc tế đang tích hợp stablecoin ở lớp backend để giảm phí và rút ngắn thời gian chuyển tiền xuyên biên giới mà người dùng cuối không cần biết. fintech news sg" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PAYMENTS</span>
+                <span class="story-source">Fintech News SG</span>
+              </div>
+              <h3 class="story-title">Stablecoin đang âm thầm đi vào hạ tầng thanh toán xuyên biên giới</h3>
+              <p class="story-summary">Nhiều ngân hàng và đơn vị thanh toán quốc tế đang tích hợp stablecoin ở lớp backend để giảm phí và rút ngắn thời gian chuyển tiền xuyên biên giới mà người dùng cuối không cần biết.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Luật Đất đai 2026 siết pháp lý sổ đỏ và đất bỏ hoang, trong khi tín dụng cuối năm đã áp sát mục tiêu 15%.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-credit" data-search="tín dụng cuối năm tăng 14,4%, áp sát mục tiêu 15% của cả năm tính đến cuối tháng 11/2026, tăng trưởng tín dụng toàn hệ thống đạt 14,4% với dòng vốn tiếp tục được định hướng ưu tiên cho sản xuất kinh doanh — yếu tố đáng theo dõi với mặt bằng lãi suất vay mua nhà dịp cuối năm. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">NGÂN HÀNG</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">Tín dụng cuối năm tăng 14,4%, áp sát mục tiêu 15% của cả năm</h3>
+              <p class="story-summary">Tính đến cuối tháng 11/2026, tăng trưởng tín dụng toàn hệ thống đạt 14,4% với dòng vốn tiếp tục được định hướng ưu tiên cho sản xuất kinh doanh — yếu tố đáng theo dõi với mặt bằng lãi suất vay mua nhà dịp cuối năm.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-sodo" data-search="quy định mới về ghi tên vợ chồng trên sổ đỏ theo luật đất đai 2026 luật đất đai 2026 chuẩn hóa yêu cầu ghi tên vợ chồng trên giấy chứng nhận quyền sử dụng đất nhằm bảo vệ quyền lợi pháp lý khi giao dịch, chuyển nhượng bất động sản. thanh niên" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PHÁP LÝ</span>
+                <span class="story-source">Thanh Niên</span>
+              </div>
+              <h3 class="story-title">Quy định mới về ghi tên vợ chồng trên sổ đỏ theo Luật Đất đai 2026</h3>
+              <p class="story-summary">Luật Đất đai 2026 chuẩn hóa yêu cầu ghi tên vợ chồng trên giấy chứng nhận quyền sử dụng đất nhằm bảo vệ quyền lợi pháp lý khi giao dịch, chuyển nhượng bất động sản.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-luatdat" data-search="luật đất đai 2026: siết cơ chế xử lý đất bỏ hoang và mở rộng quyền cho người dân khung luật mới điều chỉnh mạnh tay hơn với quỹ đất chậm đưa vào sử dụng, đồng thời đặt yêu cầu đổi mới chính sách tài chính đất đai để khơi thông nguồn cung thật. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CHÍNH SÁCH</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Luật Đất đai 2026: Siết cơ chế xử lý đất bỏ hoang và mở rộng quyền cho người dân</h3>
+              <p class="story-summary">Khung luật mới điều chỉnh mạnh tay hơn với quỹ đất chậm đưa vào sử dụng, đồng thời đặt yêu cầu đổi mới chính sách tài chính đất đai để khơi thông nguồn cung thật.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-hcm-hdnd" data-search="nóng kỳ họp hđnd tp.hcm: chủ đầu tư bán nhà xong &#x27;phủi&#x27; trách nhiệm hạ tầng tại kỳ họp hđnd tp.hcm, đại biểu phản ánh tình trạng một số chủ đầu tư sau khi bán hết nhà đã không hoàn thiện nghĩa vụ tiện ích, hạ tầng xã hội — điểm người mua ở thực cần soi kỹ pháp lý chủ đầu tư. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TP.HCM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Nóng kỳ họp HĐND TP.HCM: Chủ đầu tư bán nhà xong &#x27;phủi&#x27; trách nhiệm hạ tầng</h3>
+              <p class="story-summary">Tại kỳ họp HĐND TP.HCM, đại biểu phản ánh tình trạng một số chủ đầu tư sau khi bán hết nhà đã không hoàn thiện nghĩa vụ tiện ích, hạ tầng xã hội — điểm người mua ở thực cần soi kỹ pháp lý chủ đầu tư.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-hashicorp": {"title": "HashiCorp xác nhận hệ thống CI bị xâm nhập (HCSEC-2026-64)", "topic_name": "Engineering & DevOps", "tag": "MUST-READ · SECURITY", "source": "HashiCorp / HN", "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844", "summary": "HashiCorp vừa phát thông báo bảo mật khẩn cấp liên quan đến sự cố xâm nhập vào hệ thống CI nội bộ. Do hệ sinh thái Terraform, Vault và Consul được dùng rất rộng trong hạ tầng production, các kỹ sư DevOps cần theo dõi sát phạm vi ảnh hưởng và kiểm tra quy trình xác thực artifact/secret.", "takeaways": ["Bản tin bảo mật HCSEC-2026-64 xác nhận kẻ tấn công đã tiếp cận được một phần hạ tầng CI của HashiCorp.", "Trọng tâm điều tra là tính toàn vẹn của các bản build, binary phát hành và chứng chỉ/khóa ký số liên quan.", "HashiCorp đang phát hành hướng dẫn kiểm tra checksum và xoay vòng credentials cho các tổ chức dùng sản phẩm của hãng."], "why": "Chuỗi cung ứng CI/CD luôn là điểm yếu chí mạng — đội ngũ DevOps cần rà soát lại các phiên bản Terraform/Vault/Consul đang chạy trên production và kiểm tra log truy cập bất thường.", "color": "#c83714"}, "eng-r2": {"title": "Cloudflare công bố cập nhật biểu giá R2 cho năm 2027", "topic_name": "Engineering & DevOps", "tag": "CLOUD", "source": "Cloudflare Changelog", "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/", "summary": "Cloudflare vừa đăng tải lộ trình điều chỉnh giá dịch vụ lưu trữ đối tượng R2 áp dụng từ năm 2027. Đội ngũ đang dùng R2 làm storage thay S3 cần đọc kỹ để tính lại bài toán chi phí egress và operations.", "takeaways": ["Thay đổi áp dụng từ năm 2027, cho doanh nghiệp thời gian dài để tái cấu trúc lưu trữ nếu cần.", "Trọng tâm nằm ở cách tính phí Class A/B operations và mức miễn phí đi kèm.", "R2 vẫn giữ lợi thế lớn về miễn phí egress so với AWS S3 nhưng cần so lại tổng chi phí cho workload đọc/ghi tần suất cao."], "why": "Hữu ích khi ước lượng chi phí lưu trữ cho các dự án cá nhân hoặc dịch vụ backend có lượng file lớn.", "color": "#1d4ed8"}, "eng-honeycomb": {"title": "Honeycomb mổ xẻ sự cố sập luồng Ingestion", "topic_name": "Engineering & DevOps", "tag": "POSTMORTEM", "source": "Honeycomb / Lobsters", "url": "https://www.honeycomb.io/blog/incident-report-ingestion-outage", "summary": "Báo cáo sự cố chi tiết về tình trạng gián đoạn luồng nhận dữ liệu telemetry của Honeycomb. Một case study đáng đọc cho anh em làm backend/distributed systems về cơ chế backpressure và phục hồi sự cố.", "takeaways": ["Sự cố xảy ra ở tầng ingestion — nơi hứng lưu lượng ghi cực lớn và nhạy cảm nhất với tắc nghẽn.", "Bài viết phân tích rõ chuỗi nguyên nhân gốc rễ (root cause) và lý do cơ chế bảo vệ hiện tại không kịp chặn hiệu ứng dây chuyền.", "Rút ra bài học thiết kế queue, timeout và circuit breaker cho hệ thống throughput cao."], "why": "Postmortem thật từ các đội làm hệ thống phân tán luôn đáng giá hơn lý thuyết sách vở — áp dụng trực tiếp được vào tư duy thiết kế backend fintech.", "color": "#1d4ed8"}, "eng-openai-perf": {"title": "OpenAI xây 'Performance Factory' dùng AI agent tự tối ưu tốc độ ChatGPT", "topic_name": "Engineering & DevOps", "tag": "ARCHITECTURE", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/openai-performance-factory/", "summary": "OpenAI giới thiệu hệ thống performance engineering tự động dùng các Codex agent để tự phát hiện, điều tra và đề xuất bản vá cho các điểm nghẽn hiệu năng trước khi ảnh hưởng người dùng.", "takeaways": ["Hệ thống chạy liên tục để phát hiện regression về độ trễ và tài nguyên sau mỗi đợt deploy.", "Các Codex agent tự đọc profile, khoanh vùng hàm chậm và mở PR đề xuất tối ưu kèm benchmark.", "Kỹ sư con người chuyển sang vai trò review và duyệt thay vì tự đi dò từng biểu đồ CPU/memory."], "why": "Cho thấy một hướng ứng dụng AI agent cực thực tế trong quy trình DevOps/SRE thay vì chỉ dừng ở mức autocomplete code.", "color": "#1d4ed8"}, "ai-ergo": {"title": "Amazon ra mắt Ergo: mô hình open-weight 1.1T tham số chuyên cho Agent", "topic_name": "AI & Agents", "tag": "MUST-READ", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/amazon-ergo/", "summary": "Amazon vừa công bố Ergo, mô hình Mixture-of-Experts (MoE) 1.1 nghìn tỷ tham số mở trọng số, tập trung mạnh vào khả năng suy luận và thực thi tác vụ dạng agent.", "takeaways": ["Kiến trúc Mixture-of-Experts (MoE) 1.1T tham số giúp tăng năng lực suy luận mà vẫn kiểm soát chi phí inference.", "Được tối ưu riêng cho gọi tool, lập kế hoạch nhiều bước và xử lý tác vụ agentic phức tạp.", "Phát hành dạng open-weight giúp các công ty lớn có thêm lựa chọn tự host thay vì phụ thuộc hoàn toàn vào API đóng."], "why": "Cạnh tranh open-weight ở phân khúc agentic sẽ kéo giá API giảm thêm và tăng tốc các hệ thống multi-agent tự chủ.", "color": "#7c3aed"}, "ai-millennium": {"title": "Quỹ đầu tư Millennium mở rộng hợp tác triển khai ChatGPT và Codex với OpenAI", "topic_name": "AI & Agents", "tag": "ENTERPRISE", "source": "OpenAI News", "url": "https://openai.com/index/millennium-expands-openai-access", "summary": "Quỹ phòng hộ hàng đầu Millennium ký thỏa thuận nhiều năm mở rộng quyền dùng ChatGPT và Codex, đồng thời làm việc trực tiếp với kỹ sư OpenAI để đưa AI vào quy trình phân tích tài chính.", "takeaways": ["Millennium mở rộng triển khai đồng thời cả ChatGPT cho phân tích và Codex cho đội kỹ thuật/quant.", "Kỹ sư OpenAI phối hợp trực tiếp để tùy biến workflow theo chuẩn bảo mật và dữ liệu của quỹ tài chính.", "Khẳng định tốc độ áp dụng AI coding/research trong khối tài chính định lượng (quant/hedge fund)."], "why": "Tín hiệu rõ cho mảng fintech & trading: AI đang trở thành công cụ tiêu chuẩn trong nghiên cứu dữ liệu và phát triển chiến lược.", "color": "#7c3aed"}, "ai-cohere": {"title": "Cohere tung dòng mô hình nhận diện giọng nói Transcribe 2 (có bản Nano)", "topic_name": "AI & Agents", "tag": "TOOLS", "source": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/", "summary": "Cohere phát hành bộ mô hình speech-to-text Transcribe 2 gồm bản tiêu chuẩn và bản Nano nhẹ hơn; Simon Willison đã dựng sẵn bản demo chạy live transcription ngay trên trình duyệt.", "takeaways": ["Ra mắt 2 biến thể: bản full-sized cho độ chính xác cao và bản Nano tối ưu độ trễ thấp.", "Hỗ trợ tốt kịch bản live streaming transcription cho ứng dụng web và voice agent.", "Có bản web demo thực tế để kiểm chứng tốc độ nhận diện theo thời gian thực."], "why": "Thêm lựa chọn nhẹ, nhanh nếu sau này BigBoss muốn tích hợp ghi chú giọng nói hoặc voice workflow.", "color": "#7c3aed"}, "ai-hf-pq": {"title": "Hugging Face bật chuẩn SSH hậu lượng tử (Post-quantum SSH) trên Hub", "topic_name": "AI & Agents", "tag": "SECURITY", "source": "Hugging Face Blog", "url": "https://huggingface.co/blog/ssh-post-quantum", "summary": "Hugging Face chính thức hỗ trợ thuật toán trao đổi khóa hậu lượng tử cho kết nối SSH trên nền tảng Hub nhằm bảo vệ kho model và dataset dài hạn.", "takeaways": ["Chống nguy cơ 'harvest now, decrypt later' cho các kho mã nguồn và trọng số AI nhạy cảm.", "Người dùng OpenSSH bản mới tự động được hưởng lớp bảo mật này mà không cần đổi quy trình git push/pull."], "why": "Bảo mật hậu lượng tử đang dần trở thành mặc định trên các hạ tầng developer lớn.", "color": "#7c3aed"}, "fin-fed": {"title": "Khảo sát Fed: Nỗi lo lạm phát có thể buộc Fed tăng lãi suất thêm lần nữa vào mùa xuân", "topic_name": "Fintech & Markets", "tag": "MACRO", "source": "CNBC Economy", "url": "https://www.cnbc.com/2026/12/08/fed-survey-rate-hikes-inflation.html", "summary": "Phần lớn chuyên gia trong khảo sát của CNBC nhận định áp lực lạm phát tại Mỹ đang lan rộng ngoài nhóm năng lượng, tạo sức ép lên Chủ tịch Fed Kevin Warsh sau đợt tăng tháng 12.", "takeaways": ["Đa số người tham gia khảo sát tin lạm phát không chỉ do giá năng lượng mà đã lan sang diện rộng.", "Kỳ vọng thị trường đang định giá khả năng có thêm 1 đợt tăng lãi suất vào mùa xuân tới.", "Mặt bằng lãi suất cao kéo dài sẽ tiếp tục gây áp lực lên tài sản rủi ro và tỷ giá USD/VND."], "why": "Biến số vĩ mô số 1 cần theo sát nếu BigBoss đang xây trading bot và theo dõi mặt bằng lãi suất vay mua nhà.", "color": "#047857"}, "fin-btc": {"title": "Giới phân tích chia rẽ về Bitcoin khi lỗ giấy chạm kỷ lục 177 tỷ USD trước thềm họp Fed", "topic_name": "Fintech & Markets", "tag": "CRYPTO", "source": "The Block", "url": "https://www.theblock.co/news/markets/2026-12-08-analysts-split-on-bitcoin-outlook-as-year-end-rally-hopes-meet-warnings-of-further-losses-451245", "summary": "Dữ liệu Glassnode cho thấy tổng khoản lỗ chưa thực hiện của người nắm giữ Bitcoin đã lên mức kỷ lục 177 tỷ USD, khiến thị trường giằng co mạnh giữa kỳ vọng sóng cuối năm và rủi ro điều chỉnh sâu.", "takeaways": ["Tổng lỗ giấy (net paper losses) của nhà đầu tư BTC lập kỷ lục 177 tỷ USD theo thống kê on-chain từ Glassnode.", "Phe lạc quan kỳ vọng nhịp hồi kỹ thuật cuối năm, trong khi phe thận trọng cảnh báo áp lực bán tháo nếu Fed giữ giọng điệu diều hâu.", "Biến động ngắn hạn dự báo rất mạnh quanh thời điểm công bố lãi suất và số liệu lạm phát Mỹ."], "why": "Cảnh báo rủi ro biến động mạnh (high volatility) — bot trading cần kiểm soát chặt stop-loss và đòn bẩy trong giai đoạn này.", "color": "#047857"}, "fin-ubs": {"title": "UBS bắt tay Galaxy giúp khách hàng giàu tại Mỹ chuyển crypto sang Spot ETP", "topic_name": "Fintech & Markets", "tag": "INSTITUTIONAL", "source": "The Block", "url": "https://www.theblock.co/news/business/2026-12-08-ubs-taps-galaxy-to-help-us-wealth-clients-move-crypto-into-spot-etps-451266", "summary": "Ngân hàng UBS hợp tác với Galaxy cho phép nhóm khách hàng quản lý tài sản tại Mỹ chuyển đổi tài sản crypto trực tiếp sang chứng chỉ quỹ Spot ETP theo khung tuân thủ.", "takeaways": ["Khách hàng wealth management đủ điều kiện của UBS tại Mỹ có thể cho vay crypto qua đơn vị liên kết của Galaxy để nhận lại cổ phần Spot ETP.", "Cho thấy các ngân hàng truyền thống lớn tiếp tục xây cầu nối tuân thủ pháp lý cho dòng tiền tổ chức bất chấp biến động giá ngắn hạn."], "why": "Điểm sáng dài hạn về mức độ chấp nhận tài sản số từ khối ngân hàng truyền thống.", "color": "#047857"}, "fin-stablecoin": {"title": "Stablecoin đang âm thầm đi vào hạ tầng thanh toán xuyên biên giới", "topic_name": "Fintech & Markets", "tag": "PAYMENTS", "source": "Fintech News SG", "url": "https://fintechnews.sg/143500/videos/youre-about-to-use-stablecoins-without-knowing-it/", "summary": "Nhiều ngân hàng và đơn vị thanh toán quốc tế đang tích hợp stablecoin ở lớp backend để giảm phí và rút ngắn thời gian chuyển tiền xuyên biên giới mà người dùng cuối không cần biết.", "takeaways": ["Xu hướng 'invisible crypto': người dùng vẫn thấy tiền pháp định, còn stablecoin chạy ngầm ở lớp settlement.", "Giúp cắt giảm chi phí trung gian đại lý (correspondent banking) và thanh toán gần như tức thì 24/7."], "why": "Rất sát mảng ngân hàng số & thanh toán mà BigBoss đang làm tại khu vực Đông Nam Á.", "color": "#047857"}, "vn-credit": {"title": "Tín dụng cuối năm tăng 14,4%, áp sát mục tiêu 15% của cả năm", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "NGÂN HÀNG", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/tin-dung-cuoi-nam-ap-sat-muc-tieu-15-uu-tien-von-cho-san-xuat-kinh-doanh-188261208195113187.chn", "summary": "Tính đến cuối tháng 11/2026, tăng trưởng tín dụng toàn hệ thống đạt 14,4% với dòng vốn tiếp tục được định hướng ưu tiên cho sản xuất kinh doanh — yếu tố đáng theo dõi với mặt bằng lãi suất vay mua nhà dịp cuối năm.", "takeaways": ["Tăng trưởng tín dụng 11 tháng đạt 14,4%, gần chạm trần định hướng 15% cả năm.", "Dư địa room tín dụng tháng 12 còn hẹp, các ngân hàng ưu tiên giải ngân cho sản xuất kinh doanh hơn là cho vay đầu cơ.", "Người có kế hoạch vay mua nhà nên theo dõi sát lãi suất ưu đãi và điều kiện giải ngân của từng ngân hàng vào đầu quý tới."], "why": "Liên quan trực tiếp tới kế hoạch mua nhà của BigBoss — theo dõi room tín dụng giúp chọn thời điểm vay có lãi suất tốt hơn.", "color": "#c83714"}, "vn-sodo": {"title": "Quy định mới về ghi tên vợ chồng trên sổ đỏ theo Luật Đất đai 2026", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "PHÁP LÝ", "source": "Thanh Niên", "url": "https://thanhnien.vn/quy-dinh-moi-ve-ghi-ten-tren-so-do-theo-luat-dat-dai-nam-2026-185261208183425158.htm", "summary": "Luật Đất đai 2026 chuẩn hóa yêu cầu ghi tên vợ chồng trên giấy chứng nhận quyền sử dụng đất nhằm bảo vệ quyền lợi pháp lý khi giao dịch, chuyển nhượng bất động sản.", "takeaways": ["Siết rõ quy định ghi đầy đủ tên cả vợ và chồng đối với tài sản chung trên sổ đỏ.", "Giảm rủi ro tranh chấp pháp lý khi mua bán, thế chấp hoặc chuyển nhượng về sau."], "why": "Kiến thức pháp lý thực tế cần nắm sẵn cho kế hoạch kết hôn và mua nhà sắp tới của BigBoss.", "color": "#c83714"}, "vn-luatdat": {"title": "Luật Đất đai 2026: Siết cơ chế xử lý đất bỏ hoang và mở rộng quyền cho người dân", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "CHÍNH SÁCH", "source": "CafeF BĐS", "url": "https://cafef.vn/luat-dat-dai-nam-2026-danh-thuc-nguon-luc-chan-lang-phi-dat-dai-188261208165831259.chn", "summary": "Khung luật mới điều chỉnh mạnh tay hơn với quỹ đất chậm đưa vào sử dụng, đồng thời đặt yêu cầu đổi mới chính sách tài chính đất đai để khơi thông nguồn cung thật.", "takeaways": ["Tăng chế tài với đất dự án treo, đất bỏ hoang kéo dài để hạn chế găm hàng đầu cơ.", "Mở rộng quyền lựa chọn cho người dân trong đền bù và khai thác quỹ đất."], "why": "Tác động trung và dài hạn tới nguồn cung nhà ở thực tại các đô thị lớn như TP.HCM.", "color": "#c83714"}, "vn-hcm-hdnd": {"title": "Nóng kỳ họp HĐND TP.HCM: Chủ đầu tư bán nhà xong 'phủi' trách nhiệm hạ tầng", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TP.HCM", "source": "CafeF BĐS", "url": "https://cafef.vn/ban-nha-xong-phui-trach-nhiem-ban-ghe-cu-khong-phu-hop-voi-hoc-sinhnong-ky-hop-hdnd-tphcm-188261208220720659.chn", "summary": "Tại kỳ họp HĐND TP.HCM, đại biểu phản ánh tình trạng một số chủ đầu tư sau khi bán hết nhà đã không hoàn thiện nghĩa vụ tiện ích, hạ tầng xã hội — điểm người mua ở thực cần soi kỹ pháp lý chủ đầu tư.", "takeaways": ["Nhiều dự án khu dân cư tại TP.HCM bàn giao nhà nhưng chậm hoặc bỏ dở trường học, trạm y tế, tiện ích công cộng cam kết ban đầu.", "HĐND TP.HCM yêu cầu rà soát và siết trách nhiệm thực thi nghĩa vụ hạ tầng của chủ đầu tư."], "why": "Checklist thực tế khi đi xem nhà/căn hộ ở TP.HCM: ưu tiên dự án đã hiện hữu hạ tầng & sổ hồng thay vì tin lời hứa trên sa bàn.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>

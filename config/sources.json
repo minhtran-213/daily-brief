@@ -1,0 +1,65 @@
+{
+  "site": {
+    "title": "Daily Brief",
+    "subtitle": "PERSONAL MORNING JOURNAL",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "schedule": "DAILY · 06:30 ICT"
+  },
+  "topics": [
+    {
+      "id": "engineering",
+      "name": "Engineering & DevOps",
+      "color": "#1d4ed8",
+      "max_items": 5,
+      "sources": [
+        {"name": "InfoQ", "url": "https://feed.infoq.com/"},
+        {"name": "Spring Blog", "url": "https://spring.io/blog.atom"},
+        {"name": "Hacker News", "url": "https://hnrss.org/frontpage"},
+        {"name": "Lobsters", "url": "https://lobste.rs/rss"},
+        {"name": "Cloudflare Blog", "url": "https://blog.cloudflare.com/rss/"},
+        {"name": "Martin Fowler", "url": "https://martinfowler.com/feed.atom"},
+        {"name": "Kubernetes Blog", "url": "https://kubernetes.io/feed.xml"}
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI & Agents",
+      "color": "#7c3aed",
+      "max_items": 5,
+      "sources": [
+        {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/"},
+        {"name": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml"},
+        {"name": "OpenAI News", "url": "https://openai.com/news/rss.xml"},
+        {"name": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml"}
+      ]
+    },
+    {
+      "id": "fintech",
+      "name": "Fintech & Markets",
+      "color": "#047857",
+      "max_items": 5,
+      "sources": [
+        {"name": "Fintech News SG", "url": "https://fintechnews.sg/feed/"},
+        {"name": "Tech in Asia", "url": "https://www.techinasia.com/feed"},
+        {"name": "CNBC Finance", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"},
+        {"name": "CNBC Economy", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"},
+        {"name": "The Block", "url": "https://www.theblock.co/rss.xml"}
+      ]
+    },
+    {
+      "id": "vn-economy",
+      "name": "Kinh tế & BĐS TP.HCM",
+      "color": "#c83714",
+      "max_items": 5,
+      "sources": [
+        {"name": "VnExpress Kinh doanh", "url": "https://vnexpress.net/rss/kinh-doanh.rss"},
+        {"name": "VnExpress BĐS", "url": "https://vnexpress.net/rss/bat-dong-san.rss"},
+        {"name": "Tuổi Trẻ Kinh doanh", "url": "https://tuoitre.vn/rss/kinh-doanh.rss"},
+        {"name": "Tuổi Trẻ Nhà đất", "url": "https://tuoitre.vn/rss/nha-dat.rss"},
+        {"name": "CafeF BĐS", "url": "https://cafef.vn/bat-dong-san.rss"},
+        {"name": "CafeF Tài chính - NH", "url": "https://cafef.vn/tai-chinh-ngan-hang.rss"},
+        {"name": "Thanh Niên Kinh tế", "url": "https://thanhnien.vn/rss/kinh-te.rss"}
+      ]
+    }
+  ]
+}
