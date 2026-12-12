@@ -1,0 +1,330 @@
+{
+  "date": "2026-12-13",
+  "display_date": "Chủ Nhật, 13/12/2026",
+  "issue": "ISSUE 2026-12-13",
+  "brief": [
+    "HashiCorp xác nhận dịch vụ HCP Terraform bị xâm nhập, ảnh hưởng đến một nhóm khách hàng và hiện vẫn đang offline hoàn toàn chưa rõ thời điểm khôi phục.",
+    "CISA đưa lỗ hổng nghiêm trọng trên Vite (CVE-2026-140097, CVSS 9.1) vào danh mục đang bị khai thác thực tế; thư viện Python phổ biến orjson cũng lộ nhiều lỗi RCE chưa có bản vá.",
+    "Hạ tầng & Cloud: AWS chính thức phát hành ELB for Envoy với Nitro isolation; Cloudsmith ra mắt AI Skills Registry quản trị kỹ năng agent như package có phiên bản.",
+    "Thị trường & Crypto: Chuyên gia mật mã Bitcoin kêu gọi ưu tiên số 1 việc chuyển đổi thuật toán chữ ký; các quỹ ETF Bitcoin chấm dứt chuỗi 6 tuần rút vốn với 571 triệu USD đổ vào.",
+    "TP.HCM: Dự án chống ngập do triều 10.000 tỷ đồng dự kiến khánh thành ngày 26/12, Vành đai 3 nhiều gói thầu vượt 97% tiến độ, cùng hướng dẫn mới về cấp sổ hồng theo Luật Đất đai 2026."
+  ],
+  "cover": {
+    "id": "cover-hashicorp-hcp-terraform-breach",
+    "topic": "security",
+    "topic_name": "Security & AppSec",
+    "tag": "MUST-READ · CLOUD & IAC",
+    "source": "The Hacker News",
+    "title": "HashiCorp xác nhận HCP Terraform bị xâm nhập, ảnh hưởng khách hàng và dịch vụ vẫn offline",
+    "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+    "summary": "HashiCorp (thuộc IBM) xác nhận sự cố truy cập trái phép vào dịch vụ quản lý hạ tầng HCP Terraform đã ảnh hưởng tới một nhóm khách hàng. Dịch vụ này đã phải ngắt kết nối từ thứ Tư và trang trạng thái vẫn ghi nhận gián đoạn toàn phần, chưa có mốc thời gian khôi phục cụ thể.",
+    "takeaways": [
+      "HCP Terraform nắm giữ state file, biến môi trường và thông tin xác thực cloud của nhiều doanh nghiệp — điểm tấn công cực nhạy cảm trong chuỗi cung ứng DevOps.",
+      "Các đội hạ tầng cần rà soát ngay việc lưu trữ Terraform state, xoay vòng (rotate) các cloud credentials và lên phương án dự phòng khi SaaS IaC gián đoạn kéo dài.",
+      "Tiếp nối sự cố GitHub gần đây, xu hướng tấn công nhắm thẳng vào công cụ CI/CD và IaC đang leo thang rõ rệt."
+    ],
+    "why": "Tác động trực tiếp đến các đội DevOps/Platform sử dụng Terraform Cloud/HCP để vận hành hạ tầng ngân hàng số và microservices."
+  },
+  "sections": [
+    {
+      "id": "engineering",
+      "name": "Engineering & DevOps",
+      "color": "#1d4ed8",
+      "angle": "Hạ tầng cloud tiếp tục dịch chuyển theo hướng quản trị sâu hơn (AWS managed Envoy, registry cho AI skills), trong khi nghiên cứu mới về mật mã học tạo sức ép nâng cấp giao thức bảo mật.",
+      "items": [
+        {
+          "id": "eng-aws-elb-envoy",
+          "title": "AWS ra mắt chính thức Elastic Load Balancing for Envoy với Nitro Isolation",
+          "source": "InfoQ",
+          "url": "https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+          "tag": "CLOUD · DEVOPS",
+          "summary": "AWS chính thức phát hành rộng rãi (GA) loại load balancer chạy Envoy mã nguồn mở trên các máy chủ cô lập Nitro ngay trong VPC của khách hàng. Đội kỹ thuật giữ toàn quyền cấu hình Envoy, extensions và xDS control plane, còn AWS đảm nhận scaling và vá lỗi.",
+          "takeaways": [
+            "Giải quyết bài toán vận hành nặng nề khi tự host Envoy proxy ở quy mô lớn mà không phải hy sinh tính linh hoạt của cấu hình xDS.",
+            "Cô lập phần cứng bằng AWS Nitro giúp tăng cường độ an toàn cho các workload yêu cầu tuân thủ nghiêm ngặt."
+          ],
+          "why": "Lựa chọn rất đáng cân nhắc cho các hệ thống microservices chạy trên AWS đang dùng Envoy làm API gateway hoặc service mesh."
+        },
+        {
+          "id": "eng-cloudsmith-ai-skills-registry",
+          "title": "Cloudsmith ra mắt AI Skills Registry để quản trị kỹ năng Agent như package",
+          "source": "InfoQ",
+          "url": "https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+          "tag": "PLATFORM · AI OPS",
+          "summary": "Cloudsmith giới thiệu AI Skills Registry cho phép lưu trữ, cache và quản trị các agent skills cũng như Claude plugins dưới dạng package có đánh phiên bản, đồng thời hỗ trợ proxy từ các kho GitHub tin cậy.",
+          "takeaways": [
+            "Đưa quản trị AI agent vào đúng quy chuẩn artifact/package management như Maven hay npm trong doanh nghiệp.",
+            "Giảm rủi ro chuỗi cung ứng khi dev cài đặt skill/plugin trôi nổi không qua kiểm duyệt."
+          ],
+          "why": "Gợi ý hướng chuẩn hóa quy trình quản trị công cụ AI coding cho đội ngũ kỹ thuật doanh nghiệp."
+        },
+        {
+          "id": "eng-ecdlp-subexponential",
+          "title": "Công bố thuật toán thời gian dưới hàm mũ cho bài toán Logarit rời rạc trên Đường cong Elliptic (ECDLP)",
+          "source": "Lobsters",
+          "url": "https://eprint.iacr.org/2026/3187",
+          "tag": "CRYPTOGRAPHY · SYSTEMS",
+          "summary": "Một bài nghiên cứu mới trên IACR ePrint đề xuất thuật toán thời gian dưới hàm mũ cho ECDLP, kéo theo tuyên bố chung từ giới nghiên cứu mật mã và thúc đẩy lộ trình khẩn cấp chuyển đổi sang mật mã hậu lượng tử.",
+          "takeaways": [
+            "Các hệ thống dựa trên đường cong elliptic (TLS, JWT ES256, SSH keys, chữ ký số) cần sớm có kế hoạch chuyển đổi thuật toán.",
+            "Các trình duyệt lớn dự kiến bắt đầu từ chối chứng chỉ CA P-256 từ tháng 3/2027."
+          ],
+          "why": "Liên quan trực tiếp đến lớp bảo mật giao tiếp, xác thực API và chứng chỉ số trong hệ thống backend fintech."
+        },
+        {
+          "id": "eng-wikimedia-hardware-costs",
+          "title": "Chi phí phần cứng tăng phi mã: Wikimedia tính bài toán hạ tầng cho 2027 trở đi",
+          "source": "Lobsters",
+          "url": "https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/",
+          "tag": "INFRASTRUCTURE · FINOPS",
+          "summary": "Wikimedia phân tích tác động của làn sóng tăng giá phần cứng máy chủ do nhu cầu trung tâm dữ liệu AI bùng nổ, buộc các tổ chức vận hành hạ tầng quy mô lớn phải siết chặt hiệu suất sử dụng tài nguyên từ năm 2027.",
+          "takeaways": [
+            "Áp lực chi phí phần cứng và điện năng đang lan rộng từ mảng AI sang toàn bộ hạ tầng compute truyền thống.",
+            "Tối ưu hiệu năng ứng dụng (CPU/RAM footprint) và FinOps sẽ trở thành kỹ năng bắt buộc với kỹ sư backend/DevOps."
+          ],
+          "why": "Góc nhìn thực tế giúp đội kỹ thuật chủ động hơn trong bài toán tối ưu chi phí cloud và tài nguyên JVM."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI, Agents & Robotics",
+      "color": "#7c3aed",
+      "angle": "AI agent tiếp tục chứng minh hiệu quả về chi phí ở tác vụ kỹ thuật (GPT-6.3 Astra, Datasette Agent), đồng thời mở rộng mạnh sang điều khiển hạ tầng vật lý và phần cứng.",
+      "items": [
+        {
+          "id": "ai-simon-gpt-63-astra",
+          "title": "Đánh giá GPT-6.3 Astra: Dẫn đầu Terminal-Bench 4.1 với chi phí bằng 1/10 Claude Fable 5.2",
+          "source": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "tag": "MODELS · BENCHMARK",
+          "summary": "Simon Willison phân tích loạt benchmark của GPT-6.3 Astra: trên Terminal-Bench 4.1, model này vượt cả Gemini 4 Neon và Claude Fable 5.2 với chi phí mỗi tác vụ chỉ bằng 1/10 Fable (giá API giữ ở mức 8 USD/triệu input token và 40 USD/triệu output token).",
+          "takeaways": [
+            "Hiệu năng trên tác vụ terminal/coding dài hơi cải thiện rõ rệt trong khi giữ mức giá dễ tiếp cận hơn nhiều cho agent tự hành.",
+            "Artificial Analysis vẫn xếp Fable 5.2 Max nhỉnh hơn 1 điểm tổng thể, tạo thế cạnh tranh sát nút giữa hai hãng."
+          ],
+          "why": "Cơ sở thực tế để BigBoss so sánh hiệu quả/chi phí khi chọn model chạy coding agent và workflow tự động."
+        },
+        {
+          "id": "ai-deepmind-power-grid",
+          "title": "Google DeepMind dùng CANOS-PST và CANOS-Switch giải tỏa tắc nghẽn lưới điện trong vài mili-giây",
+          "source": "Google DeepMind",
+          "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+          "tag": "PHYSICAL AI · INFRA",
+          "summary": "Google DeepMind giới thiệu bộ mô hình CANOS-PST và CANOS-Switch hỗ trợ các đơn vị vận hành lưới điện xử lý tình trạng quá tải và tắc nghẽn truyền tải chỉ trong vài mili-giây.",
+          "takeaways": [
+            "Minh chứng rõ nét cho xu hướng Physical AI: đưa mô hình học sâu vào điều khiển hạ tầng vật lý thời gian thực với độ trễ cực thấp.",
+            "Đặc biệt quan trọng khi nhu cầu điện năng từ các trung tâm dữ liệu AI ngày càng gây áp lực lên lưới điện quốc gia."
+          ],
+          "why": "Cho thấy AI đang vượt khỏi màn hình chat để trực tiếp tối ưu hóa các hệ thống kỹ thuật vật lý phức tạp."
+        },
+        {
+          "id": "ai-datasette-graphql-agent",
+          "title": "Datasette bổ sung hỗ trợ GraphQL và cho phép AI Agent tự lắp ráp truy vấn",
+          "source": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+          "tag": "AI AGENTS · DATA",
+          "summary": "Bản cập nhật datasette-graphql 3.2a0 tích hợp trực tiếp với Datasette Agent, cấp cho AI agent bộ công cụ để tự động soạn thảo, chạy thử và tinh chỉnh các truy vấn GraphQL trên cơ sở dữ liệu SQLite.",
+          "takeaways": [
+            "Thể hiện mẫu thiết kế agent thực dụng: kết hợp schema rõ ràng (GraphQL) với vòng lặp tự kiểm thử giúp giảm hẳn lỗi sinh truy vấn sai.",
+            "Rút ngắn thời gian khai thác dữ liệu mà không cần viết thủ công các câu query phức tạp."
+          ],
+          "why": "Ý tưởng hay để áp dụng khi xây dựng trợ lý nội bộ hoặc công cụ truy vấn dữ liệu tự động."
+        },
+        {
+          "id": "ai-openai-china-hardware-unit",
+          "title": "OpenAI lập pháp nhân tại Thượng Hải để hỗ trợ chuỗi cung ứng thiết bị AI",
+          "source": "Tech in Asia",
+          "url": "https://www.techinasia.com/news/openai-sets-china-unit-support-ai-device-supply-chain",
+          "tag": "HARDWARE · SUPPLY CHAIN",
+          "summary": "OpenAI đã đăng ký thành lập đơn vị tại khu thương mại tự do Thượng Hải nhằm hỗ trợ trực tiếp chuỗi cung ứng cho các thiết bị phần cứng AI thế hệ mới của hãng.",
+          "takeaways": [
+            "Xác nhận bước tiến nghiêm túc của OpenAI vào thị trường thiết bị phần cứng AI vật lý.",
+            "Dù căng thẳng công nghệ gia tăng, hệ sinh thái sản xuất phần cứng tại Trung Quốc vẫn là mắt xích khó thay thế."
+          ],
+          "why": "Tín hiệu sớm về làn sóng thiết bị AI cá nhân mới trong năm 2027."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security & AppSec",
+      "color": "#b45309",
+      "angle": "Nhiều lỗ hổng nghiêm trọng trong công cụ dev (Vite, orjson) bị nhắm mục tiêu, đồng thời kẻ tấn công bắt đầu dùng AI agent để tự động săn tìm secret sau khi xâm nhập.",
+      "items": [
+        {
+          "id": "sec-vite-cve-2026-140097",
+          "title": "Tin tặc khai thác lỗ hổng nghiêm trọng Vite (CVE-2026-140097) để phát tán Havoc C2 — CISA thêm vào KEV",
+          "source": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+          "tag": "CVE · FRONTEND",
+          "summary": "Kẻ tấn công đang tích cực khai thác lỗ hổng CVE-2026-140097 (CVSS 9.1) do lỗi escaping trong công cụ build/dev server Vite để nạp shellcode viết bằng Rust và triển khai framework điều khiển từ xa Havoc. CISA đã lập tức đưa lỗ hổng này vào danh mục KEV.",
+          "takeaways": [
+            "Tuyệt đối không để lộ Vite dev server ra mạng công cộng và cần cập nhật phiên bản Vite đã vá ngay lập tức.",
+            "Kẻ tấn công dùng kỹ thuật giấu shellcode tinh vi trong dữ liệu vô hại để qua mặt các bộ lọc phát hiện truyền thống."
+          ],
+          "why": "Liên quan trực tiếp đến các dự án frontend hiện đại dùng Vite — cần kiểm tra lại cả môi trường dev lẫn CI/CD."
+        },
+        {
+          "id": "sec-orjson-unpatched-rce",
+          "title": "Thư viện Python orjson tồn tại nhiều lỗ hổng RCE nghiêm trọng chưa được vá",
+          "source": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+          "tag": "APPSEC · SUPPLY CHAIN",
+          "summary": "Nhiều lỗ hổng mức độ nghiêm trọng trong orjson — thư viện xử lý JSON hiệu năng cao rất phổ biến trong hệ sinh thái Python — hiện vẫn chưa có bản vá, cho phép kẻ tấn công leo thang đặc quyền, đọc dữ liệu nhạy cảm và thực thi mã tùy ý.",
+          "takeaways": [
+            "Các dịch vụ Python/AI backend nhận payload JSON từ bên ngoài cần rà soát ngay xem có phụ thuộc vào orjson hay không.",
+            "Cân nhắc tạm thời chuyển sang thư viện JSON chuẩn hoặc bổ sung lớp validate/sandbox chặt chẽ cho dữ liệu đầu vào."
+          ],
+          "why": "Rất nhiều dịch vụ AI, data pipeline và script tự động hóa hiện nay sử dụng orjson làm dependency ngầm."
+        },
+        {
+          "id": "sec-nemesiis-artex-ai",
+          "title": "Tin tặc NemesIIS dùng framework AI ARTEX tự động săn tìm ASP.NET keys và thông tin DB",
+          "source": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+          "tag": "AI THREATS · BACKEND",
+          "summary": "Microsoft ghi nhận nhóm tin tặc khai thác lỗ hổng NemesIIS đã sử dụng framework AI ARTEX để tự động truy lùng machine keys, thông tin kết nối cơ sở dữ liệu và secret trên máy chủ bị xâm nhập chỉ trong vòng 1 giây sau khi thực thi mã.",
+          "takeaways": [
+            "Tốc độ khai thác hậu xâm nhập (post-exploitation) bằng AI nhanh vượt xa khả năng phản ứng thủ công của đội SOC.",
+            "Nếu secret/machine key bị đánh cắp, kẻ tấn công vẫn có thể duy trì quyền truy cập ngay cả khi lỗ hổng ban đầu đã được vá."
+          ],
+          "why": "Nhắc nhở quan trọng về nguyên tắc xoay vòng secret và không lưu credential dạng plaintext trên máy chủ ứng dụng."
+        },
+        {
+          "id": "sec-ryanair-apexx-breach",
+          "title": "Ryanair lộ dữ liệu 500.000 hành khách từ sự cố tại đối tác thanh toán APEXX",
+          "source": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+          "tag": "BREACH · FINTECH",
+          "summary": "Hãng hàng không Ryanair thông báo sự cố rò rỉ dữ liệu tại nhà cung cấp dịch vụ thanh toán bên thứ ba APEXX đã làm lộ thông tin cá nhân của khoảng 500.000 hành khách.",
+          "takeaways": [
+            "Rủi ro từ đối tác thanh toán (third-party payment provider) tiếp tục là điểm yếu lớn của doanh nghiệp dù hệ thống lõi an toàn.",
+            "Cần áp dụng nguyên tắc giảm thiểu dữ liệu (data minimization) và tokenization khi tích hợp cổng thanh toán."
+          ],
+          "why": "Bài học trực tiếp cho các kỹ sư làm trong mảng fintech/ngân hàng số khi thiết kế tích hợp với đối tác thanh toán ngoài."
+        }
+      ]
+    },
+    {
+      "id": "fintech",
+      "name": "Fintech & Markets",
+      "color": "#047857",
+      "angle": "Thị trường tài chính giằng co trước bài toán lạm phát–tăng trưởng của Fed, trong khi mảng crypto vừa đón dòng tiền ETF quay lại vừa đối mặt áp lực nâng cấp mật mã.",
+      "items": [
+        {
+          "id": "fin-bitcoin-new-signature-priority",
+          "title": "Chuyên gia mật mã Bitcoin: Chuyển sang thuật toán chữ ký mới phải là ưu tiên số 1",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
+          "tag": "CRYPTO · SECURITY",
+          "summary": "Nhà mật mã học Tim Ruffing cảnh báo hướng tấn công mới do OpenAI và Anthropic phát hiện có thể chỉ tốn chi phí lớn một lần ban đầu, sau đó việc phá từng khóa riêng tư sẽ trở nên rất rẻ — buộc cộng đồng Bitcoin phải coi việc nâng cấp chữ ký là ưu tiên hàng đầu.",
+          "takeaways": [
+            "Rủi ro mật mã không còn là câu chuyện xa vời mà đã bắt đầu tác động trực tiếp đến định giá và lộ trình kỹ thuật của Bitcoin.",
+            "Các tổ chức lưu ký và nhà đầu tư cần theo sát lộ trình nâng cấp ví và giao thức chống lượng tử."
+          ],
+          "why": "Yếu tố nền tảng có thể tạo biến động lớn cho thị trường crypto trong trung và dài hạn."
+        },
+        {
+          "id": "fin-btc-etf-571m-inflow",
+          "title": "ETF Bitcoin chấm dứt chuỗi 6 tuần rút vốn với dòng tiền vào 571 triệu USD",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042",
+          "tag": "CRYPTO · ETF",
+          "summary": "Bất chấp nhịp giảm vào ngày thứ Sáu, các quỹ ETF Bitcoin vẫn ghi nhận dòng tiền vào ròng 571 triệu USD trong tuần, chấm dứt chuỗi 6 tuần liên tiếp bị rút vốn; riêng nhóm ETF spot tại Mỹ hút 493,3 triệu USD.",
+          "takeaways": [
+            "Bitcoin và Hyperliquid là hai nhóm hiếm hoi trong 15 danh mục quỹ crypto ghi nhận dòng tiền dương tuần qua.",
+            "Cho thấy lực cầu tổ chức đang quay lại hấp thụ nguồn cung ở vùng giá điều chỉnh."
+          ],
+          "why": "Chỉ báo dòng tiền quan trọng cho việc theo dõi tâm lý thị trường và chiến lược trading."
+        },
+        {
+          "id": "fin-janus-henderson-fed-dilemma",
+          "title": "Janus Henderson cảnh báo rủi ro cho thị trường tăng trưởng khi Fed tiến thoái lưỡng nan",
+          "source": "CNBC Finance",
+          "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+          "tag": "MACRO · FED",
+          "summary": "Đại diện Janus Henderson Investors cảnh báo Cục Dự trữ Liên bang Mỹ (Fed) đang đứng trước thế khó khi nỗi lo suy giảm tăng trưởng gia tăng đúng lúc một số quan chức Fed vẫn phát tín hiệu lo ngại lạm phát và bỏ ngỏ tăng lãi suất.",
+          "takeaways": [
+            "Biến động vĩ mô có thể tăng mạnh vào đầu năm 2027 nếu dữ liệu lạm phát dịch vụ không hạ nhiệt.",
+            "Các quỹ lớn như Pimco bắt đầu khuyến nghị phân bổ thêm vào ETF trái phiếu lợi suất cao để phòng thủ biến động."
+          ],
+          "why": "Chính sách lãi suất của Fed chi phối trực tiếp tỷ giá, dòng vốn ngoại và định giá tài sản rủi ro."
+        },
+        {
+          "id": "fin-hylo-solana-exploit",
+          "title": "Giao thức DeFi Hylo trên Solana bị tấn công rút ruột 5,2 triệu USD trong 12 giây",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033",
+          "tag": "DEFI · EXPLOIT",
+          "summary": "Kẻ tấn công đã khai thác thành công giao thức Hylo trên mạng lưới Solana, chiếm đoạt 5,2 triệu USD chỉ trong vòng 12 giây và để lại thông điệp khiêu khích on-chain.",
+          "takeaways": [
+            "Tốc độ rút thanh khoản on-chain chỉ tính bằng giây khiến cơ chế can thiệp thủ công gần như vô tác dụng nếu thiếu circuit breaker tự động.",
+            "Nhắc nhở rủi ro smart contract khi phân bổ vốn vào các giao thức DeFi mới."
+          ],
+          "why": "Thông tin quản trị rủi ro cần thiết nếu BigBoss có tương tác hoặc xây dựng bot giao dịch trên hệ sinh thái Solana/DeFi."
+        }
+      ]
+    },
+    {
+      "id": "vn-economy",
+      "name": "Kinh tế & BĐS TP.HCM",
+      "color": "#c83714",
+      "angle": "Hạ tầng trọng điểm tại TP.HCM (chống ngập 10.000 tỷ, Vành đai 3) đồng loạt về đích cuối năm, đi kèm những cập nhật pháp lý quan trọng từ Luật Đất đai 2026.",
+      "items": [
+        {
+          "id": "vn-hcmc-flood-control-10000b",
+          "title": "Dự án chống ngập do triều 10.000 tỷ đồng tại TP.HCM dự kiến khánh thành ngày 26/12",
+          "source": "CafeF BĐS",
+          "url": "https://cafef.vn/sap-khanh-thanh-du-an-chong-ngap-10000-ty-dong-o-tphcm-188261212215801299.chn",
+          "tag": "HẠ TẦNG · TP.HCM",
+          "summary": "Công trình giải quyết ngập do triều khu vực TP.HCM (giai đoạn 1) với tổng mức đầu tư khoảng 10.000 tỷ đồng dự kiến chính thức khánh thành vào ngày 26/12 tới sau nhiều năm chờ đợi.",
+          "takeaways": [
+            "Kỳ vọng giải quyết căn cơ tình trạng ngập do triều cường tại khu vực Nam Sài Gòn, Quận 7, Nhà Bè và nhiều quận nội đô.",
+            "Tạo cú hích thực chất về chất lượng sống và sức hút cho phân khúc nhà ở thực tại các khu vực vốn bị e ngại vì ngập."
+          ],
+          "why": "Thông tin cực hữu ích cho BigBoss khi đánh giá khu vực mua nhà ở thực tại TP.HCM."
+        },
+        {
+          "id": "vn-hcmc-ring-road-3",
+          "title": "Vành đai 3 TP.HCM tăng tốc về đích, nhiều gói thầu vượt 97% giá trị hợp đồng",
+          "source": "CafeF BĐS",
+          "url": "https://cafef.vn/hinh-anh-duong-vanh-dai-3-tphcm-truoc-ke-hoach-thong-xe-toan-tuyen-nam-2026-18826121222013618.chn",
+          "tag": "HẠ TẦNG · TP.HCM",
+          "summary": "Các đoạn tuyến Vành đai 3 TP.HCM đang bám sát kế hoạch thông xe toàn tuyến năm 2026, trong đó nhiều gói thầu trọng điểm đã hoàn thành trên 97% giá trị hợp đồng.",
+          "takeaways": [
+            "Rút ngắn đáng kể thời gian kết nối giữa TP.HCM với các tỉnh lân cận và giảm áp lực giao thông nội đô.",
+            "Mở rộng biên độ lựa chọn nhà ở thực ra các khu vực ven Vành đai 3 với hạ tầng giao thông hoàn thiện hơn."
+          ],
+          "why": "Hạ tầng giao thông thực tế là yếu tố then chốt quyết định giá trị sử dụng lâu dài của BĐS TP.HCM."
+        },
+        {
+          "id": "vn-land-law-2026-pink-book",
+          "title": "Luật Đất đai 2026 (hiệu lực 1/7/2027): Những trường hợp đất có vi phạm nào được cấp sổ hồng?",
+          "source": "Thanh Niên Kinh tế",
+          "url": "https://thanhnien.vn/nhung-truong-hop-dat-co-vi-pham-nao-duoc-cap-so-hong-185261212160801069.htm",
+          "tag": "PHÁP LÝ · ĐẤT ĐAI",
+          "summary": "Văn phòng Chủ tịch nước công bố lệnh ban hành các luật mới được Quốc hội khóa XVI thông qua, trong đó Luật Đất đai 2026 (có hiệu lực từ 1/7/2027) làm rõ các điều kiện và trường hợp đất có vi phạm trước đây được xem xét cấp Giấy chứng nhận (sổ hồng).",
+          "takeaways": [
+            "Khung pháp lý mới tiếp tục hướng tới tháo gỡ tồn đọng lịch sử nhưng vẫn siết chặt quy hoạch và nghĩa vụ tài chính.",
+            "Người mua nhà ở thực cần nắm rõ mốc hiệu lực 1/7/2027 để kiểm tra kỹ tình trạng pháp lý trước khi giao dịch."
+          ],
+          "why": "Kiến thức pháp lý cốt lõi giúp BigBoss tránh rủi ro khi tìm hiểu và xuống tiền mua nhà."
+        },
+        {
+          "id": "vn-basel-liquidity-and-treasury-deposits",
+          "title": "Đề xuất cho ngân hàng tư nhân nhận tiền gửi Kho bạc Nhà nước; Basel cập nhật quy tắc thanh khoản",
+          "source": "CafeF Tài chính - NH",
+          "url": "https://cafef.vn/de-xuat-ngan-hang-tu-nhan-duoc-nhan-tien-gui-cua-kho-bac-nha-nuoc-188261212161146514.chn",
+          "tag": "NGÂN HÀNG · THANH KHOẢN",
+          "summary": "TPBank đề xuất mở rộng danh sách ngân hàng được nhận tiền gửi có kỳ hạn từ nguồn ngân quỹ nhà nước nhàn rỗi sang khối ngân hàng thương mại cổ phần tư nhân đủ chuẩn; cùng lúc, Ủy ban Basel đề xuất cập nhật nguyên tắc quản trị rủi ro thanh khoản ngân hàng.",
+          "takeaways": [
+            "Nếu được thông qua, nguồn vốn chi phí thấp từ Kho bạc sẽ giúp cải thiện thanh khoản và giảm áp lực lãi suất huy động ở khối ngân hàng tư nhân.",
+            "Các chuẩn mực thanh khoản quốc tế (Basel) ngày càng khắt khe hơn trước rủi ro rút tiền nhanh trong kỷ nguyên ngân hàng số."
+          ],
+          "why": "Tác động gián tiếp đến mặt bằng lãi suất vay mua nhà và bối cảnh hoạt động của ngành ngân hàng Việt Nam."
+        }
+      ]
+    }
+  ]
+}

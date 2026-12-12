@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Large Centered Reader Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .drawer.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
+    }
+    .drawer-block { margin-bottom: 24px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
+    }
+    .drawer-tldr { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .drawer { width: 96vw; height: 92vh; border-radius: 10px; }
+      .drawer-head, .drawer-actions { padding: 12px 16px; }
+      .drawer-body { padding: 20px 18px 28px; }
+      .drawer-title { font-size: 24px; }
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-13 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Chủ Nhật, 13/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-13" selected>2026-12-13</option>
+<option value="2026-12-12" >2026-12-12</option>
+<option value="2026-12-11" >2026-12-11</option>
+<option value="2026-12-10" >2026-12-10</option>
+<option value="2026-12-09" >2026-12-09</option>
+<option value="2026-12-08" >2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI, Agents &amp; Robotics</button>
+<button class="pill" data-filter="security" style="--dot:#b45309"><span class="pill-dot"></span>Security &amp; AppSec</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>HashiCorp xác nhận dịch vụ HCP Terraform bị xâm nhập, ảnh hưởng đến một nhóm khách hàng và hiện vẫn đang offline hoàn toàn chưa rõ thời điểm khôi phục.</li>
+<li>CISA đưa lỗ hổng nghiêm trọng trên Vite (CVE-2026-140097, CVSS 9.1) vào danh mục đang bị khai thác thực tế; thư viện Python phổ biến orjson cũng lộ nhiều lỗi RCE chưa có bản vá.</li>
+<li>Hạ tầng &amp; Cloud: AWS chính thức phát hành ELB for Envoy với Nitro isolation; Cloudsmith ra mắt AI Skills Registry quản trị kỹ năng agent như package có phiên bản.</li>
+<li>Thị trường &amp; Crypto: Chuyên gia mật mã Bitcoin kêu gọi ưu tiên số 1 việc chuyển đổi thuật toán chữ ký; các quỹ ETF Bitcoin chấm dứt chuỗi 6 tuần rút vốn với 571 triệu USD đổ vào.</li>
+<li>TP.HCM: Dự án chống ngập do triều 10.000 tỷ đồng dự kiến khánh thành ngày 26/12, Vành đai 3 nhiều gói thầu vượt 97% tiến độ, cùng hướng dẫn mới về cấp sổ hồng theo Luật Đất đai 2026.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="security" data-article-id="cover-hashicorp-hcp-terraform-breach" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">Security &amp; AppSec</span>
+        <span class="mono-tag">MUST-READ · CLOUD &amp; IAC</span>
+        <span class="mono-tag">The Hacker News</span>
+      </div>
+      <h1 class="cover-title">HashiCorp xác nhận HCP Terraform bị xâm nhập, ảnh hưởng khách hàng và dịch vụ vẫn offline</h1>
+      <p class="cover-summary">HashiCorp (thuộc IBM) xác nhận sự cố truy cập trái phép vào dịch vụ quản lý hạ tầng HCP Terraform đã ảnh hưởng tới một nhóm khách hàng. Dịch vụ này đã phải ngắt kết nối từ thứ Tư và trang trạng thái vẫn ghi nhận gián đoạn toàn phần, chưa có mốc thời gian khôi phục cụ thể.</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Tác động trực tiếp đến các đội DevOps/Platform sử dụng Terraform Cloud/HCP để vận hành hạ tầng ngân hàng số và microservices.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Hạ tầng cloud tiếp tục dịch chuyển theo hướng quản trị sâu hơn (AWS managed Envoy, registry cho AI skills), trong khi nghiên cứu mới về mật mã học tạo sức ép nâng cấp giao thức bảo mật.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-aws-elb-envoy" data-search="aws ra mắt chính thức elastic load balancing for envoy với nitro isolation aws chính thức phát hành rộng rãi (ga) loại load balancer chạy envoy mã nguồn mở trên các máy chủ cô lập nitro ngay trong vpc của khách hàng. đội kỹ thuật giữ toàn quyền cấu hình envoy, extensions và xds control plane, còn aws đảm nhận scaling và vá lỗi. infoq" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CLOUD · DEVOPS</span>
+                <span class="story-source">InfoQ</span>
+              </div>
+              <h3 class="story-title">AWS ra mắt chính thức Elastic Load Balancing for Envoy với Nitro Isolation</h3>
+              <p class="story-summary">AWS chính thức phát hành rộng rãi (GA) loại load balancer chạy Envoy mã nguồn mở trên các máy chủ cô lập Nitro ngay trong VPC của khách hàng. Đội kỹ thuật giữ toàn quyền cấu hình Envoy, extensions và xDS control plane, còn AWS đảm nhận scaling và vá lỗi.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-cloudsmith-ai-skills-registry" data-search="cloudsmith ra mắt ai skills registry để quản trị kỹ năng agent như package cloudsmith giới thiệu ai skills registry cho phép lưu trữ, cache và quản trị các agent skills cũng như claude plugins dưới dạng package có đánh phiên bản, đồng thời hỗ trợ proxy từ các kho github tin cậy. infoq" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PLATFORM · AI OPS</span>
+                <span class="story-source">InfoQ</span>
+              </div>
+              <h3 class="story-title">Cloudsmith ra mắt AI Skills Registry để quản trị kỹ năng Agent như package</h3>
+              <p class="story-summary">Cloudsmith giới thiệu AI Skills Registry cho phép lưu trữ, cache và quản trị các agent skills cũng như Claude plugins dưới dạng package có đánh phiên bản, đồng thời hỗ trợ proxy từ các kho GitHub tin cậy.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-ecdlp-subexponential" data-search="công bố thuật toán thời gian dưới hàm mũ cho bài toán logarit rời rạc trên đường cong elliptic (ecdlp) một bài nghiên cứu mới trên iacr eprint đề xuất thuật toán thời gian dưới hàm mũ cho ecdlp, kéo theo tuyên bố chung từ giới nghiên cứu mật mã và thúc đẩy lộ trình khẩn cấp chuyển đổi sang mật mã hậu lượng tử. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTOGRAPHY · SYSTEMS</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">Công bố thuật toán thời gian dưới hàm mũ cho bài toán Logarit rời rạc trên Đường cong Elliptic (ECDLP)</h3>
+              <p class="story-summary">Một bài nghiên cứu mới trên IACR ePrint đề xuất thuật toán thời gian dưới hàm mũ cho ECDLP, kéo theo tuyên bố chung từ giới nghiên cứu mật mã và thúc đẩy lộ trình khẩn cấp chuyển đổi sang mật mã hậu lượng tử.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-wikimedia-hardware-costs" data-search="chi phí phần cứng tăng phi mã: wikimedia tính bài toán hạ tầng cho 2027 trở đi wikimedia phân tích tác động của làn sóng tăng giá phần cứng máy chủ do nhu cầu trung tâm dữ liệu ai bùng nổ, buộc các tổ chức vận hành hạ tầng quy mô lớn phải siết chặt hiệu suất sử dụng tài nguyên từ năm 2027. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">INFRASTRUCTURE · FINOPS</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">Chi phí phần cứng tăng phi mã: Wikimedia tính bài toán hạ tầng cho 2027 trở đi</h3>
+              <p class="story-summary">Wikimedia phân tích tác động của làn sóng tăng giá phần cứng máy chủ do nhu cầu trung tâm dữ liệu AI bùng nổ, buộc các tổ chức vận hành hạ tầng quy mô lớn phải siết chặt hiệu suất sử dụng tài nguyên từ năm 2027.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI, Agents &amp; Robotics</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">AI agent tiếp tục chứng minh hiệu quả về chi phí ở tác vụ kỹ thuật (GPT-6.3 Astra, Datasette Agent), đồng thời mở rộng mạnh sang điều khiển hạ tầng vật lý và phần cứng.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-simon-gpt-63-astra" data-search="đánh giá gpt-6.3 astra: dẫn đầu terminal-bench 4.1 với chi phí bằng 1/10 claude fable 5.2 simon willison phân tích loạt benchmark của gpt-6.3 astra: trên terminal-bench 4.1, model này vượt cả gemini 4 neon và claude fable 5.2 với chi phí mỗi tác vụ chỉ bằng 1/10 fable (giá api giữ ở mức 8 usd/triệu input token và 40 usd/triệu output token). simon willison" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MODELS · BENCHMARK</span>
+                <span class="story-source">Simon Willison</span>
+              </div>
+              <h3 class="story-title">Đánh giá GPT-6.3 Astra: Dẫn đầu Terminal-Bench 4.1 với chi phí bằng 1/10 Claude Fable 5.2</h3>
+              <p class="story-summary">Simon Willison phân tích loạt benchmark của GPT-6.3 Astra: trên Terminal-Bench 4.1, model này vượt cả Gemini 4 Neon và Claude Fable 5.2 với chi phí mỗi tác vụ chỉ bằng 1/10 Fable (giá API giữ ở mức 8 USD/triệu input token và 40 USD/triệu output token).</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-deepmind-power-grid" data-search="google deepmind dùng canos-pst và canos-switch giải tỏa tắc nghẽn lưới điện trong vài mili-giây google deepmind giới thiệu bộ mô hình canos-pst và canos-switch hỗ trợ các đơn vị vận hành lưới điện xử lý tình trạng quá tải và tắc nghẽn truyền tải chỉ trong vài mili-giây. google deepmind" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PHYSICAL AI · INFRA</span>
+                <span class="story-source">Google DeepMind</span>
+              </div>
+              <h3 class="story-title">Google DeepMind dùng CANOS-PST và CANOS-Switch giải tỏa tắc nghẽn lưới điện trong vài mili-giây</h3>
+              <p class="story-summary">Google DeepMind giới thiệu bộ mô hình CANOS-PST và CANOS-Switch hỗ trợ các đơn vị vận hành lưới điện xử lý tình trạng quá tải và tắc nghẽn truyền tải chỉ trong vài mili-giây.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-datasette-graphql-agent" data-search="datasette bổ sung hỗ trợ graphql và cho phép ai agent tự lắp ráp truy vấn bản cập nhật datasette-graphql 3.2a0 tích hợp trực tiếp với datasette agent, cấp cho ai agent bộ công cụ để tự động soạn thảo, chạy thử và tinh chỉnh các truy vấn graphql trên cơ sở dữ liệu sqlite. simon willison" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI AGENTS · DATA</span>
+                <span class="story-source">Simon Willison</span>
+              </div>
+              <h3 class="story-title">Datasette bổ sung hỗ trợ GraphQL và cho phép AI Agent tự lắp ráp truy vấn</h3>
+              <p class="story-summary">Bản cập nhật datasette-graphql 3.2a0 tích hợp trực tiếp với Datasette Agent, cấp cho AI agent bộ công cụ để tự động soạn thảo, chạy thử và tinh chỉnh các truy vấn GraphQL trên cơ sở dữ liệu SQLite.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-openai-china-hardware-unit" data-search="openai lập pháp nhân tại thượng hải để hỗ trợ chuỗi cung ứng thiết bị ai openai đã đăng ký thành lập đơn vị tại khu thương mại tự do thượng hải nhằm hỗ trợ trực tiếp chuỗi cung ứng cho các thiết bị phần cứng ai thế hệ mới của hãng. tech in asia" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">HARDWARE · SUPPLY CHAIN</span>
+                <span class="story-source">Tech in Asia</span>
+              </div>
+              <h3 class="story-title">OpenAI lập pháp nhân tại Thượng Hải để hỗ trợ chuỗi cung ứng thiết bị AI</h3>
+              <p class="story-summary">OpenAI đã đăng ký thành lập đơn vị tại khu thương mại tự do Thượng Hải nhằm hỗ trợ trực tiếp chuỗi cung ứng cho các thiết bị phần cứng AI thế hệ mới của hãng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="security" style="--accent:#b45309">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Security &amp; AppSec</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Nhiều lỗ hổng nghiêm trọng trong công cụ dev (Vite, orjson) bị nhắm mục tiêu, đồng thời kẻ tấn công bắt đầu dùng AI agent để tự động săn tìm secret sau khi xâm nhập.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="sec-vite-cve-2026-140097" data-search="tin tặc khai thác lỗ hổng nghiêm trọng vite (cve-2026-140097) để phát tán havoc c2 — cisa thêm vào kev kẻ tấn công đang tích cực khai thác lỗ hổng cve-2026-140097 (cvss 9.1) do lỗi escaping trong công cụ build/dev server vite để nạp shellcode viết bằng rust và triển khai framework điều khiển từ xa havoc. cisa đã lập tức đưa lỗ hổng này vào danh mục kev. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CVE · FRONTEND</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Tin tặc khai thác lỗ hổng nghiêm trọng Vite (CVE-2026-140097) để phát tán Havoc C2 — CISA thêm vào KEV</h3>
+              <p class="story-summary">Kẻ tấn công đang tích cực khai thác lỗ hổng CVE-2026-140097 (CVSS 9.1) do lỗi escaping trong công cụ build/dev server Vite để nạp shellcode viết bằng Rust và triển khai framework điều khiển từ xa Havoc. CISA đã lập tức đưa lỗ hổng này vào danh mục KEV.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-orjson-unpatched-rce" data-search="thư viện python orjson tồn tại nhiều lỗ hổng rce nghiêm trọng chưa được vá nhiều lỗ hổng mức độ nghiêm trọng trong orjson — thư viện xử lý json hiệu năng cao rất phổ biến trong hệ sinh thái python — hiện vẫn chưa có bản vá, cho phép kẻ tấn công leo thang đặc quyền, đọc dữ liệu nhạy cảm và thực thi mã tùy ý. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">APPSEC · SUPPLY CHAIN</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Thư viện Python orjson tồn tại nhiều lỗ hổng RCE nghiêm trọng chưa được vá</h3>
+              <p class="story-summary">Nhiều lỗ hổng mức độ nghiêm trọng trong orjson — thư viện xử lý JSON hiệu năng cao rất phổ biến trong hệ sinh thái Python — hiện vẫn chưa có bản vá, cho phép kẻ tấn công leo thang đặc quyền, đọc dữ liệu nhạy cảm và thực thi mã tùy ý.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-nemesiis-artex-ai" data-search="tin tặc nemesiis dùng framework ai artex tự động săn tìm asp.net keys và thông tin db microsoft ghi nhận nhóm tin tặc khai thác lỗ hổng nemesiis đã sử dụng framework ai artex để tự động truy lùng machine keys, thông tin kết nối cơ sở dữ liệu và secret trên máy chủ bị xâm nhập chỉ trong vòng 1 giây sau khi thực thi mã. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI THREATS · BACKEND</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Tin tặc NemesIIS dùng framework AI ARTEX tự động săn tìm ASP.NET keys và thông tin DB</h3>
+              <p class="story-summary">Microsoft ghi nhận nhóm tin tặc khai thác lỗ hổng NemesIIS đã sử dụng framework AI ARTEX để tự động truy lùng machine keys, thông tin kết nối cơ sở dữ liệu và secret trên máy chủ bị xâm nhập chỉ trong vòng 1 giây sau khi thực thi mã.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-ryanair-apexx-breach" data-search="ryanair lộ dữ liệu 500.000 hành khách từ sự cố tại đối tác thanh toán apexx hãng hàng không ryanair thông báo sự cố rò rỉ dữ liệu tại nhà cung cấp dịch vụ thanh toán bên thứ ba apexx đã làm lộ thông tin cá nhân của khoảng 500.000 hành khách. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BREACH · FINTECH</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Ryanair lộ dữ liệu 500.000 hành khách từ sự cố tại đối tác thanh toán APEXX</h3>
+              <p class="story-summary">Hãng hàng không Ryanair thông báo sự cố rò rỉ dữ liệu tại nhà cung cấp dịch vụ thanh toán bên thứ ba APEXX đã làm lộ thông tin cá nhân của khoảng 500.000 hành khách.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Thị trường tài chính giằng co trước bài toán lạm phát–tăng trưởng của Fed, trong khi mảng crypto vừa đón dòng tiền ETF quay lại vừa đối mặt áp lực nâng cấp mật mã.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-bitcoin-new-signature-priority" data-search="chuyên gia mật mã bitcoin: chuyển sang thuật toán chữ ký mới phải là ưu tiên số 1 nhà mật mã học tim ruffing cảnh báo hướng tấn công mới do openai và anthropic phát hiện có thể chỉ tốn chi phí lớn một lần ban đầu, sau đó việc phá từng khóa riêng tư sẽ trở nên rất rẻ — buộc cộng đồng bitcoin phải coi việc nâng cấp chữ ký là ưu tiên hàng đầu. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · SECURITY</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Chuyên gia mật mã Bitcoin: Chuyển sang thuật toán chữ ký mới phải là ưu tiên số 1</h3>
+              <p class="story-summary">Nhà mật mã học Tim Ruffing cảnh báo hướng tấn công mới do OpenAI và Anthropic phát hiện có thể chỉ tốn chi phí lớn một lần ban đầu, sau đó việc phá từng khóa riêng tư sẽ trở nên rất rẻ — buộc cộng đồng Bitcoin phải coi việc nâng cấp chữ ký là ưu tiên hàng đầu.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-btc-etf-571m-inflow" data-search="etf bitcoin chấm dứt chuỗi 6 tuần rút vốn với dòng tiền vào 571 triệu usd bất chấp nhịp giảm vào ngày thứ sáu, các quỹ etf bitcoin vẫn ghi nhận dòng tiền vào ròng 571 triệu usd trong tuần, chấm dứt chuỗi 6 tuần liên tiếp bị rút vốn; riêng nhóm etf spot tại mỹ hút 493,3 triệu usd. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · ETF</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">ETF Bitcoin chấm dứt chuỗi 6 tuần rút vốn với dòng tiền vào 571 triệu USD</h3>
+              <p class="story-summary">Bất chấp nhịp giảm vào ngày thứ Sáu, các quỹ ETF Bitcoin vẫn ghi nhận dòng tiền vào ròng 571 triệu USD trong tuần, chấm dứt chuỗi 6 tuần liên tiếp bị rút vốn; riêng nhóm ETF spot tại Mỹ hút 493,3 triệu USD.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-janus-henderson-fed-dilemma" data-search="janus henderson cảnh báo rủi ro cho thị trường tăng trưởng khi fed tiến thoái lưỡng nan đại diện janus henderson investors cảnh báo cục dự trữ liên bang mỹ (fed) đang đứng trước thế khó khi nỗi lo suy giảm tăng trưởng gia tăng đúng lúc một số quan chức fed vẫn phát tín hiệu lo ngại lạm phát và bỏ ngỏ tăng lãi suất. cnbc finance" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MACRO · FED</span>
+                <span class="story-source">CNBC Finance</span>
+              </div>
+              <h3 class="story-title">Janus Henderson cảnh báo rủi ro cho thị trường tăng trưởng khi Fed tiến thoái lưỡng nan</h3>
+              <p class="story-summary">Đại diện Janus Henderson Investors cảnh báo Cục Dự trữ Liên bang Mỹ (Fed) đang đứng trước thế khó khi nỗi lo suy giảm tăng trưởng gia tăng đúng lúc một số quan chức Fed vẫn phát tín hiệu lo ngại lạm phát và bỏ ngỏ tăng lãi suất.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-hylo-solana-exploit" data-search="giao thức defi hylo trên solana bị tấn công rút ruột 5,2 triệu usd trong 12 giây kẻ tấn công đã khai thác thành công giao thức hylo trên mạng lưới solana, chiếm đoạt 5,2 triệu usd chỉ trong vòng 12 giây và để lại thông điệp khiêu khích on-chain. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DEFI · EXPLOIT</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Giao thức DeFi Hylo trên Solana bị tấn công rút ruột 5,2 triệu USD trong 12 giây</h3>
+              <p class="story-summary">Kẻ tấn công đã khai thác thành công giao thức Hylo trên mạng lưới Solana, chiếm đoạt 5,2 triệu USD chỉ trong vòng 12 giây và để lại thông điệp khiêu khích on-chain.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Hạ tầng trọng điểm tại TP.HCM (chống ngập 10.000 tỷ, Vành đai 3) đồng loạt về đích cuối năm, đi kèm những cập nhật pháp lý quan trọng từ Luật Đất đai 2026.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-hcmc-flood-control-10000b" data-search="dự án chống ngập do triều 10.000 tỷ đồng tại tp.hcm dự kiến khánh thành ngày 26/12 công trình giải quyết ngập do triều khu vực tp.hcm (giai đoạn 1) với tổng mức đầu tư khoảng 10.000 tỷ đồng dự kiến chính thức khánh thành vào ngày 26/12 tới sau nhiều năm chờ đợi. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">HẠ TẦNG · TP.HCM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Dự án chống ngập do triều 10.000 tỷ đồng tại TP.HCM dự kiến khánh thành ngày 26/12</h3>
+              <p class="story-summary">Công trình giải quyết ngập do triều khu vực TP.HCM (giai đoạn 1) với tổng mức đầu tư khoảng 10.000 tỷ đồng dự kiến chính thức khánh thành vào ngày 26/12 tới sau nhiều năm chờ đợi.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-hcmc-ring-road-3" data-search="vành đai 3 tp.hcm tăng tốc về đích, nhiều gói thầu vượt 97% giá trị hợp đồng các đoạn tuyến vành đai 3 tp.hcm đang bám sát kế hoạch thông xe toàn tuyến năm 2026, trong đó nhiều gói thầu trọng điểm đã hoàn thành trên 97% giá trị hợp đồng. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">HẠ TẦNG · TP.HCM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Vành đai 3 TP.HCM tăng tốc về đích, nhiều gói thầu vượt 97% giá trị hợp đồng</h3>
+              <p class="story-summary">Các đoạn tuyến Vành đai 3 TP.HCM đang bám sát kế hoạch thông xe toàn tuyến năm 2026, trong đó nhiều gói thầu trọng điểm đã hoàn thành trên 97% giá trị hợp đồng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-land-law-2026-pink-book" data-search="luật đất đai 2026 (hiệu lực 1/7/2027): những trường hợp đất có vi phạm nào được cấp sổ hồng? văn phòng chủ tịch nước công bố lệnh ban hành các luật mới được quốc hội khóa xvi thông qua, trong đó luật đất đai 2026 (có hiệu lực từ 1/7/2027) làm rõ các điều kiện và trường hợp đất có vi phạm trước đây được xem xét cấp giấy chứng nhận (sổ hồng). thanh niên kinh tế" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PHÁP LÝ · ĐẤT ĐAI</span>
+                <span class="story-source">Thanh Niên Kinh tế</span>
+              </div>
+              <h3 class="story-title">Luật Đất đai 2026 (hiệu lực 1/7/2027): Những trường hợp đất có vi phạm nào được cấp sổ hồng?</h3>
+              <p class="story-summary">Văn phòng Chủ tịch nước công bố lệnh ban hành các luật mới được Quốc hội khóa XVI thông qua, trong đó Luật Đất đai 2026 (có hiệu lực từ 1/7/2027) làm rõ các điều kiện và trường hợp đất có vi phạm trước đây được xem xét cấp Giấy chứng nhận (sổ hồng).</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-basel-liquidity-and-treasury-deposits" data-search="đề xuất cho ngân hàng tư nhân nhận tiền gửi kho bạc nhà nước; basel cập nhật quy tắc thanh khoản tpbank đề xuất mở rộng danh sách ngân hàng được nhận tiền gửi có kỳ hạn từ nguồn ngân quỹ nhà nước nhàn rỗi sang khối ngân hàng thương mại cổ phần tư nhân đủ chuẩn; cùng lúc, ủy ban basel đề xuất cập nhật nguyên tắc quản trị rủi ro thanh khoản ngân hàng. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">NGÂN HÀNG · THANH KHOẢN</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">Đề xuất cho ngân hàng tư nhân nhận tiền gửi Kho bạc Nhà nước; Basel cập nhật quy tắc thanh khoản</h3>
+              <p class="story-summary">TPBank đề xuất mở rộng danh sách ngân hàng được nhận tiền gửi có kỳ hạn từ nguồn ngân quỹ nhà nước nhàn rỗi sang khối ngân hàng thương mại cổ phần tư nhân đủ chuẩn; cùng lúc, Ủy ban Basel đề xuất cập nhật nguyên tắc quản trị rủi ro thanh khoản ngân hàng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-hashicorp-hcp-terraform-breach": {"title": "HashiCorp xác nhận HCP Terraform bị xâm nhập, ảnh hưởng khách hàng và dịch vụ vẫn offline", "topic_name": "Security & AppSec", "tag": "MUST-READ · CLOUD & IAC", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html", "summary": "HashiCorp (thuộc IBM) xác nhận sự cố truy cập trái phép vào dịch vụ quản lý hạ tầng HCP Terraform đã ảnh hưởng tới một nhóm khách hàng. Dịch vụ này đã phải ngắt kết nối từ thứ Tư và trang trạng thái vẫn ghi nhận gián đoạn toàn phần, chưa có mốc thời gian khôi phục cụ thể.", "takeaways": ["HCP Terraform nắm giữ state file, biến môi trường và thông tin xác thực cloud của nhiều doanh nghiệp — điểm tấn công cực nhạy cảm trong chuỗi cung ứng DevOps.", "Các đội hạ tầng cần rà soát ngay việc lưu trữ Terraform state, xoay vòng (rotate) các cloud credentials và lên phương án dự phòng khi SaaS IaC gián đoạn kéo dài.", "Tiếp nối sự cố GitHub gần đây, xu hướng tấn công nhắm thẳng vào công cụ CI/CD và IaC đang leo thang rõ rệt."], "why": "Tác động trực tiếp đến các đội DevOps/Platform sử dụng Terraform Cloud/HCP để vận hành hạ tầng ngân hàng số và microservices.", "color": "#c83714"}, "eng-aws-elb-envoy": {"title": "AWS ra mắt chính thức Elastic Load Balancing for Envoy với Nitro Isolation", "topic_name": "Engineering & DevOps", "tag": "CLOUD · DEVOPS", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/elb-envoy-generally-available/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global", "summary": "AWS chính thức phát hành rộng rãi (GA) loại load balancer chạy Envoy mã nguồn mở trên các máy chủ cô lập Nitro ngay trong VPC của khách hàng. Đội kỹ thuật giữ toàn quyền cấu hình Envoy, extensions và xDS control plane, còn AWS đảm nhận scaling và vá lỗi.", "takeaways": ["Giải quyết bài toán vận hành nặng nề khi tự host Envoy proxy ở quy mô lớn mà không phải hy sinh tính linh hoạt của cấu hình xDS.", "Cô lập phần cứng bằng AWS Nitro giúp tăng cường độ an toàn cho các workload yêu cầu tuân thủ nghiêm ngặt."], "why": "Lựa chọn rất đáng cân nhắc cho các hệ thống microservices chạy trên AWS đang dùng Envoy làm API gateway hoặc service mesh.", "color": "#1d4ed8"}, "eng-cloudsmith-ai-skills-registry": {"title": "Cloudsmith ra mắt AI Skills Registry để quản trị kỹ năng Agent như package", "topic_name": "Engineering & DevOps", "tag": "PLATFORM · AI OPS", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/cloudsmith-ai-skill-registry/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global", "summary": "Cloudsmith giới thiệu AI Skills Registry cho phép lưu trữ, cache và quản trị các agent skills cũng như Claude plugins dưới dạng package có đánh phiên bản, đồng thời hỗ trợ proxy từ các kho GitHub tin cậy.", "takeaways": ["Đưa quản trị AI agent vào đúng quy chuẩn artifact/package management như Maven hay npm trong doanh nghiệp.", "Giảm rủi ro chuỗi cung ứng khi dev cài đặt skill/plugin trôi nổi không qua kiểm duyệt."], "why": "Gợi ý hướng chuẩn hóa quy trình quản trị công cụ AI coding cho đội ngũ kỹ thuật doanh nghiệp.", "color": "#1d4ed8"}, "eng-ecdlp-subexponential": {"title": "Công bố thuật toán thời gian dưới hàm mũ cho bài toán Logarit rời rạc trên Đường cong Elliptic (ECDLP)", "topic_name": "Engineering & DevOps", "tag": "CRYPTOGRAPHY · SYSTEMS", "source": "Lobsters", "url": "https://eprint.iacr.org/2026/3187", "summary": "Một bài nghiên cứu mới trên IACR ePrint đề xuất thuật toán thời gian dưới hàm mũ cho ECDLP, kéo theo tuyên bố chung từ giới nghiên cứu mật mã và thúc đẩy lộ trình khẩn cấp chuyển đổi sang mật mã hậu lượng tử.", "takeaways": ["Các hệ thống dựa trên đường cong elliptic (TLS, JWT ES256, SSH keys, chữ ký số) cần sớm có kế hoạch chuyển đổi thuật toán.", "Các trình duyệt lớn dự kiến bắt đầu từ chối chứng chỉ CA P-256 từ tháng 3/2027."], "why": "Liên quan trực tiếp đến lớp bảo mật giao tiếp, xác thực API và chứng chỉ số trong hệ thống backend fintech.", "color": "#1d4ed8"}, "eng-wikimedia-hardware-costs": {"title": "Chi phí phần cứng tăng phi mã: Wikimedia tính bài toán hạ tầng cho 2027 trở đi", "topic_name": "Engineering & DevOps", "tag": "INFRASTRUCTURE · FINOPS", "source": "Lobsters", "url": "https://diff.wikimedia.org/2026/12/11/skyrocketing-hardware-costs-what-this-means-for-the-wikimedia-communities-in-2027-and-beyond/", "summary": "Wikimedia phân tích tác động của làn sóng tăng giá phần cứng máy chủ do nhu cầu trung tâm dữ liệu AI bùng nổ, buộc các tổ chức vận hành hạ tầng quy mô lớn phải siết chặt hiệu suất sử dụng tài nguyên từ năm 2027.", "takeaways": ["Áp lực chi phí phần cứng và điện năng đang lan rộng từ mảng AI sang toàn bộ hạ tầng compute truyền thống.", "Tối ưu hiệu năng ứng dụng (CPU/RAM footprint) và FinOps sẽ trở thành kỹ năng bắt buộc với kỹ sư backend/DevOps."], "why": "Góc nhìn thực tế giúp đội kỹ thuật chủ động hơn trong bài toán tối ưu chi phí cloud và tài nguyên JVM.", "color": "#1d4ed8"}, "ai-simon-gpt-63-astra": {"title": "Đánh giá GPT-6.3 Astra: Dẫn đầu Terminal-Bench 4.1 với chi phí bằng 1/10 Claude Fable 5.2", "topic_name": "AI, Agents & Robotics", "tag": "MODELS · BENCHMARK", "source": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/", "summary": "Simon Willison phân tích loạt benchmark của GPT-6.3 Astra: trên Terminal-Bench 4.1, model này vượt cả Gemini 4 Neon và Claude Fable 5.2 với chi phí mỗi tác vụ chỉ bằng 1/10 Fable (giá API giữ ở mức 8 USD/triệu input token và 40 USD/triệu output token).", "takeaways": ["Hiệu năng trên tác vụ terminal/coding dài hơi cải thiện rõ rệt trong khi giữ mức giá dễ tiếp cận hơn nhiều cho agent tự hành.", "Artificial Analysis vẫn xếp Fable 5.2 Max nhỉnh hơn 1 điểm tổng thể, tạo thế cạnh tranh sát nút giữa hai hãng."], "why": "Cơ sở thực tế để BigBoss so sánh hiệu quả/chi phí khi chọn model chạy coding agent và workflow tự động.", "color": "#7c3aed"}, "ai-deepmind-power-grid": {"title": "Google DeepMind dùng CANOS-PST và CANOS-Switch giải tỏa tắc nghẽn lưới điện trong vài mili-giây", "topic_name": "AI, Agents & Robotics", "tag": "PHYSICAL AI · INFRA", "source": "Google DeepMind", "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/", "summary": "Google DeepMind giới thiệu bộ mô hình CANOS-PST và CANOS-Switch hỗ trợ các đơn vị vận hành lưới điện xử lý tình trạng quá tải và tắc nghẽn truyền tải chỉ trong vài mili-giây.", "takeaways": ["Minh chứng rõ nét cho xu hướng Physical AI: đưa mô hình học sâu vào điều khiển hạ tầng vật lý thời gian thực với độ trễ cực thấp.", "Đặc biệt quan trọng khi nhu cầu điện năng từ các trung tâm dữ liệu AI ngày càng gây áp lực lên lưới điện quốc gia."], "why": "Cho thấy AI đang vượt khỏi màn hình chat để trực tiếp tối ưu hóa các hệ thống kỹ thuật vật lý phức tạp.", "color": "#7c3aed"}, "ai-datasette-graphql-agent": {"title": "Datasette bổ sung hỗ trợ GraphQL và cho phép AI Agent tự lắp ráp truy vấn", "topic_name": "AI, Agents & Robotics", "tag": "AI AGENTS · DATA", "source": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/", "summary": "Bản cập nhật datasette-graphql 3.2a0 tích hợp trực tiếp với Datasette Agent, cấp cho AI agent bộ công cụ để tự động soạn thảo, chạy thử và tinh chỉnh các truy vấn GraphQL trên cơ sở dữ liệu SQLite.", "takeaways": ["Thể hiện mẫu thiết kế agent thực dụng: kết hợp schema rõ ràng (GraphQL) với vòng lặp tự kiểm thử giúp giảm hẳn lỗi sinh truy vấn sai.", "Rút ngắn thời gian khai thác dữ liệu mà không cần viết thủ công các câu query phức tạp."], "why": "Ý tưởng hay để áp dụng khi xây dựng trợ lý nội bộ hoặc công cụ truy vấn dữ liệu tự động.", "color": "#7c3aed"}, "ai-openai-china-hardware-unit": {"title": "OpenAI lập pháp nhân tại Thượng Hải để hỗ trợ chuỗi cung ứng thiết bị AI", "topic_name": "AI, Agents & Robotics", "tag": "HARDWARE · SUPPLY CHAIN", "source": "Tech in Asia", "url": "https://www.techinasia.com/news/openai-sets-china-unit-support-ai-device-supply-chain", "summary": "OpenAI đã đăng ký thành lập đơn vị tại khu thương mại tự do Thượng Hải nhằm hỗ trợ trực tiếp chuỗi cung ứng cho các thiết bị phần cứng AI thế hệ mới của hãng.", "takeaways": ["Xác nhận bước tiến nghiêm túc của OpenAI vào thị trường thiết bị phần cứng AI vật lý.", "Dù căng thẳng công nghệ gia tăng, hệ sinh thái sản xuất phần cứng tại Trung Quốc vẫn là mắt xích khó thay thế."], "why": "Tín hiệu sớm về làn sóng thiết bị AI cá nhân mới trong năm 2027.", "color": "#7c3aed"}, "sec-vite-cve-2026-140097": {"title": "Tin tặc khai thác lỗ hổng nghiêm trọng Vite (CVE-2026-140097) để phát tán Havoc C2 — CISA thêm vào KEV", "topic_name": "Security & AppSec", "tag": "CVE · FRONTEND", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html", "summary": "Kẻ tấn công đang tích cực khai thác lỗ hổng CVE-2026-140097 (CVSS 9.1) do lỗi escaping trong công cụ build/dev server Vite để nạp shellcode viết bằng Rust và triển khai framework điều khiển từ xa Havoc. CISA đã lập tức đưa lỗ hổng này vào danh mục KEV.", "takeaways": ["Tuyệt đối không để lộ Vite dev server ra mạng công cộng và cần cập nhật phiên bản Vite đã vá ngay lập tức.", "Kẻ tấn công dùng kỹ thuật giấu shellcode tinh vi trong dữ liệu vô hại để qua mặt các bộ lọc phát hiện truyền thống."], "why": "Liên quan trực tiếp đến các dự án frontend hiện đại dùng Vite — cần kiểm tra lại cả môi trường dev lẫn CI/CD.", "color": "#b45309"}, "sec-orjson-unpatched-rce": {"title": "Thư viện Python orjson tồn tại nhiều lỗ hổng RCE nghiêm trọng chưa được vá", "topic_name": "Security & AppSec", "tag": "APPSEC · SUPPLY CHAIN", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/", "summary": "Nhiều lỗ hổng mức độ nghiêm trọng trong orjson — thư viện xử lý JSON hiệu năng cao rất phổ biến trong hệ sinh thái Python — hiện vẫn chưa có bản vá, cho phép kẻ tấn công leo thang đặc quyền, đọc dữ liệu nhạy cảm và thực thi mã tùy ý.", "takeaways": ["Các dịch vụ Python/AI backend nhận payload JSON từ bên ngoài cần rà soát ngay xem có phụ thuộc vào orjson hay không.", "Cân nhắc tạm thời chuyển sang thư viện JSON chuẩn hoặc bổ sung lớp validate/sandbox chặt chẽ cho dữ liệu đầu vào."], "why": "Rất nhiều dịch vụ AI, data pipeline và script tự động hóa hiện nay sử dụng orjson làm dependency ngầm.", "color": "#b45309"}, "sec-nemesiis-artex-ai": {"title": "Tin tặc NemesIIS dùng framework AI ARTEX tự động săn tìm ASP.NET keys và thông tin DB", "topic_name": "Security & AppSec", "tag": "AI THREATS · BACKEND", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html", "summary": "Microsoft ghi nhận nhóm tin tặc khai thác lỗ hổng NemesIIS đã sử dụng framework AI ARTEX để tự động truy lùng machine keys, thông tin kết nối cơ sở dữ liệu và secret trên máy chủ bị xâm nhập chỉ trong vòng 1 giây sau khi thực thi mã.", "takeaways": ["Tốc độ khai thác hậu xâm nhập (post-exploitation) bằng AI nhanh vượt xa khả năng phản ứng thủ công của đội SOC.", "Nếu secret/machine key bị đánh cắp, kẻ tấn công vẫn có thể duy trì quyền truy cập ngay cả khi lỗ hổng ban đầu đã được vá."], "why": "Nhắc nhở quan trọng về nguyên tắc xoay vòng secret và không lưu credential dạng plaintext trên máy chủ ứng dụng.", "color": "#b45309"}, "sec-ryanair-apexx-breach": {"title": "Ryanair lộ dữ liệu 500.000 hành khách từ sự cố tại đối tác thanh toán APEXX", "topic_name": "Security & AppSec", "tag": "BREACH · FINTECH", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/", "summary": "Hãng hàng không Ryanair thông báo sự cố rò rỉ dữ liệu tại nhà cung cấp dịch vụ thanh toán bên thứ ba APEXX đã làm lộ thông tin cá nhân của khoảng 500.000 hành khách.", "takeaways": ["Rủi ro từ đối tác thanh toán (third-party payment provider) tiếp tục là điểm yếu lớn của doanh nghiệp dù hệ thống lõi an toàn.", "Cần áp dụng nguyên tắc giảm thiểu dữ liệu (data minimization) và tokenization khi tích hợp cổng thanh toán."], "why": "Bài học trực tiếp cho các kỹ sư làm trong mảng fintech/ngân hàng số khi thiết kế tích hợp với đối tác thanh toán ngoài.", "color": "#b45309"}, "fin-bitcoin-new-signature-priority": {"title": "Chuyên gia mật mã Bitcoin: Chuyển sang thuật toán chữ ký mới phải là ưu tiên số 1", "topic_name": "Fintech & Markets", "tag": "CRYPTO · SECURITY", "source": "The Block", "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046", "summary": "Nhà mật mã học Tim Ruffing cảnh báo hướng tấn công mới do OpenAI và Anthropic phát hiện có thể chỉ tốn chi phí lớn một lần ban đầu, sau đó việc phá từng khóa riêng tư sẽ trở nên rất rẻ — buộc cộng đồng Bitcoin phải coi việc nâng cấp chữ ký là ưu tiên hàng đầu.", "takeaways": ["Rủi ro mật mã không còn là câu chuyện xa vời mà đã bắt đầu tác động trực tiếp đến định giá và lộ trình kỹ thuật của Bitcoin.", "Các tổ chức lưu ký và nhà đầu tư cần theo sát lộ trình nâng cấp ví và giao thức chống lượng tử."], "why": "Yếu tố nền tảng có thể tạo biến động lớn cho thị trường crypto trong trung và dài hạn.", "color": "#047857"}, "fin-btc-etf-571m-inflow": {"title": "ETF Bitcoin chấm dứt chuỗi 6 tuần rút vốn với dòng tiền vào 571 triệu USD", "topic_name": "Fintech & Markets", "tag": "CRYPTO · ETF", "source": "The Block", "url": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042", "summary": "Bất chấp nhịp giảm vào ngày thứ Sáu, các quỹ ETF Bitcoin vẫn ghi nhận dòng tiền vào ròng 571 triệu USD trong tuần, chấm dứt chuỗi 6 tuần liên tiếp bị rút vốn; riêng nhóm ETF spot tại Mỹ hút 493,3 triệu USD.", "takeaways": ["Bitcoin và Hyperliquid là hai nhóm hiếm hoi trong 15 danh mục quỹ crypto ghi nhận dòng tiền dương tuần qua.", "Cho thấy lực cầu tổ chức đang quay lại hấp thụ nguồn cung ở vùng giá điều chỉnh."], "why": "Chỉ báo dòng tiền quan trọng cho việc theo dõi tâm lý thị trường và chiến lược trading.", "color": "#047857"}, "fin-janus-henderson-fed-dilemma": {"title": "Janus Henderson cảnh báo rủi ro cho thị trường tăng trưởng khi Fed tiến thoái lưỡng nan", "topic_name": "Fintech & Markets", "tag": "MACRO · FED", "source": "CNBC Finance", "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html", "summary": "Đại diện Janus Henderson Investors cảnh báo Cục Dự trữ Liên bang Mỹ (Fed) đang đứng trước thế khó khi nỗi lo suy giảm tăng trưởng gia tăng đúng lúc một số quan chức Fed vẫn phát tín hiệu lo ngại lạm phát và bỏ ngỏ tăng lãi suất.", "takeaways": ["Biến động vĩ mô có thể tăng mạnh vào đầu năm 2027 nếu dữ liệu lạm phát dịch vụ không hạ nhiệt.", "Các quỹ lớn như Pimco bắt đầu khuyến nghị phân bổ thêm vào ETF trái phiếu lợi suất cao để phòng thủ biến động."], "why": "Chính sách lãi suất của Fed chi phối trực tiếp tỷ giá, dòng vốn ngoại và định giá tài sản rủi ro.", "color": "#047857"}, "fin-hylo-solana-exploit": {"title": "Giao thức DeFi Hylo trên Solana bị tấn công rút ruột 5,2 triệu USD trong 12 giây", "topic_name": "Fintech & Markets", "tag": "DEFI · EXPLOIT", "source": "The Block", "url": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033", "summary": "Kẻ tấn công đã khai thác thành công giao thức Hylo trên mạng lưới Solana, chiếm đoạt 5,2 triệu USD chỉ trong vòng 12 giây và để lại thông điệp khiêu khích on-chain.", "takeaways": ["Tốc độ rút thanh khoản on-chain chỉ tính bằng giây khiến cơ chế can thiệp thủ công gần như vô tác dụng nếu thiếu circuit breaker tự động.", "Nhắc nhở rủi ro smart contract khi phân bổ vốn vào các giao thức DeFi mới."], "why": "Thông tin quản trị rủi ro cần thiết nếu BigBoss có tương tác hoặc xây dựng bot giao dịch trên hệ sinh thái Solana/DeFi.", "color": "#047857"}, "vn-hcmc-flood-control-10000b": {"title": "Dự án chống ngập do triều 10.000 tỷ đồng tại TP.HCM dự kiến khánh thành ngày 26/12", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "HẠ TẦNG · TP.HCM", "source": "CafeF BĐS", "url": "https://cafef.vn/sap-khanh-thanh-du-an-chong-ngap-10000-ty-dong-o-tphcm-188261212215801299.chn", "summary": "Công trình giải quyết ngập do triều khu vực TP.HCM (giai đoạn 1) với tổng mức đầu tư khoảng 10.000 tỷ đồng dự kiến chính thức khánh thành vào ngày 26/12 tới sau nhiều năm chờ đợi.", "takeaways": ["Kỳ vọng giải quyết căn cơ tình trạng ngập do triều cường tại khu vực Nam Sài Gòn, Quận 7, Nhà Bè và nhiều quận nội đô.", "Tạo cú hích thực chất về chất lượng sống và sức hút cho phân khúc nhà ở thực tại các khu vực vốn bị e ngại vì ngập."], "why": "Thông tin cực hữu ích cho BigBoss khi đánh giá khu vực mua nhà ở thực tại TP.HCM.", "color": "#c83714"}, "vn-hcmc-ring-road-3": {"title": "Vành đai 3 TP.HCM tăng tốc về đích, nhiều gói thầu vượt 97% giá trị hợp đồng", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "HẠ TẦNG · TP.HCM", "source": "CafeF BĐS", "url": "https://cafef.vn/hinh-anh-duong-vanh-dai-3-tphcm-truoc-ke-hoach-thong-xe-toan-tuyen-nam-2026-18826121222013618.chn", "summary": "Các đoạn tuyến Vành đai 3 TP.HCM đang bám sát kế hoạch thông xe toàn tuyến năm 2026, trong đó nhiều gói thầu trọng điểm đã hoàn thành trên 97% giá trị hợp đồng.", "takeaways": ["Rút ngắn đáng kể thời gian kết nối giữa TP.HCM với các tỉnh lân cận và giảm áp lực giao thông nội đô.", "Mở rộng biên độ lựa chọn nhà ở thực ra các khu vực ven Vành đai 3 với hạ tầng giao thông hoàn thiện hơn."], "why": "Hạ tầng giao thông thực tế là yếu tố then chốt quyết định giá trị sử dụng lâu dài của BĐS TP.HCM.", "color": "#c83714"}, "vn-land-law-2026-pink-book": {"title": "Luật Đất đai 2026 (hiệu lực 1/7/2027): Những trường hợp đất có vi phạm nào được cấp sổ hồng?", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "PHÁP LÝ · ĐẤT ĐAI", "source": "Thanh Niên Kinh tế", "url": "https://thanhnien.vn/nhung-truong-hop-dat-co-vi-pham-nao-duoc-cap-so-hong-185261212160801069.htm", "summary": "Văn phòng Chủ tịch nước công bố lệnh ban hành các luật mới được Quốc hội khóa XVI thông qua, trong đó Luật Đất đai 2026 (có hiệu lực từ 1/7/2027) làm rõ các điều kiện và trường hợp đất có vi phạm trước đây được xem xét cấp Giấy chứng nhận (sổ hồng).", "takeaways": ["Khung pháp lý mới tiếp tục hướng tới tháo gỡ tồn đọng lịch sử nhưng vẫn siết chặt quy hoạch và nghĩa vụ tài chính.", "Người mua nhà ở thực cần nắm rõ mốc hiệu lực 1/7/2027 để kiểm tra kỹ tình trạng pháp lý trước khi giao dịch."], "why": "Kiến thức pháp lý cốt lõi giúp BigBoss tránh rủi ro khi tìm hiểu và xuống tiền mua nhà.", "color": "#c83714"}, "vn-basel-liquidity-and-treasury-deposits": {"title": "Đề xuất cho ngân hàng tư nhân nhận tiền gửi Kho bạc Nhà nước; Basel cập nhật quy tắc thanh khoản", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "NGÂN HÀNG · THANH KHOẢN", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/de-xuat-ngan-hang-tu-nhan-duoc-nhan-tien-gui-cua-kho-bac-nha-nuoc-188261212161146514.chn", "summary": "TPBank đề xuất mở rộng danh sách ngân hàng được nhận tiền gửi có kỳ hạn từ nguồn ngân quỹ nhà nước nhàn rỗi sang khối ngân hàng thương mại cổ phần tư nhân đủ chuẩn; cùng lúc, Ủy ban Basel đề xuất cập nhật nguyên tắc quản trị rủi ro thanh khoản ngân hàng.", "takeaways": ["Nếu được thông qua, nguồn vốn chi phí thấp từ Kho bạc sẽ giúp cải thiện thanh khoản và giảm áp lực lãi suất huy động ở khối ngân hàng tư nhân.", "Các chuẩn mực thanh khoản quốc tế (Basel) ngày càng khắt khe hơn trước rủi ro rút tiền nhanh trong kỷ nguyên ngân hàng số."], "why": "Tác động gián tiếp đến mặt bằng lãi suất vay mua nhà và bối cảnh hoạt động của ngành ngân hàng Việt Nam.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>
