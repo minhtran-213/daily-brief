@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-16</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Large Centered Reader Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .drawer.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
+    }
+    .drawer-block { margin-bottom: 24px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
+    }
+    .drawer-tldr { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .drawer { width: 96vw; height: 92vh; border-radius: 10px; }
+      .drawer-head, .drawer-actions { padding: 12px 16px; }
+      .drawer-body { padding: 20px 18px 28px; }
+      .drawer-title { font-size: 24px; }
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-16 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Thứ Tư, 16/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-16" selected>2026-12-16</option>
+<option value="2026-12-15" >2026-12-15</option>
+<option value="2026-12-14" >2026-12-14</option>
+<option value="2026-12-13" >2026-12-13</option>
+<option value="2026-12-12" >2026-12-12</option>
+<option value="2026-12-11" >2026-12-11</option>
+<option value="2026-12-10" >2026-12-10</option>
+<option value="2026-12-09" >2026-12-09</option>
+<option value="2026-12-08" >2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI, Agents &amp; Robotics</button>
+<button class="pill" data-filter="security" style="--dot:#b45309"><span class="pill-dot"></span>Security &amp; AppSec</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>Cảnh báo đỏ CI/CD: Tấn công chuỗi cung ứng vào repo Bex đã chèn hook đánh cắp credentials vào 4 script CI và sửa chính bộ lọc log redactor để xả thẳng production secrets ra GitHub Actions logs công khai.</li>
+<li>Security &amp; Fintech: Cổng thanh toán Redsys (Tây Ban Nha) bị xâm nhập làm lộ dữ liệu 500.000 thẻ tín dụng; nghi vấn AI agent khai thác lỗ hổng nghiêm trọng Citrix NetScaler (CVE-2026-141110, CVSS 9.4) trong 6 giờ.</li>
+<li>AI &amp; Robotics: Google DeepMind ra mắt Gemini Decision 2; Meesho dùng GPT-6.1 Sol và Codex SDK tự động duyệt các PR rủi ro thấp; mô hình Ash điều khiển tay robot thực tế trên Jetson 8 GB.</li>
+<li>Vĩ mô &amp; Thị trường: Chủ tịch Fed New York John Williams phát tín hiệu tiếp tục tăng lãi suất do tác động từ AI; Bitcoin lùi về 44.000 USD giữa làn sóng bán tháo cuối năm; GIC (Singapore) rót vốn vào vòng gọi vốn gần 500 triệu USD của ngân hàng số Monzo.</li>
+<li>Kinh tế &amp; BĐS TP.HCM: Tuyến Metro số 4 hơn 204.000 tỷ đồng đi qua sân bay Tân Sơn Nhất được đề xuất; hệ thống ngân hàng chịu áp lực lớn về cung ứng vốn và bài toán giảm lãi suất cho vay bền vững.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="security" data-article-id="cover-bex-github-actions-supply-chain" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">Security &amp; AppSec</span>
+        <span class="mono-tag">MUST-READ · CI/CD SECURITY</span>
+        <span class="mono-tag">The Hacker News</span>
+      </div>
+      <h1 class="cover-title">Tấn công chuỗi cung ứng Bex xả thẳng production secrets ra GitHub Actions logs công khai</h1>
+      <p class="cover-summary">Các nhà nghiên cứu bảo mật phát hiện chiến dịch tấn công chuỗi cung ứng nhắm vào kho mã nguồn bex-co/bex. Kẻ tấn công đã chèn commit độc hại cài đặt hook thu thập thông tin xác thực vào 4 script CI và chỉnh sửa chính cơ chế che log (log redactor) của repo để các production secrets bị in thẳng ra nhật ký build công khai của GitHub Actions.</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Đánh trực diện vào quy trình CI/CD trên GitHub Actions mà hầu hết các đội backend và DevOps đang vận hành hằng ngày.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Tối ưu footprint phần mềm và hạ tầng thực thi đang lên ngôi: từ việc kiểm soát kích thước SDK AI, bộ cấp phát bộ nhớ tốc độ cao đến chạy CUDA trên GPU AMD không cần ROCm.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-ai-sdks-go-binary-size" data-search="sdk của anthropic và openai làm phình kích thước file binary go thêm 75 mb bài phân tích kỹ thuật thu hút hơn 130 điểm trên hacker news mổ xẻ nguyên nhân các thư viện sdk chính thức của anthropic và openai khiến kích thước file biên dịch go tăng vọt thêm 75 mb, đặt ra câu hỏi về chi phí dependency phình to khi tích hợp ai vào dịch vụ backend. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BACKEND · DEPENDENCY</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">SDK của Anthropic và OpenAI làm phình kích thước file binary Go thêm 75 MB</h3>
+              <p class="story-summary">Bài phân tích kỹ thuật thu hút hơn 130 điểm trên Hacker News mổ xẻ nguyên nhân các thư viện SDK chính thức của Anthropic và OpenAI khiến kích thước file biên dịch Go tăng vọt thêm 75 MB, đặt ra câu hỏi về chi phí dependency phình to khi tích hợp AI vào dịch vụ backend.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-flyio-sprites-2" data-search="fly.io giới thiệu sprites 2 cho hạ tầng thực thi cô lập thế hệ mới fly.io công bố tài liệu tổng quan sprites 2, thu hút sự chú ý lớn từ cộng đồng hạ tầng đám mây về hướng tiếp cận cung cấp môi trường thực thi cô lập, khởi động nhanh và dễ mở rộng cho các workload hiện đại. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CLOUD · INFRA</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Fly.io giới thiệu Sprites 2 cho hạ tầng thực thi cô lập thế hệ mới</h3>
+              <p class="story-summary">Fly.io công bố tài liệu tổng quan Sprites 2, thu hút sự chú ý lớn từ cộng đồng hạ tầng đám mây về hướng tiếp cận cung cấp môi trường thực thi cô lập, khởi động nhanh và dễ mở rộng cho các workload hiện đại.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-fibmalloc-allocator" data-search="fibmalloc: bộ cấp phát bộ nhớ đa dụng mới tuyên bố tốc độ nhanh nhất hiện nay dự án mã nguồn mở fibmalloc xuất hiện trên github và nhanh chóng gây chú ý với tuyên bố trở thành bộ cấp phát bộ nhớ đa dụng (general-purpose memory allocator) nhanh nhất, mở ra nhiều thảo luận chuyên sâu về tối ưu cấp phát bộ nhớ và giảm tranh chấp luồng. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SYSTEMS · PERFORMANCE</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Fibmalloc: Bộ cấp phát bộ nhớ đa dụng mới tuyên bố tốc độ nhanh nhất hiện nay</h3>
+              <p class="story-summary">Dự án mã nguồn mở Fibmalloc xuất hiện trên GitHub và nhanh chóng gây chú ý với tuyên bố trở thành bộ cấp phát bộ nhớ đa dụng (general-purpose memory allocator) nhanh nhất, mở ra nhiều thảo luận chuyên sâu về tối ưu cấp phát bộ nhớ và giảm tranh chấp luồng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-amda-cuda-on-amd-rust" data-search="amda: chạy binary cuda trên gpu amd không cần rocm, viết thuần rust chỉ 10 mb dự án mã nguồn mở amda viết thuần bằng rust (dung lượng chỉ 10 mb) cho phép thực thi trực tiếp các file binary cuda trên gpu amd mà không cần cài đặt bộ công cụ rocm cồng kềnh. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">INFRA · GPU</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">AMDA: Chạy binary CUDA trên GPU AMD không cần ROCm, viết thuần Rust chỉ 10 MB</h3>
+              <p class="story-summary">Dự án mã nguồn mở AMDA viết thuần bằng Rust (dung lượng chỉ 10 MB) cho phép thực thi trực tiếp các file binary CUDA trên GPU AMD mà không cần cài đặt bộ công cụ ROCm cồng kềnh.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI, Agents &amp; Robotics</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">AI đang tiến sâu vào hai cực thực chiến: tự động hóa quy trình kỹ thuật phần mềm (duyệt PR, ra quyết định) và điều khiển robot vật lý trên phần cứng biên nhỏ gọn.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-google-gemini-decision-2" data-search="google deepmind ra mắt gemini decision 2: mô hình tiên phong cho bài toán ra quyết định google deepmind chính thức công bố gemini decision 2 — mô hình tiên phong (frontier decision model) chuyên biệt cho năng lực suy luận và ra quyết định phức tạp, đồng thời đứng đầu bảng thảo luận công nghệ trên hacker news sáng nay. google deepmind" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">FRONTIER MODEL · GOOGLE</span>
+                <span class="story-source">Google DeepMind</span>
+              </div>
+              <h3 class="story-title">Google DeepMind ra mắt Gemini Decision 2: Mô hình tiên phong cho bài toán ra quyết định</h3>
+              <p class="story-summary">Google DeepMind chính thức công bố Gemini Decision 2 — mô hình tiên phong (frontier decision model) chuyên biệt cho năng lực suy luận và ra quyết định phức tạp, đồng thời đứng đầu bảng thảo luận công nghệ trên Hacker News sáng nay.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-meesho-codex-pr-review" data-search="cách meesho dùng ai tự động duyệt và thông qua các pull request rủi ro thấp nền tảng thương mại điện tử meesho xây dựng hệ thống code review dựa trên gpt-6.1 sol và codex sdk: tự động kiểm tra các lỗi đã được chứng minh, thông qua các pull request rủi ro thấp và chỉ gắn cờ các thay đổi rủi ro cao để kỹ sư con người xem xét. openai news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI CODING · CODE REVIEW</span>
+                <span class="story-source">OpenAI News</span>
+              </div>
+              <h3 class="story-title">Cách Meesho dùng AI tự động duyệt và thông qua các Pull Request rủi ro thấp</h3>
+              <p class="story-summary">Nền tảng thương mại điện tử Meesho xây dựng hệ thống code review dựa trên GPT-6.1 Sol và Codex SDK: tự động kiểm tra các lỗi đã được chứng minh, thông qua các Pull Request rủi ro thấp và chỉ gắn cờ các thay đổi rủi ro cao để kỹ sư con người xem xét.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-ash-robot-arm-jetson" data-search="mô hình ash điều khiển tay robot thực tế trên jetson 8 gb với kỹ năng học từ mô phỏng nhóm nghiên cứu chia sẻ cách triển khai mô hình ash vận hành cánh tay robot thực tế chỉ trên thiết bị biên jetson 8 gb ram, sử dụng các kỹ năng được huấn luyện trong môi trường mô phỏng (sim-to-real). hugging face blog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PHYSICAL AI · ROBOTICS</span>
+                <span class="story-source">Hugging Face Blog</span>
+              </div>
+              <h3 class="story-title">Mô hình Ash điều khiển tay robot thực tế trên Jetson 8 GB với kỹ năng học từ mô phỏng</h3>
+              <p class="story-summary">Nhóm nghiên cứu chia sẻ cách triển khai mô hình Ash vận hành cánh tay robot thực tế chỉ trên thiết bị biên Jetson 8 GB RAM, sử dụng các kỹ năng được huấn luyện trong môi trường mô phỏng (sim-to-real).</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-nvidia-kumo-tabular-llm" data-search="nvidia và kumo-labs ra mắt mô hình dự đoán dữ liệu dạng bảng bằng in-context learning cho llm nvidia phối hợp cùng kumo-labs giới thiệu tabular language prediction model, mang khả năng học trong ngữ cảnh (in-context learning) cho dữ liệu dạng bảng trực tiếp vào các mô hình ngôn ngữ lớn. hugging face blog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">LLM · TABULAR DATA</span>
+                <span class="story-source">Hugging Face Blog</span>
+              </div>
+              <h3 class="story-title">NVIDIA và Kumo-Labs ra mắt mô hình dự đoán dữ liệu dạng bảng bằng In-Context Learning cho LLM</h3>
+              <p class="story-summary">NVIDIA phối hợp cùng Kumo-Labs giới thiệu Tabular Language Prediction Model, mang khả năng học trong ngữ cảnh (in-context learning) cho dữ liệu dạng bảng trực tiếp vào các mô hình ngôn ngữ lớn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="security" style="--accent:#b45309">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Security &amp; AppSec</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Rủi ro bảo mật leo thang mạnh ở cả hạ tầng thanh toán lẫn tấn công tự động bằng AI agent nhắm vào thiết bị biên doanh nghiệp.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="sec-redsys-payment-breach" data-search="hacker xâm nhập cổng thanh toán redsys, làm lộ dữ liệu 500.000 thẻ tín dụng đơn vị xử lý thanh toán lớn của tây ban nha là redsys xác nhận kẻ tấn công đã xâm nhập một phần cổng thanh toán thương mại điện tử của hãng, được cho là làm rò rỉ dữ liệu của khoảng 500.000 thẻ thanh toán. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BREACH · FINTECH</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Hacker xâm nhập cổng thanh toán Redsys, làm lộ dữ liệu 500.000 thẻ tín dụng</h3>
+              <p class="story-summary">Đơn vị xử lý thanh toán lớn của Tây Ban Nha là Redsys xác nhận kẻ tấn công đã xâm nhập một phần cổng thanh toán thương mại điện tử của hãng, được cho là làm rò rỉ dữ liệu của khoảng 500.000 thẻ thanh toán.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-ai-agent-citrix-netscaler" data-search="nghi vấn ai agent khai thác lỗ hổng nghiêm trọng citrix netscaler, đánh cắp cấu hình trong 6 giờ defused cyber ghi nhận một tác nhân tấn công dạng ai agent đang khai thác lỗ hổng mới vá cve-2026-141110 (cvss 9.4) trên citrix netscaler svm — cho phép vượt qua xác thực không cần đăng nhập và đánh cắp toàn bộ cấu hình thiết bị chỉ trong 6 giờ. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CVE · AI THREAT</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Nghi vấn AI agent khai thác lỗ hổng nghiêm trọng Citrix NetScaler, đánh cắp cấu hình trong 6 giờ</h3>
+              <p class="story-summary">Defused Cyber ghi nhận một tác nhân tấn công dạng AI agent đang khai thác lỗ hổng mới vá CVE-2026-141110 (CVSS 9.4) trên Citrix NetScaler SVM — cho phép vượt qua xác thực không cần đăng nhập và đánh cắp toàn bộ cấu hình thiết bị chỉ trong 6 giờ.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-trend-micro-nemesiis-breach" data-search="trend micro xác nhận rò rỉ dữ liệu sau chuỗi tấn công khai thác lỗ hổng microsoft iis nemesiis hãng bảo mật trend micro thông báo đã hứng chịu một vụ rò rỉ dữ liệu sau khi kẻ tấn công khai thác lỗ hổng microsoft iis nemesiis đang bị nhắm mục tiêu diện rộng, đánh cắp thông tin khách hàng bao gồm cả thông tin đăng nhập cổng đối tác. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BREACH · ENTERPRISE</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Trend Micro xác nhận rò rỉ dữ liệu sau chuỗi tấn công khai thác lỗ hổng Microsoft IIS NemesIIS</h3>
+              <p class="story-summary">Hãng bảo mật Trend Micro thông báo đã hứng chịu một vụ rò rỉ dữ liệu sau khi kẻ tấn công khai thác lỗ hổng Microsoft IIS NemesIIS đang bị nhắm mục tiêu diện rộng, đánh cắp thông tin khách hàng bao gồm cả thông tin đăng nhập cổng đối tác.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-bitcoin-taproot-flawed-signatures" data-search="lỗi chữ ký mật mã khiến nhóm nghiên cứu khôi phục được 678 khóa bí mật bitcoin taproot chứa 103 btc nghiên cứu mới công bố cho thấy các chữ ký tạo bởi một phần mềm ký không rõ nguồn gốc mang mẫu ẩn (lỗi sinh số ngẫu nhiên), cho phép khôi phục trực tiếp 678 khóa bí mật bitcoin taproot từng nắm giữ gần 103 btc. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTOGRAPHY · APPSEC</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Lỗi chữ ký mật mã khiến nhóm nghiên cứu khôi phục được 678 khóa bí mật Bitcoin Taproot chứa 103 BTC</h3>
+              <p class="story-summary">Nghiên cứu mới công bố cho thấy các chữ ký tạo bởi một phần mềm ký không rõ nguồn gốc mang mẫu ẩn (lỗi sinh số ngẫu nhiên), cho phép khôi phục trực tiếp 678 khóa bí mật Bitcoin Taproot từng nắm giữ gần 103 BTC.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Áp lực lãi suất từ Fed tiếp tục đè nặng lên tài sản rủi ro, trong khi các định chế lớn đồng loạt tăng tốc nâng cấp mật mã hậu lượng tử và mở rộng ngân hàng số.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-ny-fed-williams-rate-hikes" data-search="chủ tịch fed new york john williams phát tín hiệu tiếp tục tăng lãi suất, dẫn tác động từ ai chủ tịch fed new york john williams bày tỏ tin tưởng lạm phát sẽ tiếp tục giảm dần, nhưng nhận định ngân hàng trung ương mỹ vẫn cần tiếp tục lộ trình tăng lãi suất trước các yếu tố vĩ mô mới, trong đó có tác động từ ai. cnbc finance" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MACRO · FED</span>
+                <span class="story-source">CNBC Finance</span>
+              </div>
+              <h3 class="story-title">Chủ tịch Fed New York John Williams phát tín hiệu tiếp tục tăng lãi suất, dẫn tác động từ AI</h3>
+              <p class="story-summary">Chủ tịch Fed New York John Williams bày tỏ tin tưởng lạm phát sẽ tiếp tục giảm dần, nhưng nhận định ngân hàng trung ương Mỹ vẫn cần tiếp tục lộ trình tăng lãi suất trước các yếu tố vĩ mô mới, trong đó có tác động từ AI.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-gic-backs-monzo-500m" data-search="quỹ gic của singapore rót vốn vào vòng gọi vốn gần 500 triệu usd của ngân hàng số monzo quỹ đầu tư quốc gia gic (singapore) cùng d. e. shaw ventures, amex ventures và iconiq tham gia vòng gọi vốn gần 500 triệu usd cho ngân hàng số monzo (anh), nâng định giá của monzo lên 9,4 tỷ usd. fintech news sg" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DIGITAL BANKING · SEA</span>
+                <span class="story-source">Fintech News SG</span>
+              </div>
+              <h3 class="story-title">Quỹ GIC của Singapore rót vốn vào vòng gọi vốn gần 500 triệu USD của ngân hàng số Monzo</h3>
+              <p class="story-summary">Quỹ đầu tư quốc gia GIC (Singapore) cùng D. E. Shaw Ventures, Amex Ventures và ICONIQ tham gia vòng gọi vốn gần 500 triệu USD cho ngân hàng số Monzo (Anh), nâng định giá của Monzo lên 9,4 tỷ USD.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-coinbase-post-quantum-vault" data-search="coinbase đẩy nhanh nâng cấp két lưu ký hậu lượng tử, cảnh báo &#x27;toàn lực vào cuộc&#x27; giám đốc mật mã học của coinbase cho biết sàn đang tăng tốc triển khai lộ trình chuyển đổi sang mật mã hậu lượng tử (post-quantum) cho hệ thống lưu ký sau 18 tháng chuẩn bị, song song với việc circle đặt hạn chót tháng 3/2027 cho usdc. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · POST-QUANTUM</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Coinbase đẩy nhanh nâng cấp két lưu ký hậu lượng tử, cảnh báo &#x27;toàn lực vào cuộc&#x27;</h3>
+              <p class="story-summary">Giám đốc mật mã học của Coinbase cho biết sàn đang tăng tốc triển khai lộ trình chuyển đổi sang mật mã hậu lượng tử (post-quantum) cho hệ thống lưu ký sau 18 tháng chuẩn bị, song song với việc Circle đặt hạn chót tháng 3/2027 cho USDC.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-bitcoin-slides-44k" data-search="bitcoin trượt về mốc 44.000 usd giữa làn sóng bán tháo cổ phiếu và chốt lỗ thuế cuối năm giá bitcoin rơi xuống mức thấp nhất trong 9 ngày, lùi về vùng 44.000 usd khi áp lực bán tháo lan rộng trên thị trường chứng khoán mỹ và châu á, cộng hưởng với dòng vốn rút khỏi etf và hoạt động chốt lỗ thuế cuối năm. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MARKETS · CRYPTO</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Bitcoin trượt về mốc 44.000 USD giữa làn sóng bán tháo cổ phiếu và chốt lỗ thuế cuối năm</h3>
+              <p class="story-summary">Giá Bitcoin rơi xuống mức thấp nhất trong 9 ngày, lùi về vùng 44.000 USD khi áp lực bán tháo lan rộng trên thị trường chứng khoán Mỹ và châu Á, cộng hưởng với dòng vốn rút khỏi ETF và hoạt động chốt lỗ thuế cuối năm.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-boe-uk-stablecoin-cap" data-search="ngân hàng trung ương anh (boe) giữ trần phát hành 40 tỷ bảng trong khung pháp lý stablecoin chính thức ngân hàng trung ương anh chính thức ban hành khung quản lý stablecoin cuối cùng, giữ nguyên mức trần phát hành 40 tỷ bảng anh kèm các yêu cầu nghiêm ngặt về tài sản dự trữ và nghĩa vụ hoàn trả. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">REGULATION · STABLECOIN</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Ngân hàng Trung ương Anh (BoE) giữ trần phát hành 40 tỷ bảng trong khung pháp lý stablecoin chính thức</h3>
+              <p class="story-summary">Ngân hàng Trung ương Anh chính thức ban hành khung quản lý stablecoin cuối cùng, giữ nguyên mức trần phát hành 40 tỷ bảng Anh kèm các yêu cầu nghiêm ngặt về tài sản dự trữ và nghĩa vụ hoàn trả.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Hạ tầng TP.HCM đón thông tin lớn về tuyến Metro số 4 đi qua Tân Sơn Nhất, nhưng áp lực vốn và lãi suất hệ thống ngân hàng vẫn là biến số then chốt cho người mua nhà.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-metro-4-tan-son-nhat" data-search="quy mô tuyến metro số 4 hơn 204.000 tỷ đồng đi qua sân bay tân sơn nhất ở tp.hcm tuyến metro số 4 tại tp.hcm với tổng mức đầu tư hơn 204.000 tỷ đồng — cao gần gấp 3,7 lần tuyến metro số 2 (bến thành - tham lương) — đang được đề xuất triển khai với lộ trình kết nối trực tiếp qua khu vực sân bay tân sơn nhất. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">HẠ TẦNG · TP.HCM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Quy mô tuyến Metro số 4 hơn 204.000 tỷ đồng đi qua sân bay Tân Sơn Nhất ở TP.HCM</h3>
+              <p class="story-summary">Tuyến Metro số 4 tại TP.HCM với tổng mức đầu tư hơn 204.000 tỷ đồng — cao gần gấp 3,7 lần tuyến Metro số 2 (Bến Thành - Tham Lương) — đang được đề xuất triển khai với lộ trình kết nối trực tiếp qua khu vực sân bay Tân Sơn Nhất.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-lai-suat-cho-vay-ben-vung" data-search="ts. đinh thế hiển: muốn giảm lãi suất cho vay bền vững, cần đưa ngân hàng thương mại trở về đúng vai trò chuyên gia kinh tế ts. đinh thế hiển phân tích rằng nhu cầu vốn cho sản xuất, hạ tầng và tiêu dùng đang tạo sức ép lớn lên hệ thống ngân hàng; để kéo giảm lãi suất cho vay một cách bền vững cần cân đối lại khả năng huy động và vai trò cung ứng vốn của nền kinh tế. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">LÃI SUẤT · NGÂN HÀNG</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">TS. Đinh Thế Hiển: Muốn giảm lãi suất cho vay bền vững, cần đưa ngân hàng thương mại trở về đúng vai trò</h3>
+              <p class="story-summary">Chuyên gia kinh tế TS. Đinh Thế Hiển phân tích rằng nhu cầu vốn cho sản xuất, hạ tầng và tiêu dùng đang tạo sức ép lớn lên hệ thống ngân hàng; để kéo giảm lãi suất cho vay một cách bền vững cần cân đối lại khả năng huy động và vai trò cung ứng vốn của nền kinh tế.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-ap-luc-cung-ung-von-ngan-hang" data-search="áp lực cung ứng vốn đè nặng lên hệ thống ngân hàng khi dư địa chính sách tiền tệ thu hẹp thị trường vốn (trái phiếu, cổ phiếu) chưa phát triển tương xứng khiến hệ thống ngân hàng tiếp tục gánh tỷ trọng lớn nhu cầu vốn của nền kinh tế, trong khi dư địa nới lỏng chính sách tiền tệ ngày càng hạn hẹp. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">VĨ MÔ · TÍN DỤNG</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">Áp lực cung ứng vốn đè nặng lên hệ thống ngân hàng khi dư địa chính sách tiền tệ thu hẹp</h3>
+              <p class="story-summary">Thị trường vốn (trái phiếu, cổ phiếu) chưa phát triển tương xứng khiến hệ thống ngân hàng tiếp tục gánh tỷ trọng lớn nhu cầu vốn của nền kinh tế, trong khi dư địa nới lỏng chính sách tiền tệ ngày càng hạn hẹp.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-tphcm-go-3-diem-nghen-logistics" data-search="tp.hcm gỡ 3 điểm nghẽn logistics, mở cơ hội thu hút đầu tư hạ tầng tỷ usd dù dẫn đầu cả nước về doanh thu vận tải và kho bãi, ngành logistics và cảng biển tp.hcm vẫn đối mặt 3 nút thắt lớn về hạ tầng kết nối, quy hoạch trung tâm logistics và chi phí vận chuyển đang được thành phố tập trung tháo gỡ. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">KINH TẾ · TP.HCM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">TP.HCM gỡ 3 điểm nghẽn logistics, mở cơ hội thu hút đầu tư hạ tầng tỷ USD</h3>
+              <p class="story-summary">Dù dẫn đầu cả nước về doanh thu vận tải và kho bãi, ngành logistics và cảng biển TP.HCM vẫn đối mặt 3 nút thắt lớn về hạ tầng kết nối, quy hoạch trung tâm logistics và chi phí vận chuyển đang được thành phố tập trung tháo gỡ.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-bex-github-actions-supply-chain": {"title": "Tấn công chuỗi cung ứng Bex xả thẳng production secrets ra GitHub Actions logs công khai", "topic_name": "Security & AppSec", "tag": "MUST-READ · CI/CD SECURITY", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html", "summary": "Các nhà nghiên cứu bảo mật phát hiện chiến dịch tấn công chuỗi cung ứng nhắm vào kho mã nguồn bex-co/bex. Kẻ tấn công đã chèn commit độc hại cài đặt hook thu thập thông tin xác thực vào 4 script CI và chỉnh sửa chính cơ chế che log (log redactor) của repo để các production secrets bị in thẳng ra nhật ký build công khai của GitHub Actions.", "takeaways": ["Cơ chế mask/redact secret trong CI/CD không còn an toàn tuyệt đối nếu kẻ tấn công có quyền sửa script build hoặc cấu hình redactor.", "Cần tách biệt chặt quyền ghi (write/merge) vào thư mục .github/workflows và các script CI, bắt buộc review chéo (CODEOWNERS) cho mọi thay đổi liên quan đến pipeline.", "Ưu tiên dùng OIDC short-lived tokens thay cho static secrets dài hạn trong GitHub Actions."], "why": "Đánh trực diện vào quy trình CI/CD trên GitHub Actions mà hầu hết các đội backend và DevOps đang vận hành hằng ngày.", "color": "#c83714"}, "eng-ai-sdks-go-binary-size": {"title": "SDK của Anthropic và OpenAI làm phình kích thước file binary Go thêm 75 MB", "topic_name": "Engineering & DevOps", "tag": "BACKEND · DEPENDENCY", "source": "Hacker News", "url": "https://jo3-l.dev/posts/chonky-sdk/", "summary": "Bài phân tích kỹ thuật thu hút hơn 130 điểm trên Hacker News mổ xẻ nguyên nhân các thư viện SDK chính thức của Anthropic và OpenAI khiến kích thước file biên dịch Go tăng vọt thêm 75 MB, đặt ra câu hỏi về chi phí dependency phình to khi tích hợp AI vào dịch vụ backend.", "takeaways": ["Các SDK sinh tự động (code-generated) thường kéo theo lượng lớn struct, schema và mã phản chiếu không cần thiết vào binary cuối.", "Với các microservice hoặc CLI cần gọn nhẹ và cold-start nhanh, gọi trực tiếp HTTP/REST client hoặc tách lớp wrapper mỏng đôi khi hiệu quả hơn kéo nguyên SDK nặng."], "why": "Bài học thực tế về quản lý dependency và tối ưu kích thước artifact/container khi tích hợp LLM vào hệ thống backend.", "color": "#1d4ed8"}, "eng-flyio-sprites-2": {"title": "Fly.io giới thiệu Sprites 2 cho hạ tầng thực thi cô lập thế hệ mới", "topic_name": "Engineering & DevOps", "tag": "CLOUD · INFRA", "source": "Hacker News", "url": "https://docs.fly.io/sprites/sprites-2/overview", "summary": "Fly.io công bố tài liệu tổng quan Sprites 2, thu hút sự chú ý lớn từ cộng đồng hạ tầng đám mây về hướng tiếp cận cung cấp môi trường thực thi cô lập, khởi động nhanh và dễ mở rộng cho các workload hiện đại.", "takeaways": ["Nhu cầu về sandbox/microVM khởi động tức thì đang tăng mạnh song hành với làn sóng AI agent và serverless compute.", "Đáng theo dõi để so sánh kiến trúc cô lập tài nguyên giữa container truyền thống và microVM."], "why": "Cập nhật xu hướng hạ tầng cloud và môi trường thực thi cô lập cho các hệ thống phân tán.", "color": "#1d4ed8"}, "eng-fibmalloc-allocator": {"title": "Fibmalloc: Bộ cấp phát bộ nhớ đa dụng mới tuyên bố tốc độ nhanh nhất hiện nay", "topic_name": "Engineering & DevOps", "tag": "SYSTEMS · PERFORMANCE", "source": "Hacker News", "url": "https://github.com/rfgplk/fibmalloc", "summary": "Dự án mã nguồn mở Fibmalloc xuất hiện trên GitHub và nhanh chóng gây chú ý với tuyên bố trở thành bộ cấp phát bộ nhớ đa dụng (general-purpose memory allocator) nhanh nhất, mở ra nhiều thảo luận chuyên sâu về tối ưu cấp phát bộ nhớ và giảm tranh chấp luồng.", "takeaways": ["Hiệu năng cấp phát bộ nhớ vẫn là nút cổ chai lớn ở các hệ thống chịu tải cao (high-throughput) và đa luồng.", "Các kỹ thuật phân bổ kích thước khối và giảm lock contention tiếp tục là nguồn tham khảo tốt khi tinh chỉnh hiệu năng hệ thống."], "why": "Góc nhìn sâu về systems programming và tối ưu hiệu năng cấp thấp cho kỹ sư backend.", "color": "#1d4ed8"}, "eng-amda-cuda-on-amd-rust": {"title": "AMDA: Chạy binary CUDA trên GPU AMD không cần ROCm, viết thuần Rust chỉ 10 MB", "topic_name": "Engineering & DevOps", "tag": "INFRA · GPU", "source": "Hacker News", "url": "https://github.com/cleett/amda", "summary": "Dự án mã nguồn mở AMDA viết thuần bằng Rust (dung lượng chỉ 10 MB) cho phép thực thi trực tiếp các file binary CUDA trên GPU AMD mà không cần cài đặt bộ công cụ ROCm cồng kềnh.", "takeaways": ["Giảm đáng kể rào cản phụ thuộc phần mềm (vendor lock-in) giữa hệ sinh thái CUDA của Nvidia và phần cứng AMD.", "Cho thấy sức mạnh của Rust trong việc xây dựng các lớp tương thích hạ tầng gọn nhẹ, dễ triển khai."], "why": "Đáng quan tâm trong bối cảnh chi phí hạ tầng GPU là bài toán sống còn khi vận hành AI/ML.", "color": "#1d4ed8"}, "ai-google-gemini-decision-2": {"title": "Google DeepMind ra mắt Gemini Decision 2: Mô hình tiên phong cho bài toán ra quyết định", "topic_name": "AI, Agents & Robotics", "tag": "FRONTIER MODEL · GOOGLE", "source": "Google DeepMind", "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/", "summary": "Google DeepMind chính thức công bố Gemini Decision 2 — mô hình tiên phong (frontier decision model) chuyên biệt cho năng lực suy luận và ra quyết định phức tạp, đồng thời đứng đầu bảng thảo luận công nghệ trên Hacker News sáng nay.", "takeaways": ["Các phòng lab lớn đang tách rõ mô hình tạo sinh thông thường với mô hình chuyên sâu về ra quyết định (decision-making) cho agent.", "Mở ra khả năng nâng cao độ tin cậy khi giao cho AI điều phối các chuỗi hành động nhiều bước."], "why": "Cập nhật trực tiếp bước tiến mô hình lõi từ Google DeepMind định hình thế hệ AI agent tiếp theo.", "color": "#7c3aed"}, "ai-meesho-codex-pr-review": {"title": "Cách Meesho dùng AI tự động duyệt và thông qua các Pull Request rủi ro thấp", "topic_name": "AI, Agents & Robotics", "tag": "AI CODING · CODE REVIEW", "source": "OpenAI News", "url": "https://openai.com/business/customer-stories/meesho-code-review-codex", "summary": "Nền tảng thương mại điện tử Meesho xây dựng hệ thống code review dựa trên GPT-6.1 Sol và Codex SDK: tự động kiểm tra các lỗi đã được chứng minh, thông qua các Pull Request rủi ro thấp và chỉ gắn cờ các thay đổi rủi ro cao để kỹ sư con người xem xét.", "takeaways": ["Phân tầng rủi ro PR (low-risk tự động duyệt, high-risk chuyển người) là cách triển khai AI code review thực tế giúp giảm nghẽn cổ chai mà vẫn giữ an toàn.", "Tập trung vào phát hiện 'proven bugs' giúp hạn chế tình trạng AI comment lan man gây nhiễu cho lập trình viên."], "why": "Case study thực tế rất gần với quy trình phát triển phần mềm hằng ngày của đội ngũ kỹ sư.", "color": "#7c3aed"}, "ai-ash-robot-arm-jetson": {"title": "Mô hình Ash điều khiển tay robot thực tế trên Jetson 8 GB với kỹ năng học từ mô phỏng", "topic_name": "AI, Agents & Robotics", "tag": "PHYSICAL AI · ROBOTICS", "source": "Hugging Face Blog", "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm", "summary": "Nhóm nghiên cứu chia sẻ cách triển khai mô hình Ash vận hành cánh tay robot thực tế chỉ trên thiết bị biên Jetson 8 GB RAM, sử dụng các kỹ năng được huấn luyện trong môi trường mô phỏng (sim-to-real).", "takeaways": ["Chứng minh Physical AI hoàn toàn có thể chạy suy luận cục bộ trên phần cứng biên chi phí thấp (8 GB RAM) thay vì phụ thuộc cloud.", "Khoảng cách sim-to-real đang được thu hẹp nhanh chóng nhờ kỹ thuật nén và tối ưu mô hình."], "why": "Điểm sáng rõ nét của mảng Robotics tích hợp AI (Physical AI) tiến gần tới triển khai thực tế.", "color": "#7c3aed"}, "ai-nvidia-kumo-tabular-llm": {"title": "NVIDIA và Kumo-Labs ra mắt mô hình dự đoán dữ liệu dạng bảng bằng In-Context Learning cho LLM", "topic_name": "AI, Agents & Robotics", "tag": "LLM · TABULAR DATA", "source": "Hugging Face Blog", "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model", "summary": "NVIDIA phối hợp cùng Kumo-Labs giới thiệu Tabular Language Prediction Model, mang khả năng học trong ngữ cảnh (in-context learning) cho dữ liệu dạng bảng trực tiếp vào các mô hình ngôn ngữ lớn.", "takeaways": ["Dữ liệu dạng bảng (SQL, giao dịch tài chính, hồ sơ khách hàng) vốn là điểm yếu của LLM truyền thống nay đang được thu hẹp khoảng cách.", "Mở rộng tiềm năng ứng dụng LLM trực tiếp vào bài toán dự đoán và phân tích dữ liệu doanh nghiệp."], "why": "Rất liên quan đến các hệ thống dữ liệu có cấu trúc trong lĩnh vực ngân hàng và fintech.", "color": "#7c3aed"}, "sec-redsys-payment-breach": {"title": "Hacker xâm nhập cổng thanh toán Redsys, làm lộ dữ liệu 500.000 thẻ tín dụng", "topic_name": "Security & AppSec", "tag": "BREACH · FINTECH", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/", "summary": "Đơn vị xử lý thanh toán lớn của Tây Ban Nha là Redsys xác nhận kẻ tấn công đã xâm nhập một phần cổng thanh toán thương mại điện tử của hãng, được cho là làm rò rỉ dữ liệu của khoảng 500.000 thẻ thanh toán.", "takeaways": ["Cổng thanh toán (payment gateway) tiếp tục là mục tiêu giá trị cao hàng đầu của tội phạm mạng.", "Nhấn mạnh tầm quan trọng của phân tách vùng mạng (PCI-DSS segmentation), tokenization và giám sát bất thường thời gian thực."], "why": "Sự cố trực tiếp trong ngành hạ tầng thanh toán, rất đáng lưu tâm đối với kỹ sư làm việc trong lĩnh vực ngân hàng số.", "color": "#b45309"}, "sec-ai-agent-citrix-netscaler": {"title": "Nghi vấn AI agent khai thác lỗ hổng nghiêm trọng Citrix NetScaler, đánh cắp cấu hình trong 6 giờ", "topic_name": "Security & AppSec", "tag": "CVE · AI THREAT", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html", "summary": "Defused Cyber ghi nhận một tác nhân tấn công dạng AI agent đang khai thác lỗ hổng mới vá CVE-2026-141110 (CVSS 9.4) trên Citrix NetScaler SVM — cho phép vượt qua xác thực không cần đăng nhập và đánh cắp toàn bộ cấu hình thiết bị chỉ trong 6 giờ.", "takeaways": ["Khoảng thời gian từ lúc công bố bản vá đến lúc bị khai thác hàng loạt đang co ngắn cực nhanh khi hacker dùng AI agent tự động hóa.", "Các thiết bị biên (gateway, load balancer, VPN) cần được vá khẩn cấp và giám sát nhật ký truy cập bất thường."], "why": "Minh chứng rõ ràng cho kỷ nguyên tấn công tự động bằng AI nhắm vào hạ tầng mạng doanh nghiệp.", "color": "#b45309"}, "sec-trend-micro-nemesiis-breach": {"title": "Trend Micro xác nhận rò rỉ dữ liệu sau chuỗi tấn công khai thác lỗ hổng Microsoft IIS NemesIIS", "topic_name": "Security & AppSec", "tag": "BREACH · ENTERPRISE", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/", "summary": "Hãng bảo mật Trend Micro thông báo đã hứng chịu một vụ rò rỉ dữ liệu sau khi kẻ tấn công khai thác lỗ hổng Microsoft IIS NemesIIS đang bị nhắm mục tiêu diện rộng, đánh cắp thông tin khách hàng bao gồm cả thông tin đăng nhập cổng đối tác.", "takeaways": ["Lỗ hổng NemesIIS trên IIS đang bị khai thác mạnh ngoài thực tế, kể cả nhắm vào các hãng an ninh mạng lớn.", "Doanh nghiệp còn vận hành dịch vụ trên IIS cần rà soát bản vá, kiểm tra dấu hiệu xâm nhập và xoay vòng mật khẩu cổng đối tác."], "why": "Cảnh báo mức độ nghiêm trọng của chiến dịch khai thác NemesIIS trên diện rộng.", "color": "#b45309"}, "sec-bitcoin-taproot-flawed-signatures": {"title": "Lỗi chữ ký mật mã khiến nhóm nghiên cứu khôi phục được 678 khóa bí mật Bitcoin Taproot chứa 103 BTC", "topic_name": "Security & AppSec", "tag": "CRYPTOGRAPHY · APPSEC", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html", "summary": "Nghiên cứu mới công bố cho thấy các chữ ký tạo bởi một phần mềm ký không rõ nguồn gốc mang mẫu ẩn (lỗi sinh số ngẫu nhiên), cho phép khôi phục trực tiếp 678 khóa bí mật Bitcoin Taproot từng nắm giữ gần 103 BTC.", "takeaways": ["Lỗi sinh số ngẫu nhiên (RNG/nonce) trong triển khai mật mã luôn dẫn đến hậu quả mất trắng khóa bí mật, dù thuật toán gốc an toàn.", "Tuyệt đối không tự viết hoặc dùng thư viện ký mật mã thiếu kiểm định trong các hệ thống tài chính và ví số."], "why": "Bài học kinh điển về an toàn mật mã ứng dụng (AppSec) cho hệ thống tài chính và crypto.", "color": "#b45309"}, "fin-ny-fed-williams-rate-hikes": {"title": "Chủ tịch Fed New York John Williams phát tín hiệu tiếp tục tăng lãi suất, dẫn tác động từ AI", "topic_name": "Fintech & Markets", "tag": "MACRO · FED", "source": "CNBC Finance", "url": "https://www.cnbc.com/2026/12/15/rate-hikes-ai-new-york-fed-williams.html", "summary": "Chủ tịch Fed New York John Williams bày tỏ tin tưởng lạm phát sẽ tiếp tục giảm dần, nhưng nhận định ngân hàng trung ương Mỹ vẫn cần tiếp tục lộ trình tăng lãi suất trước các yếu tố vĩ mô mới, trong đó có tác động từ AI.", "takeaways": ["Thêm một quan chức cấp cao của Fed củng cố quan điểm diều hâu, đẩy kỳ vọng lãi suất neo cao kéo dài.", "Mặt bằng lãi suất Mỹ tăng tiếp tục tạo áp lực lên tỷ giá USD, dòng vốn vào thị trường mới nổi và tài sản rủi ro."], "why": "Tín hiệu vĩ mô trọng yếu tác động trực tiếp đến thị trường chứng khoán, crypto và mặt bằng lãi suất toàn cầu.", "color": "#047857"}, "fin-gic-backs-monzo-500m": {"title": "Quỹ GIC của Singapore rót vốn vào vòng gọi vốn gần 500 triệu USD của ngân hàng số Monzo", "topic_name": "Fintech & Markets", "tag": "DIGITAL BANKING · SEA", "source": "Fintech News SG", "url": "https://fintechnews.sg/144042/digital-banking-news-singapore/gic-monzo-funding/", "summary": "Quỹ đầu tư quốc gia GIC (Singapore) cùng D. E. Shaw Ventures, Amex Ventures và ICONIQ tham gia vòng gọi vốn gần 500 triệu USD cho ngân hàng số Monzo (Anh), nâng định giá của Monzo lên 9,4 tỷ USD.", "takeaways": ["Các ngân hàng số đã chứng minh được mô hình sinh lời vẫn hút mạnh dòng vốn lớn bất chấp môi trường lãi suất cao.", "Sự tham gia của GIC cho thấy khẩu vị lớn của nhà đầu tư khu vực Đông Nam Á đối với mảng digital banking."], "why": "Tin tức trực diện trong ngành ngân hàng số toàn cầu và dòng vốn đầu tư từ Singapore.", "color": "#047857"}, "fin-coinbase-post-quantum-vault": {"title": "Coinbase đẩy nhanh nâng cấp két lưu ký hậu lượng tử, cảnh báo 'toàn lực vào cuộc'", "topic_name": "Fintech & Markets", "tag": "CRYPTO · POST-QUANTUM", "source": "The Block", "url": "https://www.theblock.co/news/ecosystems/2026-12-15-coinbase-fast-tracks-post-quantum-vault-upgrade-cryptography-chief-says-all-hands-on-deck-455628", "summary": "Giám đốc mật mã học của Coinbase cho biết sàn đang tăng tốc triển khai lộ trình chuyển đổi sang mật mã hậu lượng tử (post-quantum) cho hệ thống lưu ký sau 18 tháng chuẩn bị, song song với việc Circle đặt hạn chót tháng 3/2027 cho USDC.", "takeaways": ["Làn sóng chuyển đổi sang mật mã hậu lượng tử (NIST PQC) đang chuyển từ nghiên cứu sang kế hoạch triển khai thực tế tại các tổ chức tài chính số lớn.", "Crypto-agility (khả năng thay đổi thuật toán mật mã linh hoạt) trở thành tiêu chuẩn kiến trúc mới."], "why": "Xu hướng hạ tầng bảo mật dài hạn cho toàn bộ ngành fintech và tài sản số.", "color": "#047857"}, "fin-bitcoin-slides-44k": {"title": "Bitcoin trượt về mốc 44.000 USD giữa làn sóng bán tháo cổ phiếu và chốt lỗ thuế cuối năm", "topic_name": "Fintech & Markets", "tag": "MARKETS · CRYPTO", "source": "The Block", "url": "https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411", "summary": "Giá Bitcoin rơi xuống mức thấp nhất trong 9 ngày, lùi về vùng 44.000 USD khi áp lực bán tháo lan rộng trên thị trường chứng khoán Mỹ và châu Á, cộng hưởng với dòng vốn rút khỏi ETF và hoạt động chốt lỗ thuế cuối năm.", "takeaways": ["Biến động mạnh của BTC cho thấy mức độ tương quan cao với thị trường cổ phiếu khi tâm lý vĩ mô thắt chặt.", "Cần thận trọng quản trị rủi ro và đòn bẩy trong giai đoạn thanh khoản cuối năm biến động lớn."], "why": "Cập nhật trực tiếp diễn biến lớn của thị trường crypto và tài sản rủi ro.", "color": "#047857"}, "fin-boe-uk-stablecoin-cap": {"title": "Ngân hàng Trung ương Anh (BoE) giữ trần phát hành 40 tỷ bảng trong khung pháp lý stablecoin chính thức", "topic_name": "Fintech & Markets", "tag": "REGULATION · STABLECOIN", "source": "The Block", "url": "https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499", "summary": "Ngân hàng Trung ương Anh chính thức ban hành khung quản lý stablecoin cuối cùng, giữ nguyên mức trần phát hành 40 tỷ bảng Anh kèm các yêu cầu nghiêm ngặt về tài sản dự trữ và nghĩa vụ hoàn trả.", "takeaways": ["Các nền kinh tế lớn đang hoàn thiện khung pháp lý cho stablecoin theo hướng kiểm soát rủi ro hệ thống chặt chẽ.", "Tạo tiền lệ tham chiếu cho các cơ quan quản lý tại châu Á trong việc cấp phép tiền số ổn định."], "why": "Định hình luật chơi pháp lý toàn cầu cho mảng thanh toán xuyên biên giới và stablecoin.", "color": "#047857"}, "vn-metro-4-tan-son-nhat": {"title": "Quy mô tuyến Metro số 4 hơn 204.000 tỷ đồng đi qua sân bay Tân Sơn Nhất ở TP.HCM", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "HẠ TẦNG · TP.HCM", "source": "CafeF BĐS", "url": "https://cafef.vn/quy-mo-tuyen-metro-hon-200000-ty-dong-di-qua-san-bay-tan-son-nhat-o-tphcm-188261215214741549.chn", "summary": "Tuyến Metro số 4 tại TP.HCM với tổng mức đầu tư hơn 204.000 tỷ đồng — cao gần gấp 3,7 lần tuyến Metro số 2 (Bến Thành - Tham Lương) — đang được đề xuất triển khai với lộ trình kết nối trực tiếp qua khu vực sân bay Tân Sơn Nhất.", "takeaways": ["Các tuyến metro kết nối trực tiếp sân bay và trục Bắc - Nam sẽ định hình lại giá trị khu vực ở thực quanh các nhà ga trong trung và dài hạn.", "Cần theo dõi tiến độ phê duyệt chủ trương đầu tư và cơ chế vốn thay vì chạy theo tin đồn sốt đất cục bộ."], "why": "Thông tin quy hoạch hạ tầng giao thông trọng điểm ảnh hưởng trực tiếp tới bản đồ bất động sản TP.HCM.", "color": "#c83714"}, "vn-lai-suat-cho-vay-ben-vung": {"title": "TS. Đinh Thế Hiển: Muốn giảm lãi suất cho vay bền vững, cần đưa ngân hàng thương mại trở về đúng vai trò", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "LÃI SUẤT · NGÂN HÀNG", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/ts-dinh-the-hien-muon-giam-lai-suat-cho-vay-ben-vung-can-dua-ngan-hang-thuong-mai-tro-ve-dung-vai-tro-188261215212708336.chn", "summary": "Chuyên gia kinh tế TS. Đinh Thế Hiển phân tích rằng nhu cầu vốn cho sản xuất, hạ tầng và tiêu dùng đang tạo sức ép lớn lên hệ thống ngân hàng; để kéo giảm lãi suất cho vay một cách bền vững cần cân đối lại khả năng huy động và vai trò cung ứng vốn của nền kinh tế.", "takeaways": ["Kỳ vọng lãi suất vay mua nhà giảm sâu ngay lập tức là khó khả thi khi ngân hàng vẫn phải gánh phần lớn nhu cầu vốn trung-dài hạn.", "Người có kế hoạch vay mua nhà nên tính toán phương án chịu tải lãi suất thả nổi một cách thận trọng."], "why": "Góc nhìn thực tế giúp đánh giá xu hướng lãi suất vay mua nhà trong giai đoạn tới.", "color": "#c83714"}, "vn-ap-luc-cung-ung-von-ngan-hang": {"title": "Áp lực cung ứng vốn đè nặng lên hệ thống ngân hàng khi dư địa chính sách tiền tệ thu hẹp", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "VĨ MÔ · TÍN DỤNG", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/ap-luc-cung-ung-von-de-nang-len-he-thong-ngan-hang-188261215224228622.chn", "summary": "Thị trường vốn (trái phiếu, cổ phiếu) chưa phát triển tương xứng khiến hệ thống ngân hàng tiếp tục gánh tỷ trọng lớn nhu cầu vốn của nền kinh tế, trong khi dư địa nới lỏng chính sách tiền tệ ngày càng hạn hẹp.", "takeaways": ["Áp lực huy động vốn cao dễ khiến lãi suất đầu vào duy trì ở mặt bằng chặt chẽ, từ đó tác động lên chi phí vay.", "Bức tranh vĩ mô cho thấy sự thận trọng cần thiết trước các quyết định dùng đòn bẩy tài chính lớn."], "why": "Bối cảnh tín dụng quan trọng cho cả thị trường bất động sản lẫn sức khỏe hệ thống tài chính trong nước.", "color": "#c83714"}, "vn-tphcm-go-3-diem-nghen-logistics": {"title": "TP.HCM gỡ 3 điểm nghẽn logistics, mở cơ hội thu hút đầu tư hạ tầng tỷ USD", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "KINH TẾ · TP.HCM", "source": "CafeF BĐS", "url": "https://cafef.vn/tphcm-go-3-diem-nghen-logistics-mo-co-hoi-dau-tu-ty-usd-188261215215137904.chn", "summary": "Dù dẫn đầu cả nước về doanh thu vận tải và kho bãi, ngành logistics và cảng biển TP.HCM vẫn đối mặt 3 nút thắt lớn về hạ tầng kết nối, quy hoạch trung tâm logistics và chi phí vận chuyển đang được thành phố tập trung tháo gỡ.", "takeaways": ["Tháo gỡ nút thắt kết nối cảng biển và vành đai là động lực tăng trưởng thực chất cho kinh tế và việc làm tại TP.HCM.", "Tác động tích cực dài hạn tới hạ tầng giao thông khu Đông và khu Nam thành phố."], "why": "Cập nhật động lực kinh tế và hạ tầng trọng yếu tại địa bàn TP.HCM.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>
