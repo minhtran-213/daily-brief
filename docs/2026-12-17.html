@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Large Centered Reader Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .drawer.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
+    }
+    .drawer-block { margin-bottom: 24px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
+    }
+    .drawer-tldr { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .drawer { width: 96vw; height: 92vh; border-radius: 10px; }
+      .drawer-head, .drawer-actions { padding: 12px 16px; }
+      .drawer-body { padding: 20px 18px 28px; }
+      .drawer-title { font-size: 24px; }
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-17 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Thứ Năm, 17/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-17" selected>2026-12-17</option>
+<option value="2026-12-16" >2026-12-16</option>
+<option value="2026-12-15" >2026-12-15</option>
+<option value="2026-12-14" >2026-12-14</option>
+<option value="2026-12-13" >2026-12-13</option>
+<option value="2026-12-12" >2026-12-12</option>
+<option value="2026-12-11" >2026-12-11</option>
+<option value="2026-12-10" >2026-12-10</option>
+<option value="2026-12-09" >2026-12-09</option>
+<option value="2026-12-08" >2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI, Agents &amp; Robotics</button>
+<button class="pill" data-filter="security" style="--dot:#b45309"><span class="pill-dot"></span>Security &amp; AppSec</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>Cảnh báo đỏ Linux &amp; Docker: Lỗ hổng nhân Linux &#x27;Dirty Wrap&#x27; (CVE-2026-145930) ảnh hưởng từ kernel v4.20 đến v7.4-rc6, cho phép user thường leo thang lên root và có thể thoát khỏi Docker container sang máy chủ host.</li>
+<li>Chuỗi cung ứng CI/CD &amp; Hạ tầng tiếp tục bị tấn công dồn dập: Tài khoản GitHub của 2 kỹ sư Redis bị chiếm quyền (lộ 8,4 MB backup của 26 DB khách hàng), hệ thống CI của ngôn ngữ Julia mất AWS keys/PyPI tokens; Cisco ASA/FTD dính lỗ hổng RCE CVSS 10.0 đang bị khai thác.</li>
+<li>AI &amp; Robotics: Google DeepMind tung bộ đôi Gemini Live Duplex 1 (hội thoại song công) và Gemini Titanium (phòng thủ mạng); robot hình người đầu tiên chơi bóng bàn chỉ bằng camera tích hợp trên thân.</li>
+<li>Fintech &amp; Thị trường: Cổ phiếu ngân hàng Mỹ giảm 12 phiên liên tiếp rơi vào bear market; Bank of Singapore dùng AI agent phân tích hơn 16.000 cổ phiếu; Bitcoin chững dưới 44.000 USD sau 4 ngày ETF bị rút ròng.</li>
+<li>Kinh tế &amp; BĐS TP.HCM: Căn hộ vừa túi tiền giữ thanh khoản tốt nhất mùa thấp điểm; TP.HCM rà soát sai lệch ranh địa chính tại 7 xã, phường giáp Đồng Nai; Thủ tướng yêu cầu xong CSDL đất đai quốc gia trong năm 2027.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="security" data-article-id="cover-linux-dirty-wrap-cve-2026-145930" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">Security &amp; AppSec</span>
+        <span class="mono-tag">MUST-READ · LINUX &amp; DOCKER</span>
+        <span class="mono-tag">The Hacker News</span>
+      </div>
+      <h1 class="cover-title">Lỗ hổng Linux &#x27;Dirty Wrap&#x27; cho phép user thường chiếm quyền root và thoát Docker container</h1>
+      <p class="cover-summary">Các nhà nghiên cứu bảo mật vừa công bố lỗ hổng leo thang đặc quyền nghiêm trọng trên nhân Linux mang tên &#x27;Dirty Wrap&#x27; (CVE-2026-145930), nằm trong thành phần kTLS và ảnh hưởng trên diện rộng từ kernel v4.20 (năm 2018) đến tận v7.4-rc6. Trong một số điều kiện, kẻ tấn công không chỉ chiếm quyền root cục bộ mà còn có thể thoát từ Docker container ra máy chủ host.</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Ảnh hưởng trực tiếp tới hạ tầng Linux và Docker/Kubernetes cốt lõi mà các đội backend và DevOps đang vận hành.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Tối ưu từ tầng hệ điều hành đến giao thức ứng dụng: tăng tốc nạp tiến trình Linux, bài toán fork OS cho Kubernetes và thách thức kích thước JWT thời hậu lượng tử.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-faster-program-loading-linux" data-search="nghiên cứu tăng tốc nạp chương trình trên linux khi phụ thuộc nhiều shared libraries bài báo khoa học trên arxiv chỉ ra nguyên nhân nhiều chương trình trên linux tốn trên 100 ms mới chạm tới hàm main ngay cả khi toàn bộ file đã nằm trong page cache: trình nạp (loader) phải dựng toàn bộ ảnh bộ nhớ một cách tuần tự trước khi tiến trình bắt đầu chạy. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">LINUX · PERFORMANCE</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">Nghiên cứu tăng tốc nạp chương trình trên Linux khi phụ thuộc nhiều shared libraries</h3>
+              <p class="story-summary">Bài báo khoa học trên arXiv chỉ ra nguyên nhân nhiều chương trình trên Linux tốn trên 100 ms mới chạm tới hàm main ngay cả khi toàn bộ file đã nằm trong page cache: trình nạp (loader) phải dựng toàn bộ ảnh bộ nhớ một cách tuần tự trước khi tiến trình bắt đầu chạy.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-heimdallos-fork-talos-linux" data-search="heimdallos: vì sao đội ngũ phát triển quyết định fork talos linux bài viết phân tích lý do kỹ thuật và vận hành đằng sau quyết định fork talos linux — hệ điều hành bất biến (immutable os) chuyên dụng cho kubernetes — để xây dựng heimdallos cùng các thay đổi trong bản phát hành mới. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">KUBERNETES · INFRA</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">HeimdallOS: Vì sao đội ngũ phát triển quyết định fork Talos Linux</h3>
+              <p class="story-summary">Bài viết phân tích lý do kỹ thuật và vận hành đằng sau quyết định fork Talos Linux — hệ điều hành bất biến (immutable OS) chuyên dụng cho Kubernetes — để xây dựng HeimdallOS cùng các thay đổi trong bản phát hành mới.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-clickhouse-kdb-table-engine" data-search="clickhouse bổ sung kdb table engine và table function pull request mới trên clickhouse bổ sung table engine `kdb` và hàm `kdb`, mở rộng khả năng tích hợp trực tiếp giữa cơ sở dữ liệu phân tích cột clickhouse với kdb — hệ thống cơ sở dữ liệu chuỗi thời gian phổ biến trong giới tài chính định lượng và trading. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DATABASE · ANALYTICS</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">ClickHouse bổ sung KDB table engine và table function</h3>
+              <p class="story-summary">Pull request mới trên ClickHouse bổ sung table engine `KDB` và hàm `kdb`, mở rộng khả năng tích hợp trực tiếp giữa cơ sở dữ liệu phân tích cột ClickHouse với KDB — hệ thống cơ sở dữ liệu chuỗi thời gian phổ biến trong giới tài chính định lượng và trading.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-post-quantum-jwt-http-headers" data-search="thách thức của jwt hậu lượng tử và giới hạn http headers bài phân tích kỹ thuật mổ xẻ tác động khi chuyển đổi chữ ký số trong jwt sang các thuật toán hậu lượng tử (post-quantum cryptography), vốn có kích thước khóa và chữ ký lớn hơn nhiều lần, dễ chạm trần giới hạn http header của proxy và web server. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BACKEND · AUTH</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">Thách thức của JWT hậu lượng tử và giới hạn HTTP headers</h3>
+              <p class="story-summary">Bài phân tích kỹ thuật mổ xẻ tác động khi chuyển đổi chữ ký số trong JWT sang các thuật toán hậu lượng tử (post-quantum cryptography), vốn có kích thước khóa và chữ ký lớn hơn nhiều lần, dễ chạm trần giới hạn HTTP header của proxy và web server.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI, Agents &amp; Robotics</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Google DeepMind liên tiếp ra mắt mô hình chuyên biệt cho hội thoại song công và phòng thủ mạng, trong khi Physical AI đạt bước ngoặt mới về chi phí cảm biến trên robot hình người.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-google-gemini-live-duplex-1" data-search="google deepmind công bố gemini live 1 và gemini live duplex 1 cho hội thoại tự nhiên google deepmind giới thiệu bộ đôi mô hình gemini live 1 và gemini live duplex 1, tập trung nâng tầm khả năng hội thoại thời gian thực, xử lý ngắt lời và phản hồi song công tự nhiên hơn hẳn thế hệ trước. google deepmind" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">FRONTIER MODEL · VOICE AI</span>
+                <span class="story-source">Google DeepMind</span>
+              </div>
+              <h3 class="story-title">Google DeepMind công bố Gemini Live 1 và Gemini Live Duplex 1 cho hội thoại tự nhiên</h3>
+              <p class="story-summary">Google DeepMind giới thiệu bộ đôi mô hình Gemini Live 1 và Gemini Live Duplex 1, tập trung nâng tầm khả năng hội thoại thời gian thực, xử lý ngắt lời và phản hồi song công tự nhiên hơn hẳn thế hệ trước.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-google-gemini-titanium" data-search="google deepmind ra mắt gemini titanium chuyên biệt cho phòng thủ mạng tiên phong trong bối cảnh các công cụ tấn công mạng bằng ai bùng nổ, google deepmind chính thức giới thiệu gemini titanium — mô hình chuyên dụng cho phòng thủ không gian mạng, thu hút hơn 600 điểm thảo luận trên hacker news sáng nay. google deepmind" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI SECURITY · GOOGLE</span>
+                <span class="story-source">Google DeepMind</span>
+              </div>
+              <h3 class="story-title">Google DeepMind ra mắt Gemini Titanium chuyên biệt cho phòng thủ mạng tiên phong</h3>
+              <p class="story-summary">Trong bối cảnh các công cụ tấn công mạng bằng AI bùng nổ, Google DeepMind chính thức giới thiệu Gemini Titanium — mô hình chuyên dụng cho phòng thủ không gian mạng, thu hút hơn 600 điểm thảo luận trên Hacker News sáng nay.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-ping-pong-humanoid-robot" data-search="robot hình người đầu tiên chơi bóng bàn chỉ bằng camera tích hợp trên thân các nhà nghiên cứu vừa trình diễn robot hình người đầu tiên có thể chơi bóng bàn hoàn toàn dựa vào camera gắn sẵn trên thân mà không cần hệ thống camera bắt chuyển động (motion-capture) đắt đỏ bên ngoài. ieee spectrum robotics" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PHYSICAL AI · ROBOTICS</span>
+                <span class="story-source">IEEE Spectrum Robotics</span>
+              </div>
+              <h3 class="story-title">Robot hình người đầu tiên chơi bóng bàn chỉ bằng camera tích hợp trên thân</h3>
+              <p class="story-summary">Các nhà nghiên cứu vừa trình diễn robot hình người đầu tiên có thể chơi bóng bàn hoàn toàn dựa vào camera gắn sẵn trên thân mà không cần hệ thống camera bắt chuyển động (motion-capture) đắt đỏ bên ngoài.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-huggingface-tokenizers-v1" data-search="hugging face phát hành tokenizers v1.0.0: nhanh hơn và nhất quán hơn trên mọi nền tảng thư viện xử lý văn bản lõi `tokenizers` của hugging face chính thức chạm mốc ổn định v1.0.0 với các cải tiến trọng tâm về tốc độ, độ chính xác và tính nhất quán trên nhiều môi trường triển khai. hugging face blog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">LLM INFRA · OPEN SOURCE</span>
+                <span class="story-source">Hugging Face Blog</span>
+              </div>
+              <h3 class="story-title">Hugging Face phát hành tokenizers v1.0.0: Nhanh hơn và nhất quán hơn trên mọi nền tảng</h3>
+              <p class="story-summary">Thư viện xử lý văn bản lõi `tokenizers` của Hugging Face chính thức chạm mốc ổn định v1.0.0 với các cải tiến trọng tâm về tốc độ, độ chính xác và tính nhất quán trên nhiều môi trường triển khai.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="security" style="--accent:#b45309">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Security &amp; AppSec</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Ngày báo động đỏ cho chuỗi cung ứng CI/CD và hạ tầng lõi: Redis và Julia cùng lộ secrets từ hệ thống build, trong khi loạt lỗ hổng CVSS 10.0 trên Cisco và Oracle Database đang đe dọa trực tiếp doanh nghiệp.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="sec-redis-github-hijack-breach" data-search="hai tài khoản github của kỹ sư redis bị chiếm quyền; rò rỉ 8,4 mb backup của 26 db khách hàng kẻ tấn công đã chiếm quyền tài khoản github của 2 kỹ sư redis để đẩy các workflow xả secrets lên 9 kho mã nguồn, nhắm thẳng vào hệ thống build chứa khóa ký gói linux. redis xác nhận sự cố đã làm lộ secrets và 8,4 mb dữ liệu sao lưu từ 26 cơ sở dữ liệu khách hàng. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SUPPLY CHAIN · CI/CD</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Hai tài khoản GitHub của kỹ sư Redis bị chiếm quyền; rò rỉ 8,4 MB backup của 26 DB khách hàng</h3>
+              <p class="story-summary">Kẻ tấn công đã chiếm quyền tài khoản GitHub của 2 kỹ sư Redis để đẩy các workflow xả secrets lên 9 kho mã nguồn, nhắm thẳng vào hệ thống build chứa khóa ký gói Linux. Redis xác nhận sự cố đã làm lộ secrets và 8,4 MB dữ liệu sao lưu từ 26 cơ sở dữ liệu khách hàng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-cisco-asa-ftd-cvss-10" data-search="cisco cảnh báo lỗ hổng rce điểm tuyệt đối cvss 10.0 trên firewall asa và ftd đang bị khai thác cisco phát đi cảnh báo khẩn về lỗ hổng cve-2026-131524 (cvss 10.0) trong máy chủ web vpn của tường lửa cisco secure firewall asa và ftd. kẻ tấn công từ xa không cần đăng nhập có thể thực thi mã với quyền root hoặc làm sập thiết bị, và lỗ hổng này đã bị khai thác ngoài thực tế. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRITICAL CVE · NETWORK</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Cisco cảnh báo lỗ hổng RCE điểm tuyệt đối CVSS 10.0 trên firewall ASA và FTD đang bị khai thác</h3>
+              <p class="story-summary">Cisco phát đi cảnh báo khẩn về lỗ hổng CVE-2026-131524 (CVSS 10.0) trong máy chủ web VPN của tường lửa Cisco Secure Firewall ASA và FTD. Kẻ tấn công từ xa không cần đăng nhập có thể thực thi mã với quyền root hoặc làm sập thiết bị, và lỗ hổng này đã bị khai thác ngoài thực tế.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-oracle24shell-database-rce" data-search="oracle24shell: lỗ hổng rce không cần đăng nhập ẩn suốt 24 năm trong oracle database hãng bảo mật xint công bố lỗ hổng &#x27;oracle24shell&#x27; tồn tại suốt 24 năm trong thành phần xml db mặc định của oracle database, cho phép kẻ tấn công có kết nối mạng tới db thực thi lệnh hệ điều hành trên máy chủ mà không cần tài khoản. oracle vừa phát hành bản vá trong đợt cập nhật tháng này. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DATABASE · CRITICAL RCE</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Oracle24Shell: Lỗ hổng RCE không cần đăng nhập ẩn suốt 24 năm trong Oracle Database</h3>
+              <p class="story-summary">Hãng bảo mật Xint công bố lỗ hổng &#x27;Oracle24Shell&#x27; tồn tại suốt 24 năm trong thành phần XML DB mặc định của Oracle Database, cho phép kẻ tấn công có kết nối mạng tới DB thực thi lệnh hệ điều hành trên máy chủ mà không cần tài khoản. Oracle vừa phát hành bản vá trong đợt cập nhật tháng này.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-julia-ci-breach-aws-pypi" data-search="hệ thống ci của ngôn ngữ julia bị xâm nhập, đánh cắp aws keys và pypi tokens nhóm duy trì ngôn ngữ lập trình julia xác nhận kẻ tấn công đã xâm nhập hệ thống ci chuyên build và phân phối phần mềm, đánh cắp 4 khóa truy cập aws và 2 token xuất bản lên pypi. sự cố đã được khắc phục và chưa phát hiện gói phát hành nào bị chèn mã độc. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CI/CD · CREDENTIALS</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Hệ thống CI của ngôn ngữ Julia bị xâm nhập, đánh cắp AWS keys và PyPI tokens</h3>
+              <p class="story-summary">Nhóm duy trì ngôn ngữ lập trình Julia xác nhận kẻ tấn công đã xâm nhập hệ thống CI chuyên build và phân phối phần mềm, đánh cắp 4 khóa truy cập AWS và 2 token xuất bản lên PyPI. Sự cố đã được khắc phục và chưa phát hiện gói phát hành nào bị chèn mã độc.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-ai-attack-tools-tech-debt" data-search="công cụ tấn công bằng ai đang &#x27;siết nợ&#x27; các khoản nợ kỹ thuật tại doanh nghiệp chuyên gia brian krebs phân tích làn sóng sự cố gần đây — điển hình là hãng bảo hiểm allstate bị gián đoạn dịch vụ vì các đợt tấn công ai liên tục — cho thấy tin tặc dùng nền tảng tấn công ai không cần zero-day đắt đỏ mà chỉ cần tự động hóa việc khai thác các lỗ hổng cũ chưa vá. krebs on security" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">THREAT INTEL · AI SECURITY</span>
+                <span class="story-source">Krebs on Security</span>
+              </div>
+              <h3 class="story-title">Công cụ tấn công bằng AI đang &#x27;siết nợ&#x27; các khoản nợ kỹ thuật tại doanh nghiệp</h3>
+              <p class="story-summary">Chuyên gia Brian Krebs phân tích làn sóng sự cố gần đây — điển hình là hãng bảo hiểm Allstate bị gián đoạn dịch vụ vì các đợt tấn công AI liên tục — cho thấy tin tặc dùng nền tảng tấn công AI không cần zero-day đắt đỏ mà chỉ cần tự động hóa việc khai thác các lỗ hổng cũ chưa vá.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Ngành ngân hàng chịu áp lực kép từ vĩ mô và an ninh mạng, trong khi các ngân hàng châu Á đẩy mạnh AI agent cho phân tích đầu tư và chống lừa đảo thanh toán.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-bank-stocks-12-day-losing-streak" data-search="cổ phiếu ngân hàng mỹ giảm 12 phiên liên tiếp, rơi vào thị trường gấu vì 2 nỗi lo lớn hai quỹ etf theo dõi nhóm cổ phiếu ngân hàng mỹ ghi nhận chuỗi giảm kỷ lục 12 phiên liên tiếp, chính thức đẩy nhóm ngành này vào vùng thị trường gấu (bear market) khi nhà đầu tư lo ngại đường cong lợi suất trái phiếu phẳng dần và rủi ro an ninh mạng gia tăng. cnbc finance" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MACRO · BANKING</span>
+                <span class="story-source">CNBC Finance</span>
+              </div>
+              <h3 class="story-title">Cổ phiếu ngân hàng Mỹ giảm 12 phiên liên tiếp, rơi vào thị trường gấu vì 2 nỗi lo lớn</h3>
+              <p class="story-summary">Hai quỹ ETF theo dõi nhóm cổ phiếu ngân hàng Mỹ ghi nhận chuỗi giảm kỷ lục 12 phiên liên tiếp, chính thức đẩy nhóm ngành này vào vùng thị trường gấu (bear market) khi nhà đầu tư lo ngại đường cong lợi suất trái phiếu phẳng dần và rủi ro an ninh mạng gia tăng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-bank-of-singapore-ai-agents-stocks" data-search="bank of singapore triển khai ai agent phân tích hơn 16.000 cổ phiếu tại 35 thị trường bank of singapore ra mắt nền tảng độc quyền aeiou (agentic equity investment opportunity universe), sử dụng các ai agent được huấn luyện trên kho tri thức của bộ phận đầu tư (cio-ii) để phân tích hơn 16.000 cổ phiếu trên 35 thị trường. fintech news sg" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SEA BANKING · AI AGENTS</span>
+                <span class="story-source">Fintech News SG</span>
+              </div>
+              <h3 class="story-title">Bank of Singapore triển khai AI agent phân tích hơn 16.000 cổ phiếu tại 35 thị trường</h3>
+              <p class="story-summary">Bank of Singapore ra mắt nền tảng độc quyền AEIOU (Agentic Equity Investment Opportunity Universe), sử dụng các AI agent được huấn luyện trên kho tri thức của bộ phận đầu tư (CIO-II) để phân tích hơn 16.000 cổ phiếu trên 35 thị trường.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-apac-banks-scam-payments" data-search="ngân hàng khu vực apac chạy đua dùng ai chặn các giao dịch lừa đảo chuyển tiền người dân singapore mất 410,6 triệu sgd vì lừa đảo chỉ trong nửa đầu năm 2026, trong đó khoảng 4/5 số vụ là nạn nhân tự tay thực hiện lệnh chuyển tiền. các ngân hàng apac đang gấp rút triển khai hệ thống ai phát hiện bất thường theo thời gian thực để chặn giao dịch trước khi tiền rời tài khoản. fintech news sg" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PAYMENTS · FRAUD DETECTION</span>
+                <span class="story-source">Fintech News SG</span>
+              </div>
+              <h3 class="story-title">Ngân hàng khu vực APAC chạy đua dùng AI chặn các giao dịch lừa đảo chuyển tiền</h3>
+              <p class="story-summary">Người dân Singapore mất 410,6 triệu SGD vì lừa đảo chỉ trong nửa đầu năm 2026, trong đó khoảng 4/5 số vụ là nạn nhân tự tay thực hiện lệnh chuyển tiền. Các ngân hàng APAC đang gấp rút triển khai hệ thống AI phát hiện bất thường theo thời gian thực để chặn giao dịch trước khi tiền rời tài khoản.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-coinbase-tokenized-blackrock-etfs" data-search="coinbase ra mắt token bám sát 11 quỹ etf của blackrock trên mạng base, giao dịch 24/7 coinbase chính thức phát hành các token theo dõi 11 quỹ ishares etf của blackrock — bao gồm ibit (bitcoin), ivv (s&amp;p 500), soxx (bán dẫn) và iau (vàng) — cho phép nhà đầu tư đủ điều kiện ngoài mỹ giao dịch 24/7 trên blockchain base. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TOKENIZATION · CRYPTO</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Coinbase ra mắt token bám sát 11 quỹ ETF của BlackRock trên mạng Base, giao dịch 24/7</h3>
+              <p class="story-summary">Coinbase chính thức phát hành các token theo dõi 11 quỹ iShares ETF của BlackRock — bao gồm IBIT (Bitcoin), IVV (S&amp;P 500), SOXX (bán dẫn) và IAU (vàng) — cho phép nhà đầu tư đủ điều kiện ngoài Mỹ giao dịch 24/7 trên blockchain Base.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-bitcoin-stalls-below-44k-etf-outflows" data-search="bitcoin chững lại dưới mốc 44.000 usd sau 4 ngày liên tiếp bị rút ròng khỏi các quỹ etf giá bitcoin tiếp tục giao dịch dưới ngưỡng 44.000 usd khi chuỗi 4 ngày rút vốn liên tiếp khỏi các quỹ bitcoin spot etf gần như xóa sạch mức hút ròng 809 triệu usd của tuần trước, làm dấy lên lo ngại về sức cầu cuối năm. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · MARKET</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Bitcoin chững lại dưới mốc 44.000 USD sau 4 ngày liên tiếp bị rút ròng khỏi các quỹ ETF</h3>
+              <p class="story-summary">Giá Bitcoin tiếp tục giao dịch dưới ngưỡng 44.000 USD khi chuỗi 4 ngày rút vốn liên tiếp khỏi các quỹ Bitcoin spot ETF gần như xóa sạch mức hút ròng 809 triệu USD của tuần trước, làm dấy lên lo ngại về sức cầu cuối năm.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Thị trường BĐS mùa cuối năm phân hóa rõ rệt về phía nhu cầu ở thực; pháp lý đất đai tiếp tục được siết chặt và chuẩn hóa từ ranh bản đồ địa chính TP.HCM đến CSDL quốc gia.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-bds-phan-khuc-chong-chiu-mua-thap-diem" data-search="phân khúc bđs nào chống chịu tốt nhất trong mùa thấp điểm? thị trường bất động sản cuối năm phân hóa rõ nét: căn hộ vừa túi tiền phục vụ nhu cầu ở thực giữ được thanh khoản ổn định nhất, trong khi các phân khúc nhà phố, đất nền và căn hộ cao cấp chịu áp lực giảm giá để kích cầu. vnexpress bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BĐS Ở THỰC · THANH KHOẢN</span>
+                <span class="story-source">VnExpress BĐS</span>
+              </div>
+              <h3 class="story-title">Phân khúc BĐS nào chống chịu tốt nhất trong mùa thấp điểm?</h3>
+              <p class="story-summary">Thị trường bất động sản cuối năm phân hóa rõ nét: căn hộ vừa túi tiền phục vụ nhu cầu ở thực giữ được thanh khoản ổn định nhất, trong khi các phân khúc nhà phố, đất nền và căn hộ cao cấp chịu áp lực giảm giá để kích cầu.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-tphcm-ra-soat-ranh-dia-chinh-dong-nai" data-search="tp.hcm rà soát sai lệch ranh bản đồ địa chính tại 7 xã, phường giáp đồng nai tp.hcm sẽ tiến hành rà soát, đo đạc và chỉnh lý bản đồ địa chính tại 7 xã, phường giáp ranh với đồng nai nhằm xử lý tình trạng chồng lấn và hở ranh tồn tại trước đây. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PHÁP LÝ · TP.HCM</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">TP.HCM rà soát sai lệch ranh bản đồ địa chính tại 7 xã, phường giáp Đồng Nai</h3>
+              <p class="story-summary">TP.HCM sẽ tiến hành rà soát, đo đạc và chỉnh lý bản đồ địa chính tại 7 xã, phường giáp ranh với Đồng Nai nhằm xử lý tình trạng chồng lấn và hở ranh tồn tại trước đây.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-hoan-thanh-csdl-dat-dai-2027" data-search="thủ tướng yêu cầu hoàn thành cơ sở dữ liệu quốc gia về đất đai trong năm 2027 tại hội nghị triển khai nhiệm vụ năm 2027 của bộ nông nghiệp và môi trường, thủ tướng yêu cầu hoàn thành xây dựng cơ sở dữ liệu quốc gia về đất đai trong năm 2027. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CHÍNH SÁCH · ĐẤT ĐAI</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Thủ tướng yêu cầu hoàn thành cơ sở dữ liệu quốc gia về đất đai trong năm 2027</h3>
+              <p class="story-summary">Tại hội nghị triển khai nhiệm vụ năm 2027 của Bộ Nông nghiệp và Môi trường, Thủ tướng yêu cầu hoàn thành xây dựng cơ sở dữ liệu quốc gia về đất đai trong năm 2027.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-gia-vang-17-12-ap-luc-usd-fed" data-search="giá vàng sjc giữ mốc 135,5 triệu đồng/lượng giữa áp lực usd lập đỉnh 21 tháng sáng 17/12, giá vàng miếng sjc trong nước đi ngang ở mức bán ra 135,5 triệu đồng/lượng và vàng nhẫn quanh ngưỡng từ 130 triệu đồng/lượng, trong khi giá vàng thế giới giảm do đồng usd lên đỉnh 21 tháng và kỳ vọng fed tiếp tục tăng lãi suất vào tháng tới. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TÀI CHÍNH · VÀNG &amp; VĨ MÔ</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">Giá vàng SJC giữ mốc 135,5 triệu đồng/lượng giữa áp lực USD lập đỉnh 21 tháng</h3>
+              <p class="story-summary">Sáng 17/12, giá vàng miếng SJC trong nước đi ngang ở mức bán ra 135,5 triệu đồng/lượng và vàng nhẫn quanh ngưỡng từ 130 triệu đồng/lượng, trong khi giá vàng thế giới giảm do đồng USD lên đỉnh 21 tháng và kỳ vọng Fed tiếp tục tăng lãi suất vào tháng tới.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-linux-dirty-wrap-cve-2026-145930": {"title": "Lỗ hổng Linux 'Dirty Wrap' cho phép user thường chiếm quyền root và thoát Docker container", "topic_name": "Security & AppSec", "tag": "MUST-READ · LINUX & DOCKER", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html", "summary": "Các nhà nghiên cứu bảo mật vừa công bố lỗ hổng leo thang đặc quyền nghiêm trọng trên nhân Linux mang tên 'Dirty Wrap' (CVE-2026-145930), nằm trong thành phần kTLS và ảnh hưởng trên diện rộng từ kernel v4.20 (năm 2018) đến tận v7.4-rc6. Trong một số điều kiện, kẻ tấn công không chỉ chiếm quyền root cục bộ mà còn có thể thoát từ Docker container ra máy chủ host.", "takeaways": ["Lỗ hổng nằm trong kTLS (xử lý mã hóa TLS ở tầng kernel) tồn tại suốt 8 năm qua trên hầu hết các bản phân phối Linux phổ biến.", "Nguy cơ container escape khiến các cụm Docker/Kubernetes dùng chung host kernel chịu rủi ro cao nếu ứng dụng bên trong bị xâm nhập.", "Cần lên kế hoạch kiểm tra phiên bản kernel trên toàn bộ server production/staging và cập nhật bản vá ngay khi distro phát hành."], "why": "Ảnh hưởng trực tiếp tới hạ tầng Linux và Docker/Kubernetes cốt lõi mà các đội backend và DevOps đang vận hành.", "color": "#c83714"}, "eng-faster-program-loading-linux": {"title": "Nghiên cứu tăng tốc nạp chương trình trên Linux khi phụ thuộc nhiều shared libraries", "topic_name": "Engineering & DevOps", "tag": "LINUX · PERFORMANCE", "source": "Lobsters", "url": "https://arxiv.org/abs/2612.23814", "summary": "Bài báo khoa học trên arXiv chỉ ra nguyên nhân nhiều chương trình trên Linux tốn trên 100 ms mới chạm tới hàm main ngay cả khi toàn bộ file đã nằm trong page cache: trình nạp (loader) phải dựng toàn bộ ảnh bộ nhớ một cách tuần tự trước khi tiến trình bắt đầu chạy.", "takeaways": ["Độ trễ khởi động (startup latency) bị kéo dài do dynamic linker xử lý tuần tự các shared libraries lớn ngay lúc khởi chạy.", "Hữu ích khi đánh giá chi phí cold-start cho các dịch vụ serverless, CLI hoặc microservice cần scale nhanh."], "why": "Góc nhìn hệ thống sâu về hiệu năng khởi động tiến trình trên Linux.", "color": "#1d4ed8"}, "eng-heimdallos-fork-talos-linux": {"title": "HeimdallOS: Vì sao đội ngũ phát triển quyết định fork Talos Linux", "topic_name": "Engineering & DevOps", "tag": "KUBERNETES · INFRA", "source": "Lobsters", "url": "https://www.linkedin.com/pulse/heimdallos-why-we-forked-talos-linux-whats-new-release-timur-tukaev-jzz7e", "summary": "Bài viết phân tích lý do kỹ thuật và vận hành đằng sau quyết định fork Talos Linux — hệ điều hành bất biến (immutable OS) chuyên dụng cho Kubernetes — để xây dựng HeimdallOS cùng các thay đổi trong bản phát hành mới.", "takeaways": ["Immutable OS tối giản bề mặt tấn công cho cụm Kubernetes nhưng cũng đặt ra bài toán đánh đổi về tùy biến khi vận hành thực tế.", "Cung cấp góc nhìn thực chiến về kiến trúc hệ điều hành cho hạ tầng container."], "why": "Sát với mảng quản trị hạ tầng Kubernetes và lựa chọn OS cho production.", "color": "#1d4ed8"}, "eng-clickhouse-kdb-table-engine": {"title": "ClickHouse bổ sung KDB table engine và table function", "topic_name": "Engineering & DevOps", "tag": "DATABASE · ANALYTICS", "source": "Hacker News", "url": "https://github.com/ClickHouse/ClickHouse/pull/140426", "summary": "Pull request mới trên ClickHouse bổ sung table engine `KDB` và hàm `kdb`, mở rộng khả năng tích hợp trực tiếp giữa cơ sở dữ liệu phân tích cột ClickHouse với KDB — hệ thống cơ sở dữ liệu chuỗi thời gian phổ biến trong giới tài chính định lượng và trading.", "takeaways": ["Cho phép truy vấn và kết hợp dữ liệu trực tiếp giữa hai hệ thống xử lý dữ liệu tốc độ cao mà giảm bớt lớp ETL trung gian.", "Đáng chú ý cho các hệ thống phân tích dữ liệu thị trường, tài chính và logging khối lượng lớn."], "why": "Giao thoa giữa kiến trúc dữ liệu hiệu năng cao và hệ sinh thái fintech/trading.", "color": "#1d4ed8"}, "eng-post-quantum-jwt-http-headers": {"title": "Thách thức của JWT hậu lượng tử và giới hạn HTTP headers", "topic_name": "Engineering & DevOps", "tag": "BACKEND · AUTH", "source": "Lobsters", "url": "https://00f.net/2026/12/09/post-quantum-jwt/", "summary": "Bài phân tích kỹ thuật mổ xẻ tác động khi chuyển đổi chữ ký số trong JWT sang các thuật toán hậu lượng tử (post-quantum cryptography), vốn có kích thước khóa và chữ ký lớn hơn nhiều lần, dễ chạm trần giới hạn HTTP header của proxy và web server.", "takeaways": ["Chữ ký hậu lượng tử làm phình đáng kể kích thước Authorization header, có thể gây lỗi 431 (Request Header Fields Too Large) trên Nginx, Envoy hoặc API Gateway.", "Các hệ thống backend dùng JWT cần cân nhắc dần phương án opaque token hoặc kiến trúc phiên nhẹ hơn trong lộ trình chuyển đổi dài hạn."], "why": "Liên quan trực tiếp đến thiết kế xác thực API và gateway trên các hệ thống Java/Spring Boot.", "color": "#1d4ed8"}, "ai-google-gemini-live-duplex-1": {"title": "Google DeepMind công bố Gemini Live 1 và Gemini Live Duplex 1 cho hội thoại tự nhiên", "topic_name": "AI, Agents & Robotics", "tag": "FRONTIER MODEL · VOICE AI", "source": "Google DeepMind", "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/", "summary": "Google DeepMind giới thiệu bộ đôi mô hình Gemini Live 1 và Gemini Live Duplex 1, tập trung nâng tầm khả năng hội thoại thời gian thực, xử lý ngắt lời và phản hồi song công tự nhiên hơn hẳn thế hệ trước.", "takeaways": ["Hội thoại song công (full-duplex) là nút thắt quan trọng để trợ lý giọng nói AI phản hồi mượt mà như con người thay vì chờ hết câu.", "Tạo nền tảng cho các ứng dụng tổng đài, trợ lý cá nhân và agent tương tác trực tiếp bằng giọng nói."], "why": "Cập nhật trực tiếp bước tiến mô hình đa phương thức thời gian thực từ Google DeepMind.", "color": "#7c3aed"}, "ai-google-gemini-titanium": {"title": "Google DeepMind ra mắt Gemini Titanium chuyên biệt cho phòng thủ mạng tiên phong", "topic_name": "AI, Agents & Robotics", "tag": "AI SECURITY · GOOGLE", "source": "Google DeepMind", "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/", "summary": "Trong bối cảnh các công cụ tấn công mạng bằng AI bùng nổ, Google DeepMind chính thức giới thiệu Gemini Titanium — mô hình chuyên dụng cho phòng thủ không gian mạng, thu hút hơn 600 điểm thảo luận trên Hacker News sáng nay.", "takeaways": ["Các phòng lab lớn đang xây dựng mô hình phòng thủ chuyên biệt để cân bằng lại tốc độ tìm và khai thác lỗ hổng tự động của AI tấn công.", "Hứa hẹn hỗ trợ các đội SecOps và AppSec rà soát lỗ hổng, phân tích mã độc và vá lỗi nhanh hơn."], "why": "Bước tiến lớn ở giao điểm giữa AI và bảo mật phần mềm doanh nghiệp.", "color": "#7c3aed"}, "ai-ping-pong-humanoid-robot": {"title": "Robot hình người đầu tiên chơi bóng bàn chỉ bằng camera tích hợp trên thân", "topic_name": "AI, Agents & Robotics", "tag": "PHYSICAL AI · ROBOTICS", "source": "IEEE Spectrum Robotics", "url": "https://spectrum.ieee.org/ping-pong-humanoid-robot", "summary": "Các nhà nghiên cứu vừa trình diễn robot hình người đầu tiên có thể chơi bóng bàn hoàn toàn dựa vào camera gắn sẵn trên thân mà không cần hệ thống camera bắt chuyển động (motion-capture) đắt đỏ bên ngoài.", "takeaways": ["Loại bỏ sự phụ thuộc vào hạ tầng cảm biến ngoài trời/trong phòng giúp giảm mạnh chi phí triển khai robot hình người thực tế.", "Chứng minh năng lực xử lý thị giác và điều khiển phản xạ tốc độ cao ngay trên phần cứng tích hợp."], "why": "Cột mốc thực tế cho thấy Physical AI đang tiến gần hơn tới môi trường làm việc và đời sống thật.", "color": "#7c3aed"}, "ai-huggingface-tokenizers-v1": {"title": "Hugging Face phát hành tokenizers v1.0.0: Nhanh hơn và nhất quán hơn trên mọi nền tảng", "topic_name": "AI, Agents & Robotics", "tag": "LLM INFRA · OPEN SOURCE", "source": "Hugging Face Blog", "url": "https://huggingface.co/blog/tokenizers-v1-release", "summary": "Thư viện xử lý văn bản lõi `tokenizers` của Hugging Face chính thức chạm mốc ổn định v1.0.0 với các cải tiến trọng tâm về tốc độ, độ chính xác và tính nhất quán trên nhiều môi trường triển khai.", "takeaways": ["Tokenizer là mắt xích nhạy cảm trong pipeline LLM; bản 1.0 ổn định giúp giảm rủi ro lệch kết quả giữa môi trường train và inference.", "Cải thiện hiệu năng tiền xử lý đầu vào cho các hệ thống phục vụ mô hình quy mô lớn."], "why": "Cập nhật quan trọng cho hạ tầng kỹ thuật AI và các ứng dụng tích hợp LLM.", "color": "#7c3aed"}, "sec-redis-github-hijack-breach": {"title": "Hai tài khoản GitHub của kỹ sư Redis bị chiếm quyền; rò rỉ 8,4 MB backup của 26 DB khách hàng", "topic_name": "Security & AppSec", "tag": "SUPPLY CHAIN · CI/CD", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html", "summary": "Kẻ tấn công đã chiếm quyền tài khoản GitHub của 2 kỹ sư Redis để đẩy các workflow xả secrets lên 9 kho mã nguồn, nhắm thẳng vào hệ thống build chứa khóa ký gói Linux. Redis xác nhận sự cố đã làm lộ secrets và 8,4 MB dữ liệu sao lưu từ 26 cơ sở dữ liệu khách hàng.", "takeaways": ["Tài khoản cá nhân của developer có quyền push vào repo lõi tiếp tục là mục tiêu số 1 của tấn công chuỗi cung ứng.", "Cần bắt buộc xác thực phần cứng (FIDO2/Passkey), cô lập môi trường giữ signing key và không cho phép workflow tùy ý truy cập secrets nhạy cảm."], "why": "Bài học cảnh tỉnh trực tiếp cho mọi đội kỹ thuật dùng GitHub Actions và vận hành dịch vụ dữ liệu.", "color": "#b45309"}, "sec-cisco-asa-ftd-cvss-10": {"title": "Cisco cảnh báo lỗ hổng RCE điểm tuyệt đối CVSS 10.0 trên firewall ASA và FTD đang bị khai thác", "topic_name": "Security & AppSec", "tag": "CRITICAL CVE · NETWORK", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html", "summary": "Cisco phát đi cảnh báo khẩn về lỗ hổng CVE-2026-131524 (CVSS 10.0) trong máy chủ web VPN của tường lửa Cisco Secure Firewall ASA và FTD. Kẻ tấn công từ xa không cần đăng nhập có thể thực thi mã với quyền root hoặc làm sập thiết bị, và lỗ hổng này đã bị khai thác ngoài thực tế.", "takeaways": ["Các thiết bị biên (edge/VPN firewall) luôn là điểm đột nhập ưa thích nhất để tiến sâu vào mạng nội bộ doanh nghiệp.", "Đội hạ tầng cần kiểm tra ngay cấu hình remote-access VPN trên ASA/FTD và ưu tiên vá khẩn cấp."], "why": "Lỗ hổng mức tối đa (CVSS 10.0) đang bị khai thác thực tế trên thiết bị mạng phổ biến ở các tổ chức lớn.", "color": "#b45309"}, "sec-oracle24shell-database-rce": {"title": "Oracle24Shell: Lỗ hổng RCE không cần đăng nhập ẩn suốt 24 năm trong Oracle Database", "topic_name": "Security & AppSec", "tag": "DATABASE · CRITICAL RCE", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html", "summary": "Hãng bảo mật Xint công bố lỗ hổng 'Oracle24Shell' tồn tại suốt 24 năm trong thành phần XML DB mặc định của Oracle Database, cho phép kẻ tấn công có kết nối mạng tới DB thực thi lệnh hệ điều hành trên máy chủ mà không cần tài khoản. Oracle vừa phát hành bản vá trong đợt cập nhật tháng này.", "takeaways": ["Các thành phần tích hợp sẵn ở cấu hình mặc định (như XML DB) thường bị bỏ quên khi kiểm tra bề mặt tấn công.", "Cần tuyệt đối cô lập mạng truy cập vào cổng database (không mở rộng trong nội bộ) và áp dụng bản vá tháng 12 của Oracle."], "why": "Oracle Database vẫn là trụ cột tại nhiều ngân hàng và doanh nghiệp lớn — lỗ hổng pre-auth RCE này cực kỳ nguy hiểm.", "color": "#b45309"}, "sec-julia-ci-breach-aws-pypi": {"title": "Hệ thống CI của ngôn ngữ Julia bị xâm nhập, đánh cắp AWS keys và PyPI tokens", "topic_name": "Security & AppSec", "tag": "CI/CD · CREDENTIALS", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html", "summary": "Nhóm duy trì ngôn ngữ lập trình Julia xác nhận kẻ tấn công đã xâm nhập hệ thống CI chuyên build và phân phối phần mềm, đánh cắp 4 khóa truy cập AWS và 2 token xuất bản lên PyPI. Sự cố đã được khắc phục và chưa phát hiện gói phát hành nào bị chèn mã độc.", "takeaways": ["Lại thêm một minh chứng cho thấy static credentials (AWS keys, PyPI tokens) lưu trong CI là mỏ vàng cho tin tặc.", "Chuyển sang Trusted Publishing (OIDC) cho PyPI/npm và IAM role tạm thời cho AWS giúp triệt tiêu rủi ro lộ khóa tĩnh."], "why": "Củng cố thêm cảnh báo về bảo mật pipeline CI/CD trong tuần qua.", "color": "#b45309"}, "sec-ai-attack-tools-tech-debt": {"title": "Công cụ tấn công bằng AI đang 'siết nợ' các khoản nợ kỹ thuật tại doanh nghiệp", "topic_name": "Security & AppSec", "tag": "THREAT INTEL · AI SECURITY", "source": "Krebs on Security", "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/", "summary": "Chuyên gia Brian Krebs phân tích làn sóng sự cố gần đây — điển hình là hãng bảo hiểm Allstate bị gián đoạn dịch vụ vì các đợt tấn công AI liên tục — cho thấy tin tặc dùng nền tảng tấn công AI không cần zero-day đắt đỏ mà chỉ cần tự động hóa việc khai thác các lỗ hổng cũ chưa vá.", "takeaways": ["AI làm giảm gần như bằng 0 chi phí rà quét và khai thác hàng loạt các hệ thống cũ, chưa cập nhật bản vá.", "Tốc độ vá lỗi (patch management) và xử lý nợ kỹ thuật hạ tầng giờ đây là yếu tố sống còn về an ninh mạng."], "why": "Góc nhìn chiến lược giải thích vì sao các đợt tấn công cuối năm 2026 diễn ra dồn dập và nhanh hơn bao giờ hết.", "color": "#b45309"}, "fin-bank-stocks-12-day-losing-streak": {"title": "Cổ phiếu ngân hàng Mỹ giảm 12 phiên liên tiếp, rơi vào thị trường gấu vì 2 nỗi lo lớn", "topic_name": "Fintech & Markets", "tag": "MACRO · BANKING", "source": "CNBC Finance", "url": "https://www.cnbc.com/2026/12/16/bank-stocks-fall-for-12-days-as-yield-and-cyber-risks-mount.html", "summary": "Hai quỹ ETF theo dõi nhóm cổ phiếu ngân hàng Mỹ ghi nhận chuỗi giảm kỷ lục 12 phiên liên tiếp, chính thức đẩy nhóm ngành này vào vùng thị trường gấu (bear market) khi nhà đầu tư lo ngại đường cong lợi suất trái phiếu phẳng dần và rủi ro an ninh mạng gia tăng.", "takeaways": ["Đường cong lợi suất phẳng thu hẹp biên lãi ròng (NIM) — nguồn thu cốt lõi của các ngân hàng thương mại.", "Rủi ro tấn công mạng bằng AI đang trở thành yếu tố định giá trực tiếp lên cổ phiếu ngành tài chính."], "why": "Tín hiệu vĩ mô quan trọng phản ánh sức khỏe và áp lực vận hành của khối ngân hàng toàn cầu.", "color": "#047857"}, "fin-bank-of-singapore-ai-agents-stocks": {"title": "Bank of Singapore triển khai AI agent phân tích hơn 16.000 cổ phiếu tại 35 thị trường", "topic_name": "Fintech & Markets", "tag": "SEA BANKING · AI AGENTS", "source": "Fintech News SG", "url": "https://fintechnews.sg/144114/ai/bank-of-singapore-aeiou-ai-equity-engine/", "summary": "Bank of Singapore ra mắt nền tảng độc quyền AEIOU (Agentic Equity Investment Opportunity Universe), sử dụng các AI agent được huấn luyện trên kho tri thức của bộ phận đầu tư (CIO-II) để phân tích hơn 16.000 cổ phiếu trên 35 thị trường.", "takeaways": ["Các ngân hàng lớn tại Đông Nam Á đang chuyển từ chatbot nội bộ sang hệ thống agentic AI gắn trực tiếp vào quy trình phân tích tài chính.", "Kết hợp dữ liệu tri thức độc quyền (domain knowledge) với AI agent là hướng đi tạo lợi thế cạnh tranh rõ rệt."], "why": "Case study sát sườn về ứng dụng AI agent trong ngành ngân hàng số khu vực Đông Nam Á.", "color": "#047857"}, "fin-apac-banks-scam-payments": {"title": "Ngân hàng khu vực APAC chạy đua dùng AI chặn các giao dịch lừa đảo chuyển tiền", "topic_name": "Fintech & Markets", "tag": "PAYMENTS · FRAUD DETECTION", "source": "Fintech News SG", "url": "https://fintechnews.sg/143686/payments/apac-banks-ai-scam-payment-detection/", "summary": "Người dân Singapore mất 410,6 triệu SGD vì lừa đảo chỉ trong nửa đầu năm 2026, trong đó khoảng 4/5 số vụ là nạn nhân tự tay thực hiện lệnh chuyển tiền. Các ngân hàng APAC đang gấp rút triển khai hệ thống AI phát hiện bất thường theo thời gian thực để chặn giao dịch trước khi tiền rời tài khoản.", "takeaways": ["Bài toán khó nhất của fraud detection hiện nay là authorized push payment (khách hàng tự xác thực chuyển tiền do bị thao túng tâm lý).", "Đòi hỏi hệ thống thanh toán phải tích hợp chấm điểm rủi ro thời gian thực với độ trễ cực thấp."], "why": "Rất gần với bài toán kỹ thuật thanh toán và chống gian lận trong mảng digital banking.", "color": "#047857"}, "fin-coinbase-tokenized-blackrock-etfs": {"title": "Coinbase ra mắt token bám sát 11 quỹ ETF của BlackRock trên mạng Base, giao dịch 24/7", "topic_name": "Fintech & Markets", "tag": "TOKENIZATION · CRYPTO", "source": "The Block", "url": "https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714", "summary": "Coinbase chính thức phát hành các token theo dõi 11 quỹ iShares ETF của BlackRock — bao gồm IBIT (Bitcoin), IVV (S&P 500), SOXX (bán dẫn) và IAU (vàng) — cho phép nhà đầu tư đủ điều kiện ngoài Mỹ giao dịch 24/7 trên blockchain Base.", "takeaways": ["Xu hướng token hóa tài sản thực (RWA) đang mở rộng mạnh sang các chỉ số chứng khoán và hàng hóa truyền thống.", "Xóa nhòa ranh giới giờ giao dịch truyền thống và tạo thêm thanh khoản on-chain cho nhà đầu tư quốc tế."], "why": "Bước tiến lớn trong việc đưa tài sản tài chính truyền thống lên hạ tầng blockchain.", "color": "#047857"}, "fin-bitcoin-stalls-below-44k-etf-outflows": {"title": "Bitcoin chững lại dưới mốc 44.000 USD sau 4 ngày liên tiếp bị rút ròng khỏi các quỹ ETF", "topic_name": "Fintech & Markets", "tag": "CRYPTO · MARKET", "source": "The Block", "url": "https://www.theblock.co/news/markets/2026-12-16-bitcoin-stalls-below-44000-etf-outflows-raise-doubts-over-sustained-demand-455803", "summary": "Giá Bitcoin tiếp tục giao dịch dưới ngưỡng 44.000 USD khi chuỗi 4 ngày rút vốn liên tiếp khỏi các quỹ Bitcoin spot ETF gần như xóa sạch mức hút ròng 809 triệu USD của tuần trước, làm dấy lên lo ngại về sức cầu cuối năm.", "takeaways": ["Dòng tiền tổ chức qua spot ETF đang là động lực chi phối trực tiếp xu hướng ngắn hạn của Bitcoin.", "Áp lực đồng USD mạnh và kỳ vọng lãi suất Fed tiếp tục gây sức ép lên các tài sản rủi ro."], "why": "Cập nhật nhanh diễn biến thanh khoản và tâm lý thị trường crypto cho góc nhìn trading.", "color": "#047857"}, "vn-bds-phan-khuc-chong-chiu-mua-thap-diem": {"title": "Phân khúc BĐS nào chống chịu tốt nhất trong mùa thấp điểm?", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "BĐS Ở THỰC · THANH KHOẢN", "source": "VnExpress BĐS", "url": "https://vnexpress.net/phan-khuc-bat-dong-san-nao-chong-chiu-tot-trong-mua-thap-diem-5156333.html", "summary": "Thị trường bất động sản cuối năm phân hóa rõ nét: căn hộ vừa túi tiền phục vụ nhu cầu ở thực giữ được thanh khoản ổn định nhất, trong khi các phân khúc nhà phố, đất nền và căn hộ cao cấp chịu áp lực giảm giá để kích cầu.", "takeaways": ["Dòng tiền trên thị trường vẫn ưu tiên tính thực dụng, pháp lý rõ và tổng giá trị phù hợp khả năng chi trả của người mua ở thực.", "Người mua nhà có thể tận dụng giai đoạn thấp điểm để thương lượng tốt hơn ở các phân khúc đang chịu áp lực thanh khoản."], "why": "Sát trực tiếp với nhu cầu theo dõi thị trường mua nhà ở thực tại TP.HCM.", "color": "#c83714"}, "vn-tphcm-ra-soat-ranh-dia-chinh-dong-nai": {"title": "TP.HCM rà soát sai lệch ranh bản đồ địa chính tại 7 xã, phường giáp Đồng Nai", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "PHÁP LÝ · TP.HCM", "source": "CafeF BĐS", "url": "https://cafef.vn/tphcm-ra-soat-sai-lech-ranh-ban-do-dia-chinh-giap-dong-nai-188261216195638647.chn", "summary": "TP.HCM sẽ tiến hành rà soát, đo đạc và chỉnh lý bản đồ địa chính tại 7 xã, phường giáp ranh với Đồng Nai nhằm xử lý tình trạng chồng lấn và hở ranh tồn tại trước đây.", "takeaways": ["Sai lệch ranh địa chính là nguyên nhân phổ biến gây ách tắc thủ tục cấp sổ hồng và chuyển nhượng tại các khu vực giáp ranh.", "Người mua BĐS khu Đông TP.HCM giáp Đồng Nai cần đặc biệt kiểm tra kỹ trích lục bản đồ và ranh giới pháp lý."], "why": "Thông tin pháp lý đất đai trực tiếp tại khu vực cửa ngõ TP.HCM.", "color": "#c83714"}, "vn-hoan-thanh-csdl-dat-dai-2027": {"title": "Thủ tướng yêu cầu hoàn thành cơ sở dữ liệu quốc gia về đất đai trong năm 2027", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "CHÍNH SÁCH · ĐẤT ĐAI", "source": "CafeF BĐS", "url": "https://cafef.vn/thu-tuong-yeu-cau-hoan-thanh-co-so-du-lieu-quoc-gia-ve-dat-dai-trong-nam-2027-188261216210418072.chn", "summary": "Tại hội nghị triển khai nhiệm vụ năm 2027 của Bộ Nông nghiệp và Môi trường, Thủ tướng yêu cầu hoàn thành xây dựng cơ sở dữ liệu quốc gia về đất đai trong năm 2027.", "takeaways": ["CSDL đất đai thống nhất là hạ tầng bắt buộc để minh bạch hóa lịch sử giao dịch, định giá sát thị trường và rút ngắn thủ tục hành chính.", "Về dài hạn sẽ giúp giảm rủi ro pháp lý, tranh chấp quy hoạch cho người mua nhà."], "why": "Mốc chính sách lớn định hình sự minh bạch của thị trường BĐS Việt Nam.", "color": "#c83714"}, "vn-gia-vang-17-12-ap-luc-usd-fed": {"title": "Giá vàng SJC giữ mốc 135,5 triệu đồng/lượng giữa áp lực USD lập đỉnh 21 tháng", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TÀI CHÍNH · VÀNG & VĨ MÔ", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/gia-vang-nhan-tron-vang-mieng-chieu-toi-17-12-tai-pnj-doji-sjc-bao-tin-minh-chau-va-bao-tin-manh-hai-188261216214448671.chn", "summary": "Sáng 17/12, giá vàng miếng SJC trong nước đi ngang ở mức bán ra 135,5 triệu đồng/lượng và vàng nhẫn quanh ngưỡng từ 130 triệu đồng/lượng, trong khi giá vàng thế giới giảm do đồng USD lên đỉnh 21 tháng và kỳ vọng Fed tiếp tục tăng lãi suất vào tháng tới.", "takeaways": ["Áp lực tỷ giá USD và lãi suất Mỹ tiếp tục là biến số lớn tác động đến kênh trú ẩn vàng và dư địa điều hành lãi suất trong nước.", "Cần theo dõi sát diễn biến lãi suất điều hành và lãi suất vay mua nhà nếu Fed thực sự tăng lãi suất."], "why": "Bám sát biến động tài sản trú ẩn và tác động gián tiếp tới tỷ giá, lãi suất trong nước.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>
