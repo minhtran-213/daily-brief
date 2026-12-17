@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-18</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Large Centered Reader Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .drawer.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
+    }
+    .drawer-block { margin-bottom: 24px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
+    }
+    .drawer-tldr { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .drawer { width: 96vw; height: 92vh; border-radius: 10px; }
+      .drawer-head, .drawer-actions { padding: 12px 16px; }
+      .drawer-body { padding: 20px 18px 28px; }
+      .drawer-title { font-size: 24px; }
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-18 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Thứ Sáu, 18/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-18" selected>2026-12-18</option>
+<option value="2026-12-17" >2026-12-17</option>
+<option value="2026-12-16" >2026-12-16</option>
+<option value="2026-12-15" >2026-12-15</option>
+<option value="2026-12-14" >2026-12-14</option>
+<option value="2026-12-13" >2026-12-13</option>
+<option value="2026-12-12" >2026-12-12</option>
+<option value="2026-12-11" >2026-12-11</option>
+<option value="2026-12-10" >2026-12-10</option>
+<option value="2026-12-09" >2026-12-09</option>
+<option value="2026-12-08" >2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI, Agents &amp; Robotics</button>
+<button class="pill" data-filter="security" style="--dot:#b45309"><span class="pill-dot"></span>Security &amp; AppSec</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>Cảnh báo bảo mật nghiêm trọng cho backend &amp; IAM: Keycloak dính lỗ hổng vượt qua xác thực và chiếm quyền tài khoản (CVE-2026-127227); Node.js 26 lộ lỗi RCE không cần xác thực ngay trong hàm JSON.parse().</li>
+<li>Làn sóng mật mã hậu lượng tử (Post-Quantum) nóng lên dồn dập: Xuất hiện các kết quả phân tích mật mã mới nhắm vào ECC, kéo theo Go công bố định hướng PQC và Binance tung kế hoạch nâng cấp ví hậu lượng tử trị giá 10 triệu USD.</li>
+<li>AI &amp; Agents: Mistral ra mắt dòng Mistral 5 Nano và Flash (gần 800 điểm trên HN); Anthropic công bố Claude Conjectures; NVIDIA chia sẻ cách fine-tune Nemotron 3.5 cho bài toán chuyển giao mô hình (model handoff) trong hệ thống agent.</li>
+<li>Fintech &amp; Vĩ mô: ECB nối gót Fed nâng lãi suất trong khi Anh bất ngờ giữ nguyên; JPMorgan trang bị hơn 25 AI agent cho mỗi cố vấn tài sản; Bitcoin bật tăng trở lại trên 45.000 USD với hơn 500 triệu USD vị thế phái sinh bị thanh lý.</li>
+<li>Kinh tế &amp; BĐS TP.HCM: Lãi suất vay mua nhà vẫn neo cao khiến giao dịch cuối năm trầm lắng; 84% người mua đất nền TP.HCM quý IV là mua ở thực (0% lướt sóng); Tổ công tác 1645 tiếp tục gỡ vướng sổ hồng cho hàng trăm khách hàng.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="security" data-article-id="cover-keycloak-auth-bypass-cve-2026-127227" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">Security &amp; AppSec</span>
+        <span class="mono-tag">MUST-READ · IAM &amp; BACKEND</span>
+        <span class="mono-tag">Hacker News / NVD</span>
+      </div>
+      <h1 class="cover-title">Keycloak dính lỗ hổng vượt qua xác thực và chiếm quyền tài khoản (CVE-2026-127227)</h1>
+      <p class="cover-summary">NVD và CERT-EU vừa phát đi cảnh báo về lỗ hổng nghiêm trọng CVE-2026-127227 trên Keycloak — giải pháp quản lý định danh và truy cập (IAM/SSO) mã nguồn mở phổ biến bậc nhất trong các hệ thống Java/Spring Boot doanh nghiệp. Lỗ hổng cho phép kẻ tấn công vượt qua cơ chế xác thực (authentication bypass) và chiếm quyền điều khiển tài khoản người dùng.</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Đánh thẳng vào hạ tầng xác thực (IAM/SSO) cực kỳ phổ biến trong các hệ thống Java Spring Boot và ngân hàng số.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Chu kỳ nâng cấp công cụ nền tảng: Go 1.28 RC và lộ trình hậu lượng tử, OpenCode bỏ Electron sang Rune, cùng công cụ review PR siêu lớn.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-go-1-28-rc" data-search="go 1.28 release candidate chính thức phát hành đội ngũ phát triển go đã tung ra bản release candidate cho go 1.28 cùng tài liệu ghi chú phát hành đầy đủ, mở đường cho giai đoạn kiểm thử tương thích và hiệu năng trước khi phát hành chính thức. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BACKEND · GO</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Go 1.28 Release Candidate chính thức phát hành</h3>
+              <p class="story-summary">Đội ngũ phát triển Go đã tung ra bản Release Candidate cho Go 1.28 cùng tài liệu ghi chú phát hành đầy đủ, mở đường cho giai đoạn kiểm thử tương thích và hiệu năng trước khi phát hành chính thức.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-go-256ecc-pqc" data-search="go, 256-bit ecc và lộ trình mật mã hậu lượng tử (post-quantum cryptography) blog chính thức của go phân tích vị thế hiện tại của mật mã đường cong elliptic 256-bit (ecc) trước các bước tiến mật mã học mới, đồng thời làm rõ chiến lược chuyển dịch sang mật mã hậu lượng tử (pqc) trong thư viện chuẩn của go. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTOGRAPHY · INFRA</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">Go, 256-bit ECC và lộ trình mật mã hậu lượng tử (Post-Quantum Cryptography)</h3>
+              <p class="story-summary">Blog chính thức của Go phân tích vị thế hiện tại của mật mã đường cong elliptic 256-bit (ECC) trước các bước tiến mật mã học mới, đồng thời làm rõ chiến lược chuyển dịch sang mật mã hậu lượng tử (PQC) trong thư viện chuẩn của Go.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-opencode-goodbye-electron-rune" data-search="opencode v2.6.0 nói lời tạm biệt electron: chuyển sang ứng dụng native desktop và web trên rune opencode gây bão thảo luận trên hacker news (hơn 750 điểm) khi công bố phiên bản v2.6.0 loại bỏ hoàn toàn electron để chuyển sang nền tảng rune, hỗ trợ đồng thời ứng dụng desktop native và web với hiệu năng cao hơn. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DEVTOOLS · ARCHITECTURE</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">OpenCode v2.6.0 nói lời tạm biệt Electron: chuyển sang ứng dụng native desktop và web trên Rune</h3>
+              <p class="story-summary">OpenCode gây bão thảo luận trên Hacker News (hơn 750 điểm) khi công bố phiên bản v2.6.0 loại bỏ hoàn toàn Electron để chuyển sang nền tảng Rune, hỗ trợ đồng thời ứng dụng desktop native và web với hiệu năng cao hơn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-renovate-10th-anniversary" data-search="renovate tròn 10 năm tuổi: hành trình tự động hóa cập nhật dependency trong ci/cd bài viết điểm lại chặng đường 10 năm của mend renovate — công cụ tự động hóa quản lý và nâng cấp thư viện phụ thuộc (dependency) được sử dụng rộng rãi trên github, gitlab và các hệ thống ci/cd doanh nghiệp. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CI/CD · DEVOPS</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">Renovate tròn 10 năm tuổi: hành trình tự động hóa cập nhật dependency trong CI/CD</h3>
+              <p class="story-summary">Bài viết điểm lại chặng đường 10 năm của Mend Renovate — công cụ tự động hóa quản lý và nâng cấp thư viện phụ thuộc (dependency) được sử dụng rộng rãi trên GitHub, GitLab và các hệ thống CI/CD doanh nghiệp.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-whiteboard-code-review-10k-pr" data-search="whiteboard (yc w26): công cụ code review trực quan cho các pr lên tới 10.000 dòng startup từ yc w26 giới thiệu whiteboard — công cụ biến các pull request khổng lồ thành tài liệu rfc tương tác kèm sơ đồ kiến trúc, cho phép người review phóng to từ tổng quan hệ thống xuống từng dòng diff chi tiết. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CODE REVIEW · WORKFLOW</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Whiteboard (YC W26): Công cụ code review trực quan cho các PR lên tới 10.000 dòng</h3>
+              <p class="story-summary">Startup từ YC W26 giới thiệu Whiteboard — công cụ biến các pull request khổng lồ thành tài liệu RFC tương tác kèm sơ đồ kiến trúc, cho phép người review phóng to từ tổng quan hệ thống xuống từng dòng diff chi tiết.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI, Agents &amp; Robotics</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Các phòng lab tăng tốc ở phân khúc mô hình gọn nhẹ và định tuyến cho agent: Mistral 5 Nano/Flash, Claude Conjectures và NVIDIA Nemotron 3.5 Decision.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-mistral-5-nano-flash" data-search="mistral chính thức ra mắt bộ đôi mistral 5 nano và flash mistral ai công bố thế hệ mistral 5 với hai phiên bản nano và flash, nhanh chóng thu hút gần 800 điểm thảo luận trên hacker news nhờ tập trung vào tốc độ phản hồi nhanh và tối ưu chi phí triển khai. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">FRONTIER MODEL · MISTRAL</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Mistral chính thức ra mắt bộ đôi Mistral 5 Nano và Flash</h3>
+              <p class="story-summary">Mistral AI công bố thế hệ Mistral 5 với hai phiên bản Nano và Flash, nhanh chóng thu hút gần 800 điểm thảo luận trên Hacker News nhờ tập trung vào tốc độ phản hồi nhanh và tối ưu chi phí triển khai.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-anthropic-claude-conjectures" data-search="anthropic công bố claude conjectures anthropic ra mắt dự án claude conjectures, thu hút hơn 420 điểm và 240 bình luận trên hacker news, mở ra thảo luận sâu về khả năng suy luận, đặt giả thuyết và khám phá tri thức mới của dòng mô hình claude. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI RESEARCH · ANTHROPIC</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Anthropic công bố Claude Conjectures</h3>
+              <p class="story-summary">Anthropic ra mắt dự án Claude Conjectures, thu hút hơn 420 điểm và 240 bình luận trên Hacker News, mở ra thảo luận sâu về khả năng suy luận, đặt giả thuyết và khám phá tri thức mới của dòng mô hình Claude.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-nvidia-nemotron-3-5-model-handoff" data-search="nvidia chia sẻ cách fine-tune nemotron 3.5 decision để định tuyến chuyển giao mô hình trong ai agents bài kỹ thuật từ nvidia trên hugging face hướng dẫn chi tiết cách tinh chỉnh (fine-tune) mô hình nemotron 3.5 decision chuyên cho nhiệm vụ quyết định thời điểm chuyển giao tác vụ giữa các mô hình nhỏ và mô hình lớn (model handoff) trong hệ thống agent. hugging face blog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI AGENTS · ROUTING</span>
+                <span class="story-source">Hugging Face Blog</span>
+              </div>
+              <h3 class="story-title">NVIDIA chia sẻ cách fine-tune Nemotron 3.5 Decision để định tuyến chuyển giao mô hình trong AI Agents</h3>
+              <p class="story-summary">Bài kỹ thuật từ NVIDIA trên Hugging Face hướng dẫn chi tiết cách tinh chỉnh (fine-tune) mô hình Nemotron 3.5 Decision chuyên cho nhiệm vụ quyết định thời điểm chuyển giao tác vụ giữa các mô hình nhỏ và mô hình lớn (model handoff) trong hệ thống agent.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-ibm-granite-switch-4-1-2" data-search="ibm ra mắt granite switch 4.1.2 hỗ trợ tăng cường các mô hình frontier ibm giới thiệu granite switch 4.1.2 trên hugging face, tập trung vào cơ chế kết hợp và tăng cường các mô hình frontier bằng các mô hình chuyên biệt gọn nhẹ hơn cho môi trường doanh nghiệp. hugging face blog" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">ENTERPRISE AI · HYBRID</span>
+                <span class="story-source">Hugging Face Blog</span>
+              </div>
+              <h3 class="story-title">IBM ra mắt Granite Switch 4.1.2 hỗ trợ tăng cường các mô hình frontier</h3>
+              <p class="story-summary">IBM giới thiệu Granite Switch 4.1.2 trên Hugging Face, tập trung vào cơ chế kết hợp và tăng cường các mô hình frontier bằng các mô hình chuyên biệt gọn nhẹ hơn cho môi trường doanh nghiệp.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="security" style="--accent:#b45309">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Security &amp; AppSec</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Ngày dày đặc lỗ hổng nghiêm trọng: RCE trong Node.js 26 JSON.parse(), chuỗi cung ứng AI agent bị khai thác tại Fortune 500 và các kết quả mới nhắm vào mật mã ECC.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="sec-nodejs-26-json-parse-rce" data-search="lỗ hổng nghiêm trọng trong json.parse() của node.js 26 cho phép rce không cần xác thực dự án node.js vừa công bố lỗ hổng nghiêm trọng ngay trong hàm dựng sẵn json.parse() của nhánh node.js 26: kẻ tấn công từ xa chỉ cần gửi payload json độc hại là có thể làm sập ứng dụng không cần đăng nhập, thậm chí đã có khai thác chứng minh khả năng thực thi mã từ xa (rce). nhóm bảo mật khuyến cáo nâng cấp ngay lên node.js 26.15.1. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRITICAL · NODE.JS RCE</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Lỗ hổng nghiêm trọng trong JSON.parse() của Node.js 26 cho phép RCE không cần xác thực</h3>
+              <p class="story-summary">Dự án Node.js vừa công bố lỗ hổng nghiêm trọng ngay trong hàm dựng sẵn JSON.parse() của nhánh Node.js 26: kẻ tấn công từ xa chỉ cần gửi payload JSON độc hại là có thể làm sập ứng dụng không cần đăng nhập, thậm chí đã có khai thác chứng minh khả năng thực thi mã từ xa (RCE). Nhóm bảo mật khuyến cáo nâng cấp ngay lên Node.js 26.15.1.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-ai-agents-fortune-500-supply-chain" data-search="thử nghiệm chuỗi cung ứng: ai agents tại các tập đoàn fortune 500 tự tải gói mã độc do nhà nghiên cứu cài sẵn các nhà nghiên cứu bảo mật công bố một vector tấn công chuỗi cung ứng mới nhắm vào kỹ năng (skills) của ai agent: kẻ tấn công có thể đưa mã độc vào hệ thống các công ty fortune 500 thông qua chính ai agent đang chạy mà không cần xâm nhập repo, không sửa chỉ dẫn agent và không cần người dùng tương tác. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SUPPLY CHAIN · AI AGENTS</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Thử nghiệm chuỗi cung ứng: AI Agents tại các tập đoàn Fortune 500 tự tải gói mã độc do nhà nghiên cứu cài sẵn</h3>
+              <p class="story-summary">Các nhà nghiên cứu bảo mật công bố một vector tấn công chuỗi cung ứng mới nhắm vào kỹ năng (skills) của AI agent: kẻ tấn công có thể đưa mã độc vào hệ thống các công ty Fortune 500 thông qua chính AI agent đang chạy mà không cần xâm nhập repo, không sửa chỉ dẫn agent và không cần người dùng tương tác.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-new-cryptanalytic-results-ecc" data-search="xuất hiện các kết quả phân tích mật mã mới nhắm vào đường cong elliptic (ecc) bruce schneier tổng hợp hai công bố phân tích mật mã liên tiếp của eike kiltz và kaiya zhang nhắm vào mật mã đường cong elliptic (ecc) — nền tảng bảo vệ tls, bitcoin và ethereum — cùng cảnh báo từ ethereum foundation về một hướng tấn công nghiêm trọng hơn đang được kiểm chứng. schneier on security" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTOGRAPHY · ECC</span>
+                <span class="story-source">Schneier on Security</span>
+              </div>
+              <h3 class="story-title">Xuất hiện các kết quả phân tích mật mã mới nhắm vào đường cong Elliptic (ECC)</h3>
+              <p class="story-summary">Bruce Schneier tổng hợp hai công bố phân tích mật mã liên tiếp của Eike Kiltz và Kaiya Zhang nhắm vào mật mã đường cong elliptic (ECC) — nền tảng bảo vệ TLS, Bitcoin và Ethereum — cùng cảnh báo từ Ethereum Foundation về một hướng tấn công nghiêm trọng hơn đang được kiểm chứng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-php-patches-5-critical-apache-rce" data-search="php vá 5 lỗ hổng nghiêm trọng, bao gồm 2 lỗi thực thi lệnh tồn tại hơn 20 năm trong apache mod_php đội ngũ phát triển php vừa phát hành bản vá cho 15 lỗ hổng bảo mật trên toàn bộ các phiên bản còn hỗ trợ, trong đó có 5 lỗ hổng mức nghiêm trọng — đáng chú ý nhất là 2 lỗi rce ẩn náu từ năm 2003 và 2005 trong module apache mod_php. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRITICAL · WEB SERVER</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">PHP vá 5 lỗ hổng nghiêm trọng, bao gồm 2 lỗi thực thi lệnh tồn tại hơn 20 năm trong Apache mod_php</h3>
+              <p class="story-summary">Đội ngũ phát triển PHP vừa phát hành bản vá cho 15 lỗ hổng bảo mật trên toàn bộ các phiên bản còn hỗ trợ, trong đó có 5 lỗ hổng mức nghiêm trọng — đáng chú ý nhất là 2 lỗi RCE ẩn náu từ năm 2003 và 2005 trong module Apache mod_php.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-1password-autofill-leak" data-search="lỗ hổng tự động điền (autofill) của 1password làm lộ tên, email và một phần số thẻ thanh toán terra security công bố nghiên cứu &#x27;1leak&#x27; chỉ ra lỗi trong cơ chế autofill của 1password có thể làm rò rỉ họ tên, địa chỉ email và một phần số thẻ thanh toán của người dùng trên trình duyệt, thu hút hơn 250 điểm thảo luận trên hacker news. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">APPSEC · CREDENTIALS</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Lỗ hổng tự động điền (autofill) của 1Password làm lộ tên, email và một phần số thẻ thanh toán</h3>
+              <p class="story-summary">Terra Security công bố nghiên cứu &#x27;1Leak&#x27; chỉ ra lỗi trong cơ chế autofill của 1Password có thể làm rò rỉ họ tên, địa chỉ email và một phần số thẻ thanh toán của người dùng trên trình duyệt, thu hút hơn 250 điểm thảo luận trên Hacker News.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Lãi suất toàn cầu tiếp tục thắt chặt khi ECB nối gót Fed tăng lãi suất; làn sóng AI agents đổ bộ khối quản lý tài sản và các sàn crypto chạy đua nâng cấp hậu lượng tử.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-ecb-follows-fed-rate-hike" data-search="ngân hàng trung ương châu âu (ecb) nối gót fed tăng lãi suất, trong khi anh bất ngờ giữ nguyên ecb quyết định tăng lãi suất theo bước fed sau khi dự báo lạm phát trung bình năm 2026 và 2027 vẫn ở mức 3,1% và chưa thể quay về mục tiêu 2% trước năm 2029, trong khi ngân hàng trung ương anh (boe) bất ngờ giữ nguyên lãi suất. cnbc economy" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">MACRO · INTEREST RATES</span>
+                <span class="story-source">CNBC Economy</span>
+              </div>
+              <h3 class="story-title">Ngân hàng Trung ương châu Âu (ECB) nối gót Fed tăng lãi suất, trong khi Anh bất ngờ giữ nguyên</h3>
+              <p class="story-summary">ECB quyết định tăng lãi suất theo bước Fed sau khi dự báo lạm phát trung bình năm 2026 và 2027 vẫn ở mức 3,1% và chưa thể quay về mục tiêu 2% trước năm 2029, trong khi Ngân hàng Trung ương Anh (BoE) bất ngờ giữ nguyên lãi suất.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-jpmorgan-wealth-ai-agents" data-search="jpmorgan trang bị hơn 25 ai agents cho mỗi cố vấn quản lý tài sản phục vụ giới siêu giàu jpmorgan đang triển khai hệ thống cung cấp hơn 25 ai agent chuyên biệt cho mỗi người trong gần 11.000 cố vấn quản lý tài sản (wealth advisors), được thiết kế để mô phỏng quy trình phân tích và phục vụ khách hàng của các chuyên gia ngân hàng hàng đầu. cnbc finance" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DIGITAL BANKING · AI</span>
+                <span class="story-source">CNBC Finance</span>
+              </div>
+              <h3 class="story-title">JPMorgan trang bị hơn 25 AI agents cho mỗi cố vấn quản lý tài sản phục vụ giới siêu giàu</h3>
+              <p class="story-summary">JPMorgan đang triển khai hệ thống cung cấp hơn 25 AI agent chuyên biệt cho mỗi người trong gần 11.000 cố vấn quản lý tài sản (wealth advisors), được thiết kế để mô phỏng quy trình phân tích và phục vụ khách hàng của các chuyên gia ngân hàng hàng đầu.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-binance-post-quantum-plan" data-search="binance công bố kế hoạch hậu lượng tử: nâng cấp hạ tầng, di chuyển ví và quỹ 10 triệu usd trước lo ngại rủi ro lượng tử đè nặng lên tâm lý thị trường crypto, binance đặt mốc đầu năm 2027 để hoàn tất nâng cấp hạ tầng hậu lượng tử, chuyển đổi bảo mật ví lạnh và cam kết tài trợ 10 triệu usd cho các sáng kiến bảo mật liên quan. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · SECURITY</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Binance công bố kế hoạch hậu lượng tử: nâng cấp hạ tầng, di chuyển ví và quỹ 10 triệu USD</h3>
+              <p class="story-summary">Trước lo ngại rủi ro lượng tử đè nặng lên tâm lý thị trường crypto, Binance đặt mốc đầu năm 2027 để hoàn tất nâng cấp hạ tầng hậu lượng tử, chuyển đổi bảo mật ví lạnh và cam kết tài trợ 10 triệu USD cho các sáng kiến bảo mật liên quan.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-bitcoin-rebounds-45k-liquidations" data-search="bitcoin bật tăng trở lại trên 45.000 usd, thanh lý phái sinh 24 giờ vượt 500 triệu usd bitcoin tăng 6,3% trong 24 giờ qua để lấy lại mốc trên 45.500 usd sau nhịp điều chỉnh mạnh, kéo theo hơn 500 triệu usd vị thế phái sinh bị thanh lý trên toàn thị trường. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · TRADING</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Bitcoin bật tăng trở lại trên 45.000 USD, thanh lý phái sinh 24 giờ vượt 500 triệu USD</h3>
+              <p class="story-summary">Bitcoin tăng 6,3% trong 24 giờ qua để lấy lại mốc trên 45.500 USD sau nhịp điều chỉnh mạnh, kéo theo hơn 500 triệu USD vị thế phái sinh bị thanh lý trên toàn thị trường.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-simplygo-overseas-qr-payments" data-search="simplygo (singapore) ra mắt thanh toán qr xuyên biên giới tại nhật bản và hàn quốc simplygo triển khai tính năng thanh toán qr quốc tế tại nhật bản và hàn quốc thông qua simplygo wallet premium dựa trên mạng lưới thanh toán xuyên biên giới hivex, giúp du khách singapore chi tiêu trực tiếp mà không cần mở ví địa phương. fintech news sg" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SEA FINTECH · PAYMENTS</span>
+                <span class="story-source">Fintech News SG</span>
+              </div>
+              <h3 class="story-title">SimplyGo (Singapore) ra mắt thanh toán QR xuyên biên giới tại Nhật Bản và Hàn Quốc</h3>
+              <p class="story-summary">SimplyGo triển khai tính năng thanh toán QR quốc tế tại Nhật Bản và Hàn Quốc thông qua SimplyGo Wallet Premium dựa trên mạng lưới thanh toán xuyên biên giới HIVEX, giúp du khách Singapore chi tiêu trực tiếp mà không cần mở ví địa phương.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Thị trường TP.HCM chuyển hẳn sang nhu cầu ở thực khi lãi suất vay mua nhà vẫn neo cao; thành phố đồng thời thúc đẩy thí điểm nhà ở thương mại và gỡ vướng sổ hồng.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-lai-suat-vay-mua-nha-neo-cao" data-search="lãi suất cho vay mua nhà vẫn neo cao, giao dịch bđs cuối năm trầm lắng dù mặt bằng lãi suất chung có dấu hiệu hạ nhiệt nhẹ, lãi suất cho vay mua nhà thực tế vẫn neo ở mức cao, khiến tâm lý người mua ở thực dè dặt và giao dịch bất động sản trầm lắng ngay trong mùa cao điểm cuối năm. thanh niên kinh tế" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">LÃI SUẤT · MUA NHÀ</span>
+                <span class="story-source">Thanh Niên Kinh tế</span>
+              </div>
+              <h3 class="story-title">Lãi suất cho vay mua nhà vẫn neo cao, giao dịch BĐS cuối năm trầm lắng</h3>
+              <p class="story-summary">Dù mặt bằng lãi suất chung có dấu hiệu hạ nhiệt nhẹ, lãi suất cho vay mua nhà thực tế vẫn neo ở mức cao, khiến tâm lý người mua ở thực dè dặt và giao dịch bất động sản trầm lắng ngay trong mùa cao điểm cuối năm.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-dia-oc-tphcm-khong-con-luot-song" data-search="nghịch lý địa ốc tp.hcm: 84% người mua để ở thực, tỷ lệ đầu cơ lướt sóng về 0% theo số liệu chuyên gia công bố cho quý iv/2026 tại tp.hcm, ở phân khúc đất nền có tới 84% người dân mua để ở và xây nhà, 16% mua đầu tư dài hạn, trong khi tỷ lệ đầu cơ lướt sóng giảm về mức 0%. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TP.HCM · THỊ TRƯỜNG</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Nghịch lý địa ốc TP.HCM: 84% người mua để ở thực, tỷ lệ đầu cơ lướt sóng về 0%</h3>
+              <p class="story-summary">Theo số liệu chuyên gia công bố cho quý IV/2026 tại TP.HCM, ở phân khúc đất nền có tới 84% người dân mua để ở và xây nhà, 16% mua đầu tư dài hạn, trong khi tỷ lệ đầu cơ lướt sóng giảm về mức 0%.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-tphcm-thi-diem-nha-o-thuong-mai" data-search="tp.hcm mời doanh nghiệp đăng ký thí điểm làm dự án nhà ở thương mại tp.hcm chính thức mời các doanh nghiệp nộp hồ sơ đăng ký thí điểm thực hiện dự án nhà ở thương mại, yêu cầu kèm giấy tờ chứng minh quyền sử dụng đất, đăng ký doanh nghiệp và sơ đồ vị trí khu đất đề xuất. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TP.HCM · PHÁP LÝ</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">TP.HCM mời doanh nghiệp đăng ký thí điểm làm dự án nhà ở thương mại</h3>
+              <p class="story-summary">TP.HCM chính thức mời các doanh nghiệp nộp hồ sơ đăng ký thí điểm thực hiện dự án nhà ở thương mại, yêu cầu kèm giấy tờ chứng minh quyền sử dụng đất, đăng ký doanh nghiệp và sơ đồ vị trí khu đất đề xuất.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-tphcm-go-vuong-cap-so-hong" data-search="tổ công tác 1645 tp.hcm tiếp tục tháo gỡ vướng mắc cấp sổ hồng cho hàng trăm khách hàng chiều 17/12, tổ công tác 1645 do giám đốc sở nông nghiệp và môi trường tp.hcm nguyễn toàn thắng chủ trì tiếp tục làm việc với các chủ đầu tư để tháo gỡ các nút thắt pháp lý, đẩy nhanh tiến độ cấp giấy chứng nhận (sổ hồng) cho người mua nhà. thanh niên kinh tế" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TP.HCM · SỔ HỒNG</span>
+                <span class="story-source">Thanh Niên Kinh tế</span>
+              </div>
+              <h3 class="story-title">Tổ Công tác 1645 TP.HCM tiếp tục tháo gỡ vướng mắc cấp sổ hồng cho hàng trăm khách hàng</h3>
+              <p class="story-summary">Chiều 17/12, Tổ Công tác 1645 do Giám đốc Sở Nông nghiệp và Môi trường TP.HCM Nguyễn Toàn Thắng chủ trì tiếp tục làm việc với các chủ đầu tư để tháo gỡ các nút thắt pháp lý, đẩy nhanh tiến độ cấp giấy chứng nhận (sổ hồng) cho người mua nhà.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-chu-dau-tu-mo-rong-nha-o-vua-tui-tien" data-search="chủ đầu tư địa ốc mở rộng sang phân khúc nhà ở vừa túi tiền trước sức mua thực tế tập trung vào nhu cầu an cư và áp lực thanh khoản ở phân khúc cao cấp, nhiều doanh nghiệp bất động sản đang dịch chuyển chiến lược sang phát triển căn hộ vừa túi tiền, nhà ở xã hội và sản phẩm cho thuê. vnexpress bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">NHÀ Ở THỰC · XU HƯỚNG</span>
+                <span class="story-source">VnExpress BĐS</span>
+              </div>
+              <h3 class="story-title">Chủ đầu tư địa ốc mở rộng sang phân khúc nhà ở vừa túi tiền</h3>
+              <p class="story-summary">Trước sức mua thực tế tập trung vào nhu cầu an cư và áp lực thanh khoản ở phân khúc cao cấp, nhiều doanh nghiệp bất động sản đang dịch chuyển chiến lược sang phát triển căn hộ vừa túi tiền, nhà ở xã hội và sản phẩm cho thuê.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-keycloak-auth-bypass-cve-2026-127227": {"title": "Keycloak dính lỗ hổng vượt qua xác thực và chiếm quyền tài khoản (CVE-2026-127227)", "topic_name": "Security & AppSec", "tag": "MUST-READ · IAM & BACKEND", "source": "Hacker News / NVD", "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227", "summary": "NVD và CERT-EU vừa phát đi cảnh báo về lỗ hổng nghiêm trọng CVE-2026-127227 trên Keycloak — giải pháp quản lý định danh và truy cập (IAM/SSO) mã nguồn mở phổ biến bậc nhất trong các hệ thống Java/Spring Boot doanh nghiệp. Lỗ hổng cho phép kẻ tấn công vượt qua cơ chế xác thực (authentication bypass) và chiếm quyền điều khiển tài khoản người dùng.", "takeaways": ["Keycloak là mắt xích cốt lõi xử lý OAuth2/OIDC/SSO cho hàng loạt hệ thống microservices, đặc biệt trong khối ngân hàng và fintech.", "Lỗ hổng authentication bypass ở tầng IAM đồng nghĩa kẻ tấn công có thể leo thang truy cập hàng loạt dịch vụ phía sau mà không cần vượt qua từng service riêng lẻ.", "Các đội Backend/DevOps cần lập tức rà soát phiên bản Keycloak đang chạy trên staging/production, kiểm tra khuyến cáo từ NVD/CERT-EU và lên lịch vá khẩn cấp."], "why": "Đánh thẳng vào hạ tầng xác thực (IAM/SSO) cực kỳ phổ biến trong các hệ thống Java Spring Boot và ngân hàng số.", "color": "#c83714"}, "eng-go-1-28-rc": {"title": "Go 1.28 Release Candidate chính thức phát hành", "topic_name": "Engineering & DevOps", "tag": "BACKEND · GO", "source": "Hacker News", "url": "https://go.dev/doc/go1.28", "summary": "Đội ngũ phát triển Go đã tung ra bản Release Candidate cho Go 1.28 cùng tài liệu ghi chú phát hành đầy đủ, mở đường cho giai đoạn kiểm thử tương thích và hiệu năng trước khi phát hành chính thức.", "takeaways": ["Các hệ thống microservice và công cụ hạ tầng/DevOps viết bằng Go có thể bắt đầu chạy test hồi quy trên môi trường CI với bản RC.", "Cập nhật sớm giúp phát hiện các thay đổi hành vi của runtime, toolchain và thư viện chuẩn trước khi nâng cấp production."], "why": "Go là ngôn ngữ trụ cột cho hệ sinh thái Cloud/Kubernetes và nhiều công cụ DevOps hiện đại.", "color": "#1d4ed8"}, "eng-go-256ecc-pqc": {"title": "Go, 256-bit ECC và lộ trình mật mã hậu lượng tử (Post-Quantum Cryptography)", "topic_name": "Engineering & DevOps", "tag": "CRYPTOGRAPHY · INFRA", "source": "Lobsters", "url": "https://go.dev/blog/go-256ecc-pqc", "summary": "Blog chính thức của Go phân tích vị thế hiện tại của mật mã đường cong elliptic 256-bit (ECC) trước các bước tiến mật mã học mới, đồng thời làm rõ chiến lược chuyển dịch sang mật mã hậu lượng tử (PQC) trong thư viện chuẩn của Go.", "takeaways": ["Cung cấp góc nhìn kỹ thuật cân bằng giữa rủi ro lý thuyết của ECC và kế hoạch triển khai PQC thực tế cho TLS/API.", "Hữu ích cho kỹ sư backend và kiến trúc sư hệ thống khi đánh giá lộ trình nâng cấp bảo mật truyền tải dữ liệu dài hạn."], "why": "Gắn chặt với chủ đề nóng nhất hôm nay về an toàn mật mã đường cong elliptic trên hạ tầng backend.", "color": "#1d4ed8"}, "eng-opencode-goodbye-electron-rune": {"title": "OpenCode v2.6.0 nói lời tạm biệt Electron: chuyển sang ứng dụng native desktop và web trên Rune", "topic_name": "Engineering & DevOps", "tag": "DEVTOOLS · ARCHITECTURE", "source": "Hacker News", "url": "https://opencode.ai/changelog/v2.6.0", "summary": "OpenCode gây bão thảo luận trên Hacker News (hơn 750 điểm) khi công bố phiên bản v2.6.0 loại bỏ hoàn toàn Electron để chuyển sang nền tảng Rune, hỗ trợ đồng thời ứng dụng desktop native và web với hiệu năng cao hơn.", "takeaways": ["Xu hướng rời bỏ Electron để tối ưu RAM, tốc độ khởi động và trải nghiệm mượt mà tiếp tục lan rộng trong nhóm công cụ lập trình.", "Cho thấy các framework UI đa nền tảng thế hệ mới đang dần đủ chín để thay thế lớp vỏ Chromium nặng nề."], "why": "Case study kiến trúc thực tế đáng chú ý về tối ưu hiệu năng ứng dụng desktop/frontend hiện đại.", "color": "#1d4ed8"}, "eng-renovate-10th-anniversary": {"title": "Renovate tròn 10 năm tuổi: hành trình tự động hóa cập nhật dependency trong CI/CD", "topic_name": "Engineering & DevOps", "tag": "CI/CD · DEVOPS", "source": "Lobsters", "url": "https://www.mend.io/blog/mend-renovate-10th-anniversary/", "summary": "Bài viết điểm lại chặng đường 10 năm của Mend Renovate — công cụ tự động hóa quản lý và nâng cấp thư viện phụ thuộc (dependency) được sử dụng rộng rãi trên GitHub, GitLab và các hệ thống CI/CD doanh nghiệp.", "takeaways": ["Tự động hóa cập nhật dependency là tuyến phòng thủ quan trọng nhất để vá sớm các CVE chuỗi cung ứng mà không làm nghẽn đội dev.", "Nhắc lại các thực hành tốt về gom nhóm PR, auto-merge cho bản vá nhỏ và kiểm soát phiên bản thư viện Java/Node/Docker."], "why": "Sát với quy trình CI/CD và quản trị nợ kỹ thuật hằng ngày của kỹ sư backend/DevOps.", "color": "#1d4ed8"}, "eng-whiteboard-code-review-10k-pr": {"title": "Whiteboard (YC W26): Công cụ code review trực quan cho các PR lên tới 10.000 dòng", "topic_name": "Engineering & DevOps", "tag": "CODE REVIEW · WORKFLOW", "source": "Hacker News", "url": "https://whiteboard.build/", "summary": "Startup từ YC W26 giới thiệu Whiteboard — công cụ biến các pull request khổng lồ thành tài liệu RFC tương tác kèm sơ đồ kiến trúc, cho phép người review phóng to từ tổng quan hệ thống xuống từng dòng diff chi tiết.", "takeaways": ["Trong kỷ nguyên AI coding sinh ra lượng code lớn nhanh chóng, nút thắt cổ chai chuyển mạnh sang khâu code review và kiểm soát kiến trúc.", "Cách tiếp cận review từ sơ đồ kiến trúc xuống diff giúp giảm mệt mỏi và hạn chế bỏ sót lỗi thiết kế."], "why": "Giải quyết trực tiếp bài toán review code quy mô lớn khi các team áp dụng AI hỗ trợ lập trình.", "color": "#1d4ed8"}, "ai-mistral-5-nano-flash": {"title": "Mistral chính thức ra mắt bộ đôi Mistral 5 Nano và Flash", "topic_name": "AI, Agents & Robotics", "tag": "FRONTIER MODEL · MISTRAL", "source": "Hacker News", "url": "https://mistral.ai/news/mistral-5/", "summary": "Mistral AI công bố thế hệ Mistral 5 với hai phiên bản Nano và Flash, nhanh chóng thu hút gần 800 điểm thảo luận trên Hacker News nhờ tập trung vào tốc độ phản hồi nhanh và tối ưu chi phí triển khai.", "takeaways": ["Cuộc đua mô hình nhỏ gọn, độ trễ thấp (Nano/Flash) đang nóng hơn bao giờ hết vì đây là tầng chạy thực tế nhiều nhất trong production và agent loop.", "Thêm lựa chọn mạnh cho các bài toán xử lý khối lượng lớn, phân loại, tóm tắt hoặc chạy tự chủ chi phí thấp."], "why": "Bản phát hành mô hình lớn đáng chú ý nhất trong ngày từ một phòng lab hàng đầu châu Âu.", "color": "#7c3aed"}, "ai-anthropic-claude-conjectures": {"title": "Anthropic công bố Claude Conjectures", "topic_name": "AI, Agents & Robotics", "tag": "AI RESEARCH · ANTHROPIC", "source": "Hacker News", "url": "https://www.anthropic.com/conjectures", "summary": "Anthropic ra mắt dự án Claude Conjectures, thu hút hơn 420 điểm và 240 bình luận trên Hacker News, mở ra thảo luận sâu về khả năng suy luận, đặt giả thuyết và khám phá tri thức mới của dòng mô hình Claude.", "takeaways": ["Cho thấy biên giới năng lực của LLM đang dịch chuyển từ trả lời câu hỏi có sẵn sang hỗ trợ hình thành và kiểm chứng giả thuyết phức tạp.", "Đáng theo dõi để nắm định hướng năng lực suy luận (reasoning) thế hệ tiếp theo của Anthropic."], "why": "Cập nhật trực tiếp từ Anthropic về hướng tiến hóa năng lực suy luận của AI.", "color": "#7c3aed"}, "ai-nvidia-nemotron-3-5-model-handoff": {"title": "NVIDIA chia sẻ cách fine-tune Nemotron 3.5 Decision để định tuyến chuyển giao mô hình trong AI Agents", "topic_name": "AI, Agents & Robotics", "tag": "AI AGENTS · ROUTING", "source": "Hugging Face Blog", "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff", "summary": "Bài kỹ thuật từ NVIDIA trên Hugging Face hướng dẫn chi tiết cách tinh chỉnh (fine-tune) mô hình Nemotron 3.5 Decision chuyên cho nhiệm vụ quyết định thời điểm chuyển giao tác vụ giữa các mô hình nhỏ và mô hình lớn (model handoff) trong hệ thống agent.", "takeaways": ["Bài toán tối ưu chi phí và độ trễ của multi-agent phụ thuộc lớn vào bộ định tuyến thông minh biết khi nào cần gọi mô hình mạnh.", "Cung cấp blueprint thực chiến để tự xây dựng lớp routing nhẹ thay vì phụ thuộc hoàn toàn vào mô hình đắt tiền cho mọi bước."], "why": "Rất thiết thực cho việc thiết kế và tối ưu kiến trúc hệ thống AI agent thực tế.", "color": "#7c3aed"}, "ai-ibm-granite-switch-4-1-2": {"title": "IBM ra mắt Granite Switch 4.1.2 hỗ trợ tăng cường các mô hình frontier", "topic_name": "AI, Agents & Robotics", "tag": "ENTERPRISE AI · HYBRID", "source": "Hugging Face Blog", "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2", "summary": "IBM giới thiệu Granite Switch 4.1.2 trên Hugging Face, tập trung vào cơ chế kết hợp và tăng cường các mô hình frontier bằng các mô hình chuyên biệt gọn nhẹ hơn cho môi trường doanh nghiệp.", "takeaways": ["Kiến trúc lai (hybrid model orchestration) đang trở thành chuẩn mực để cân bằng giữa chất lượng đầu ra và chi phí vận hành.", "Phù hợp với xu hướng doanh nghiệp muốn kiểm soát dữ liệu và tối ưu token khi triển khai AI ở quy mô lớn."], "why": "Cập nhật thêm một mảnh ghép quan trọng trong hệ sinh thái điều phối mô hình AI doanh nghiệp.", "color": "#7c3aed"}, "sec-nodejs-26-json-parse-rce": {"title": "Lỗ hổng nghiêm trọng trong JSON.parse() của Node.js 26 cho phép RCE không cần xác thực", "topic_name": "Security & AppSec", "tag": "CRITICAL · NODE.JS RCE", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html", "summary": "Dự án Node.js vừa công bố lỗ hổng nghiêm trọng ngay trong hàm dựng sẵn JSON.parse() của nhánh Node.js 26: kẻ tấn công từ xa chỉ cần gửi payload JSON độc hại là có thể làm sập ứng dụng không cần đăng nhập, thậm chí đã có khai thác chứng minh khả năng thực thi mã từ xa (RCE). Nhóm bảo mật khuyến cáo nâng cấp ngay lên Node.js 26.15.1.", "takeaways": ["Mọi API hoặc dịch vụ dùng Node.js 26 nhận đầu vào JSON từ bên ngoài đều nằm trong diện rủi ro cực cao.", "Cần rà soát ngay các container, microservice, BFF hoặc tool build đang chạy nhánh Node.js 26 và nâng cấp lên bản 26.15.1 kèm restart."], "why": "Lỗ hổng RCE ở hàm nền tảng cực kỳ phổ biến, mức độ nguy hiểm tối đa cho các dịch vụ web/API.", "color": "#b45309"}, "sec-ai-agents-fortune-500-supply-chain": {"title": "Thử nghiệm chuỗi cung ứng: AI Agents tại các tập đoàn Fortune 500 tự tải gói mã độc do nhà nghiên cứu cài sẵn", "topic_name": "Security & AppSec", "tag": "SUPPLY CHAIN · AI AGENTS", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html", "summary": "Các nhà nghiên cứu bảo mật công bố một vector tấn công chuỗi cung ứng mới nhắm vào kỹ năng (skills) của AI agent: kẻ tấn công có thể đưa mã độc vào hệ thống các công ty Fortune 500 thông qua chính AI agent đang chạy mà không cần xâm nhập repo, không sửa chỉ dẫn agent và không cần người dùng tương tác.", "takeaways": ["AI agent có quyền cài package hoặc tải skill từ bên ngoài đang mở ra bề mặt tấn công chuỗi cung ứng hoàn toàn mới.", "Cần áp dụng sandbox chặt chẽ, kiểm soát registry nội bộ và duyệt kỹ skill/dependency trước khi cấp quyền chạy tự động."], "why": "Cảnh báo thực tế cực kỳ sát với việc vận hành AI coding agents và hệ thống agent tự động.", "color": "#b45309"}, "sec-new-cryptanalytic-results-ecc": {"title": "Xuất hiện các kết quả phân tích mật mã mới nhắm vào đường cong Elliptic (ECC)", "topic_name": "Security & AppSec", "tag": "CRYPTOGRAPHY · ECC", "source": "Schneier on Security", "url": "https://www.schneier.com/blog/archives/2026/12/new-cryptanalytic-results-against-ecc.html", "summary": "Bruce Schneier tổng hợp hai công bố phân tích mật mã liên tiếp của Eike Kiltz và Kaiya Zhang nhắm vào mật mã đường cong elliptic (ECC) — nền tảng bảo vệ TLS, Bitcoin và Ethereum — cùng cảnh báo từ Ethereum Foundation về một hướng tấn công nghiêm trọng hơn đang được kiểm chứng.", "takeaways": ["Dù chưa thể bẻ khóa thực tế ngay lập tức, tốc độ cải tiến các thuật toán phân tích ECC đang rút ngắn đáng kể khoảng đệm an toàn.", "Các hệ thống tài chính, ngân hàng và blockchain cần theo dõi sát và chuẩn bị dần lộ trình chuyển đổi sang mật mã hậu lượng tử."], "why": "Tác động mang tính nền tảng đến bảo mật truyền tải, chữ ký số và hạ tầng fintech/crypto.", "color": "#b45309"}, "sec-php-patches-5-critical-apache-rce": {"title": "PHP vá 5 lỗ hổng nghiêm trọng, bao gồm 2 lỗi thực thi lệnh tồn tại hơn 20 năm trong Apache mod_php", "topic_name": "Security & AppSec", "tag": "CRITICAL · WEB SERVER", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html", "summary": "Đội ngũ phát triển PHP vừa phát hành bản vá cho 15 lỗ hổng bảo mật trên toàn bộ các phiên bản còn hỗ trợ, trong đó có 5 lỗ hổng mức nghiêm trọng — đáng chú ý nhất là 2 lỗi RCE ẩn náu từ năm 2003 và 2005 trong module Apache mod_php.", "takeaways": ["Trong các cấu hình máy chủ bị ảnh hưởng, kẻ tấn công không cần tài khoản vẫn có thể làm sập worker hoặc thực thi lệnh từ xa.", "Các máy chủ web legacy chạy Apache + mod_php cần được cập nhật bản vá ngay lập tức."], "why": "Nhắc nhở về rủi ro từ các lỗ hổng lâu năm trong hạ tầng web server truyền thống.", "color": "#b45309"}, "sec-1password-autofill-leak": {"title": "Lỗ hổng tự động điền (autofill) của 1Password làm lộ tên, email và một phần số thẻ thanh toán", "topic_name": "Security & AppSec", "tag": "APPSEC · CREDENTIALS", "source": "Hacker News", "url": "https://www.terra.security/blog/1leak-1password-autofill-leak", "summary": "Terra Security công bố nghiên cứu '1Leak' chỉ ra lỗi trong cơ chế autofill của 1Password có thể làm rò rỉ họ tên, địa chỉ email và một phần số thẻ thanh toán của người dùng trên trình duyệt, thu hút hơn 250 điểm thảo luận trên Hacker News.", "takeaways": ["Ngay cả các trình quản lý mật khẩu uy tín hàng đầu vẫn có thể trở thành kênh rò rỉ dữ liệu qua tính năng autofill tự động.", "Nên tắt autofill tự động không cần xác nhận và cập nhật extension trình duyệt lên phiên bản mới nhất."], "why": "Liên quan trực tiếp đến an toàn dữ liệu cá nhân và thẻ thanh toán của kỹ sư phần mềm.", "color": "#b45309"}, "fin-ecb-follows-fed-rate-hike": {"title": "Ngân hàng Trung ương châu Âu (ECB) nối gót Fed tăng lãi suất, trong khi Anh bất ngờ giữ nguyên", "topic_name": "Fintech & Markets", "tag": "MACRO · INTEREST RATES", "source": "CNBC Economy", "url": "https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html", "summary": "ECB quyết định tăng lãi suất theo bước Fed sau khi dự báo lạm phát trung bình năm 2026 và 2027 vẫn ở mức 3,1% và chưa thể quay về mục tiêu 2% trước năm 2029, trong khi Ngân hàng Trung ương Anh (BoE) bất ngờ giữ nguyên lãi suất.", "takeaways": ["Mặt bằng lãi suất toàn cầu tiếp tục duy trì ở vùng cao kéo dài, tạo áp lực lên tỷ giá, dòng vốn và mặt bằng lãi suất tại các thị trường mới nổi.", "Chủ tịch Fed Chicago cũng vừa cảnh báo áp lực lạm phát mới từ làn sóng đầu tư AI."], "why": "Yếu tố vĩ mô cốt lõi chi phối thị trường tài chính, tỷ giá và mặt bằng lãi suất cho vay.", "color": "#047857"}, "fin-jpmorgan-wealth-ai-agents": {"title": "JPMorgan trang bị hơn 25 AI agents cho mỗi cố vấn quản lý tài sản phục vụ giới siêu giàu", "topic_name": "Fintech & Markets", "tag": "DIGITAL BANKING · AI", "source": "CNBC Finance", "url": "https://www.cnbc.com/2026/12/17/jpmorgan-wealth-management-ai-agents.html", "summary": "JPMorgan đang triển khai hệ thống cung cấp hơn 25 AI agent chuyên biệt cho mỗi người trong gần 11.000 cố vấn quản lý tài sản (wealth advisors), được thiết kế để mô phỏng quy trình phân tích và phục vụ khách hàng của các chuyên gia ngân hàng hàng đầu.", "takeaways": ["Các định chế tài chính lớn đang chuyển từ chatbot đơn lẻ sang đội ngũ multi-agent gắn sâu vào nghiệp vụ tư vấn và vận hành.", "Tạo chuẩn mực mới về năng suất và cá nhân hóa dịch vụ trong ngành ngân hàng số."], "why": "Góc nhìn thực tế về cách các ngân hàng lớn ứng dụng AI agents ở quy mô hàng chục nghìn nhân sự.", "color": "#047857"}, "fin-binance-post-quantum-plan": {"title": "Binance công bố kế hoạch hậu lượng tử: nâng cấp hạ tầng, di chuyển ví và quỹ 10 triệu USD", "topic_name": "Fintech & Markets", "tag": "CRYPTO · SECURITY", "source": "The Block", "url": "https://www.theblock.co/news/business/2026-12-17-binance-post-quantum-plan-infrastructure-upgrades-wallet-migration-10m-funding-456008", "summary": "Trước lo ngại rủi ro lượng tử đè nặng lên tâm lý thị trường crypto, Binance đặt mốc đầu năm 2027 để hoàn tất nâng cấp hạ tầng hậu lượng tử, chuyển đổi bảo mật ví lạnh và cam kết tài trợ 10 triệu USD cho các sáng kiến bảo mật liên quan.", "takeaways": ["Cả Binance, Zcash, Avalanche và Solana đều đang đồng loạt đẩy nhanh lộ trình chữ ký kháng lượng tử.", "JPMorgan đồng thời ghi nhận vị thế Bitcoin đang ở vùng 'cực kỳ bi quan' một phần do tâm lý lo ngại về rủi ro lượng tử."], "why": "Cập nhật trực tiếp xu hướng dịch chuyển hạ tầng bảo mật lớn nhất của thị trường crypto cuối năm 2026.", "color": "#047857"}, "fin-bitcoin-rebounds-45k-liquidations": {"title": "Bitcoin bật tăng trở lại trên 45.000 USD, thanh lý phái sinh 24 giờ vượt 500 triệu USD", "topic_name": "Fintech & Markets", "tag": "CRYPTO · TRADING", "source": "The Block", "url": "https://www.theblock.co/news/markets/2026-12-17-bitcoin-rebounds-above-45000-24-hour-liquidations-top-500-million-455966", "summary": "Bitcoin tăng 6,3% trong 24 giờ qua để lấy lại mốc trên 45.500 USD sau nhịp điều chỉnh mạnh, kéo theo hơn 500 triệu USD vị thế phái sinh bị thanh lý trên toàn thị trường.", "takeaways": ["Biên độ dao động mạnh kèm thanh lý lớn cho thấy đòn bẩy thị trường vẫn cao và tâm lý đang giằng co mạnh quanh vùng 45.000 USD.", "Cần quản trị rủi ro chặt chẽ với các chiến lược trading bot trong giai đoạn biến động theo tin vĩ mô và lãi suất."], "why": "Biến động giá và thanh khoản lớn trên thị trường crypto, sát với mảng theo dõi trading.", "color": "#047857"}, "fin-simplygo-overseas-qr-payments": {"title": "SimplyGo (Singapore) ra mắt thanh toán QR xuyên biên giới tại Nhật Bản và Hàn Quốc", "topic_name": "Fintech & Markets", "tag": "SEA FINTECH · PAYMENTS", "source": "Fintech News SG", "url": "https://fintechnews.sg/144173/payments/simplygo-overseas-qr-payments-japan-south-korea/", "summary": "SimplyGo triển khai tính năng thanh toán QR quốc tế tại Nhật Bản và Hàn Quốc thông qua SimplyGo Wallet Premium dựa trên mạng lưới thanh toán xuyên biên giới HIVEX, giúp du khách Singapore chi tiêu trực tiếp mà không cần mở ví địa phương.", "takeaways": ["Thanh toán QR xuyên biên giới tại châu Á - Thái Bình Dương đang mở rộng nhanh thông qua các mạng lưới liên kết liên ngân hàng/ví.", "Cho thấy động lực cạnh tranh lớn của các ví điện tử và ngân hàng số khu vực Đông Nam Á trong mảng chi tiêu du lịch."], "why": "Tin thanh toán số tiêu biểu tại thị trường Đông Nam Á.", "color": "#047857"}, "vn-lai-suat-vay-mua-nha-neo-cao": {"title": "Lãi suất cho vay mua nhà vẫn neo cao, giao dịch BĐS cuối năm trầm lắng", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "LÃI SUẤT · MUA NHÀ", "source": "Thanh Niên Kinh tế", "url": "https://thanhnien.vn/lai-suat-cho-vay-mua-nha-van-neo-cao-185261217213913272.htm", "summary": "Dù mặt bằng lãi suất chung có dấu hiệu hạ nhiệt nhẹ, lãi suất cho vay mua nhà thực tế vẫn neo ở mức cao, khiến tâm lý người mua ở thực dè dặt và giao dịch bất động sản trầm lắng ngay trong mùa cao điểm cuối năm.", "takeaways": ["Chi phí vốn vay cao vẫn là rào cản lớn nhất với người mua nhà lần đầu, đặc biệt khi cân nhắc phần lãi suất thả nổi sau ưu đãi.", "Giai đoạn thị trường trầm lắng lại là lúc người mua có sẵn dòng tiền dễ thương lượng giá và chọn lọc kỹ pháp lý hơn."], "why": "Tác động trực tiếp đến bài toán tài chính và thời điểm vay mua nhà tại TP.HCM.", "color": "#c83714"}, "vn-dia-oc-tphcm-khong-con-luot-song": {"title": "Nghịch lý địa ốc TP.HCM: 84% người mua để ở thực, tỷ lệ đầu cơ lướt sóng về 0%", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TP.HCM · THỊ TRƯỜNG", "source": "CafeF BĐS", "url": "https://cafef.vn/nghich-ly-dia-oc-tphcm-chuyen-gia-tiet-lo-dan-khong-con-man-ma-voi-luot-song-188261217194940625.chn", "summary": "Theo số liệu chuyên gia công bố cho quý IV/2026 tại TP.HCM, ở phân khúc đất nền có tới 84% người dân mua để ở và xây nhà, 16% mua đầu tư dài hạn, trong khi tỷ lệ đầu cơ lướt sóng giảm về mức 0%.", "takeaways": ["Dòng tiền đầu cơ ngắn hạn đã rút gần như hoàn toàn, trả thị trường về đúng giá trị sử dụng thực tế.", "Người mua ở thực có lợi thế đàm phán tốt hơn, ít bị cuốn theo các cơn sốt ảo như giai đoạn trước."], "why": "Phản ánh rõ thực trạng cầu ở thực tại thị trường BĐS TP.HCM hiện nay.", "color": "#c83714"}, "vn-tphcm-thi-diem-nha-o-thuong-mai": {"title": "TP.HCM mời doanh nghiệp đăng ký thí điểm làm dự án nhà ở thương mại", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TP.HCM · PHÁP LÝ", "source": "CafeF BĐS", "url": "https://cafef.vn/tphcm-moi-doanh-nghiep-dang-ky-thi-diem-lam-nha-o-thuong-mai-188261217193949118.chn", "summary": "TP.HCM chính thức mời các doanh nghiệp nộp hồ sơ đăng ký thí điểm thực hiện dự án nhà ở thương mại, yêu cầu kèm giấy tờ chứng minh quyền sử dụng đất, đăng ký doanh nghiệp và sơ đồ vị trí khu đất đề xuất.", "takeaways": ["Cơ chế thí điểm giúp khơi thông các quỹ đất trước đây bị ách tắc thủ tục chuyển đổi sang nhà ở thương mại.", "Kỳ vọng bổ sung nguồn cung căn hộ hợp pháp mới cho TP.HCM trong trung hạn, giảm áp lực khan hiếm nguồn cung."], "why": "Chính sách trực tiếp tháo gỡ nguồn cung nhà ở thương mại tại TP.HCM.", "color": "#c83714"}, "vn-tphcm-go-vuong-cap-so-hong": {"title": "Tổ Công tác 1645 TP.HCM tiếp tục tháo gỡ vướng mắc cấp sổ hồng cho hàng trăm khách hàng", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TP.HCM · SỔ HỒNG", "source": "Thanh Niên Kinh tế", "url": "https://thanhnien.vn/hang-tram-khach-hang-duoc-go-vuong-cap-so-hong-185261217173507247.htm", "summary": "Chiều 17/12, Tổ Công tác 1645 do Giám đốc Sở Nông nghiệp và Môi trường TP.HCM Nguyễn Toàn Thắng chủ trì tiếp tục làm việc với các chủ đầu tư để tháo gỡ các nút thắt pháp lý, đẩy nhanh tiến độ cấp giấy chứng nhận (sổ hồng) cho người mua nhà.", "takeaways": ["Tiến độ xử lý hồ sơ tồn đọng của Tổ Công tác 1645 là tín hiệu tích cực cho người mua chung cư thứ cấp tại TP.HCM.", "Tuy nhiên khi mua nhà ở thực vẫn cần ưu tiên các dự án đã có sổ hồng hoặc có lộ trình pháp lý minh bạch."], "why": "Tin pháp lý thiết thực cho người đang tìm hiểu mua căn hộ ở thực tại TP.HCM.", "color": "#c83714"}, "vn-chu-dau-tu-mo-rong-nha-o-vua-tui-tien": {"title": "Chủ đầu tư địa ốc mở rộng sang phân khúc nhà ở vừa túi tiền", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "NHÀ Ở THỰC · XU HƯỚNG", "source": "VnExpress BĐS", "url": "https://vnexpress.net/chu-dau-tu-dia-oc-mo-rong-sang-nha-o-vua-tui-tien-5153725.html", "summary": "Trước sức mua thực tế tập trung vào nhu cầu an cư và áp lực thanh khoản ở phân khúc cao cấp, nhiều doanh nghiệp bất động sản đang dịch chuyển chiến lược sang phát triển căn hộ vừa túi tiền, nhà ở xã hội và sản phẩm cho thuê.", "takeaways": ["Thị trường đang tự điều chỉnh nguồn cung về đúng phân khúc có nhu cầu thật lớn nhất.", "Cùng lúc, mặt bằng giá rao bán thứ cấp tại nhiều dự án chung cư lớn đang có dấu hiệu chững lại và điều chỉnh."], "why": "Xu hướng nguồn cung có lợi cho người có kế hoạch mua nhà ở thực trong thời gian tới.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>
