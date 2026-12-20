@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-21</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Large Centered Reader Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .drawer.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
+    }
+    .drawer-block { margin-bottom: 24px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
+    }
+    .drawer-tldr { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .drawer { width: 96vw; height: 92vh; border-radius: 10px; }
+      .drawer-head, .drawer-actions { padding: 12px 16px; }
+      .drawer-body { padding: 20px 18px 28px; }
+      .drawer-title { font-size: 24px; }
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-21 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Thứ Hai, 21/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-21" selected>2026-12-21</option>
+<option value="2026-12-20" >2026-12-20</option>
+<option value="2026-12-19" >2026-12-19</option>
+<option value="2026-12-18" >2026-12-18</option>
+<option value="2026-12-17" >2026-12-17</option>
+<option value="2026-12-16" >2026-12-16</option>
+<option value="2026-12-15" >2026-12-15</option>
+<option value="2026-12-14" >2026-12-14</option>
+<option value="2026-12-13" >2026-12-13</option>
+<option value="2026-12-12" >2026-12-12</option>
+<option value="2026-12-11" >2026-12-11</option>
+<option value="2026-12-10" >2026-12-10</option>
+<option value="2026-12-09" >2026-12-09</option>
+<option value="2026-12-08" >2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI, Agents &amp; Robotics</button>
+<button class="pill" data-filter="security" style="--dot:#b45309"><span class="pill-dot"></span>Security &amp; AppSec</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>AI Coding &amp; Tối ưu chi phí: GitHub giới thiệu Copilot Fusion điều phối đa mô hình và tự động chỉnh mức suy luận (adaptive reasoning) theo từng lượt để giảm mạnh chi phí agentic coding; cộng đồng dev bùng nổ tranh luận về công cụ chặn crawler của Anthropic.</li>
+<li>Bảo mật &amp; Sự cố hạ tầng: Lỗ hổng API làm lộ live feed tiêu đề chat Gemini của người dùng gây chú ý lớn trên HN; Matt Godbolt công bố postmortem vụ tấn công Compiler Explorer kéo dài 3 ngày; Konami lộ dữ liệu 2,24 triệu tài khoản từ năm 2003.</li>
+<li>Engineering &amp; Hệ thống: DeepSeek gây sốt với hệ thống tệp phân tán hiệu năng cao 3FS; Luxir ra mắt công cụ tìm kiếm mã nguồn mở kết hợp full-text, vector và analytics; TypeScript giới thiệu Content Mapper API mới.</li>
+<li>Fintech &amp; Crypto: Thượng viện Mỹ phê chuẩn các ủy viên mới cho SEC và CFTC; nội bộ Bitcoin chia rẽ quanh đề xuất nâng cấp kháng lượng tử Hashstone; ONDO giảm 14% sau phán quyết tòa án Delaware và cầu nối doge.gay bị hack 5 triệu USD.</li>
+<li>Kinh tế &amp; BĐS TP.HCM: Bộ Xây dựng đề xuất lùi khai thác thương mại sân bay Long Thành sang tháng 10/2027; TCBS dự báo tín dụng 2027 tăng 15–16% trong khi lãi suất cho vay mua nhà neo cao tiếp tục thử thách sức mua.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="ai" data-article-id="cover-copilot-fusion-agentic-coding" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">AI, Agents &amp; Robotics</span>
+        <span class="mono-tag">MUST-READ · AGENTIC CODING</span>
+        <span class="mono-tag">InfoQ</span>
+      </div>
+      <h1 class="cover-title">Copilot Fusion tối ưu từng lượt xử lý của Agentic Coding để giảm mạnh chi phí vận hành</h1>
+      <p class="cover-summary">GitHub giới thiệu kiến trúc Copilot Fusion kết hợp điều phối đa mô hình (multi-model orchestration), tự động điều chỉnh mức độ suy luận theo từng lượt (turn-based adaptive reasoning), định tuyến thông minh và tối ưu prompt cache nhằm tăng chất lượng coding agent nhưng cắt giảm đáng kể chi phí token.</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Rất sát với bài toán thực tế khi triển khai AI coding agent quy mô team: làm sao giữ chất lượng code cao mà không đốt sạch ngân sách token.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">5 tin</span>
+          </div>
+          <p class="section-angle">Tập trung vào hiệu năng hạ tầng và công cụ lõi: từ hệ thống tệp phân tán 3FS của DeepSeek, search engine kết hợp vector đến tối ưu bộ nhớ runtime và serialization.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-deepseek-3fs" data-search="3fs: hệ thống tệp phân tán hiệu năng cao mã nguồn mở từ deepseek deepseek công khai mã nguồn 3fs (fire-flyer file system) — hệ thống tệp phân tán hiệu năng cao được thiết kế để tận dụng tối đa băng thông ssd hiện đại và mạng rdma cho các workload dữ liệu lớn và huấn luyện/suy luận ai. hacker news / deepseek" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DISTRIBUTED SYSTEMS · STORAGE</span>
+                <span class="story-source">Hacker News / DeepSeek</span>
+              </div>
+              <h3 class="story-title">3FS: Hệ thống tệp phân tán hiệu năng cao mã nguồn mở từ DeepSeek</h3>
+              <p class="story-summary">DeepSeek công khai mã nguồn 3FS (Fire-Flyer File System) — hệ thống tệp phân tán hiệu năng cao được thiết kế để tận dụng tối đa băng thông SSD hiện đại và mạng RDMA cho các workload dữ liệu lớn và huấn luyện/suy luận AI.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-luxir-search-engine" data-search="luxir: công cụ tìm kiếm mã nguồn mở kết hợp full-text, vector, faceted search và analytics luxir ra mắt như một giải pháp tìm kiếm mã nguồn mở hợp nhất cả tìm kiếm toàn văn (full-text), tìm kiếm vector (semantic), lọc đa chiều (faceted) và phân tích dữ liệu trong cùng một engine. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SEARCH · BACKEND</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Luxir: Công cụ tìm kiếm mã nguồn mở kết hợp Full-text, Vector, Faceted Search và Analytics</h3>
+              <p class="story-summary">Luxir ra mắt như một giải pháp tìm kiếm mã nguồn mở hợp nhất cả tìm kiếm toàn văn (full-text), tìm kiếm vector (semantic), lọc đa chiều (faceted) và phân tích dữ liệu trong cùng một engine.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-typescript-content-mapper-api" data-search="content mapper api mới của typescript tạo bước ngoặt lớn cho hệ sinh thái bài phân tích chuyên sâu của tác giả zod (colin mcdonnell) giải thích vì sao content mapper api mới trong typescript giúp các công cụ build, framework và thư viện ánh xạ file nguồn chuẩn xác hơn mà không cần các bản vá phức tạp. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TYPESCRIPT · DX</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Content Mapper API mới của TypeScript tạo bước ngoặt lớn cho hệ sinh thái</h3>
+              <p class="story-summary">Bài phân tích chuyên sâu của tác giả Zod (Colin McDonnell) giải thích vì sao Content Mapper API mới trong TypeScript giúp các công cụ build, framework và thư viện ánh xạ file nguồn chuẩn xác hơn mà không cần các bản vá phức tạp.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-ruby-41-memory-efficiency" data-search="ruby 4.1 trở thành phiên bản tiết kiệm bộ nhớ nhất từ trước đến nay đội ngũ kỹ thuật tại rails at scale phân tích chi tiết các cải tiến về quản lý bộ nhớ và cấu trúc dữ liệu nội bộ giúp ruby 4.1 giảm đáng kể ram tiêu thụ trên các dịch vụ web tải cao. lobsters / rails at scale" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">RUNTIME · PERFORMANCE</span>
+                <span class="story-source">Lobsters / Rails at Scale</span>
+              </div>
+              <h3 class="story-title">Ruby 4.1 trở thành phiên bản tiết kiệm bộ nhớ nhất từ trước đến nay</h3>
+              <p class="story-summary">Đội ngũ kỹ thuật tại Rails at Scale phân tích chi tiết các cải tiến về quản lý bộ nhớ và cấu trúc dữ liệu nội bộ giúp Ruby 4.1 giảm đáng kể RAM tiêu thụ trên các dịch vụ web tải cao.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-protobuf-at-home" data-search="we have protobuf at home: bài học thiết kế định dạng tuần tự hóa (serialization) bài viết kỹ thuật mổ xẻ cách tự xây dựng cơ chế đóng gói dữ liệu nhị phân tương tự protocol buffers, qua đó làm rõ các đánh đổi về backward compatibility, hiệu năng parse và kích thước payload. lobsters" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SYSTEM DESIGN · PROTOBUF</span>
+                <span class="story-source">Lobsters</span>
+              </div>
+              <h3 class="story-title">We have protobuf at home: Bài học thiết kế định dạng tuần tự hóa (serialization)</h3>
+              <p class="story-summary">Bài viết kỹ thuật mổ xẻ cách tự xây dựng cơ chế đóng gói dữ liệu nhị phân tương tự Protocol Buffers, qua đó làm rõ các đánh đổi về backward compatibility, hiệu năng parse và kích thước payload.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI, Agents &amp; Robotics</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Từ phần cứng Physical AI xe tự lái đến cuộc chiến chặn bot AI trên web và sự mở rộng thương mại của các startup AI coding agent.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-horizon-robotics-chip-licensing" data-search="horizon robotics (trung quốc) mở rộng mảng cấp phép chip ai cho xe tự lái horizon robotics đang đẩy mạnh mô hình cấp phép (licensing) công nghệ chip ai chuyên dụng cho hệ thống hỗ trợ lái và xe tự hành, song song với liên doanh cùng cariad (volkswagen) phát triển hệ thống lái cho các dòng xe vw tại trung quốc. tech in asia" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">PHYSICAL AI · ROBOTICS</span>
+                <span class="story-source">Tech in Asia</span>
+              </div>
+              <h3 class="story-title">Horizon Robotics (Trung Quốc) mở rộng mảng cấp phép chip AI cho xe tự lái</h3>
+              <p class="story-summary">Horizon Robotics đang đẩy mạnh mô hình cấp phép (licensing) công nghệ chip AI chuyên dụng cho hệ thống hỗ trợ lái và xe tự hành, song song với liên doanh cùng CARIAD (Volkswagen) phát triển hệ thống lái cho các dòng xe VW tại Trung Quốc.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-cognition-israel-expansion" data-search="startup ai coding cognition (cha đẻ devin) mở rộng bán hàng doanh nghiệp tại israel cognition hợp tác với đối tác bản địa proceed tech để cung cấp giấy phép, tích hợp hệ thống và hỗ trợ kỹ thuật cho các doanh nghiệp công nghệ tại israel — một trong những thị trường phần mềm mật độ cao nhất thế giới. tech in asia" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI AGENTS · ENTERPRISE</span>
+                <span class="story-source">Tech in Asia</span>
+              </div>
+              <h3 class="story-title">Startup AI coding Cognition (cha đẻ Devin) mở rộng bán hàng doanh nghiệp tại Israel</h3>
+              <p class="story-summary">Cognition hợp tác với đối tác bản địa Proceed Tech để cung cấp giấy phép, tích hợp hệ thống và hỗ trợ kỹ thuật cho các doanh nghiệp công nghệ tại Israel — một trong những thị trường phần mềm mật độ cao nhất thế giới.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-block-anthropic-traffic" data-search="công cụ chặn lưu lượng bot của anthropic gây bão thảo luận trên hacker news dự án mã nguồn mở hướng dẫn chặn crawler/traffic từ anthropic trên website thu hút hơn 1.339 điểm và gần 570 bình luận trên hacker news, phản ánh làn sóng phản ứng ngày càng mạnh của chủ sở hữu website trước việc bot ai cào dữ liệu dày đặc. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI ECOSYSTEM · WEB</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Công cụ chặn lưu lượng bot của Anthropic gây bão thảo luận trên Hacker News</h3>
+              <p class="story-summary">Dự án mã nguồn mở hướng dẫn chặn crawler/traffic từ Anthropic trên website thu hút hơn 1.339 điểm và gần 570 bình luận trên Hacker News, phản ánh làn sóng phản ứng ngày càng mạnh của chủ sở hữu website trước việc bot AI cào dữ liệu dày đặc.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-coding-divide-ceglowski" data-search="khoảng cách nhận thức rõ rệt về ai giữa lập trình viên và người dùng văn bản thuần túy simon willison trích dẫn nhận xét của maciej cegłowski về sự phân cực gay gắt: những người dùng ai để viết code hoặc xử lý dữ liệu hầu như đều tin ai là công nghệ mang tính bước ngoặt, trong khi nhóm chỉ tương tác bằng văn bản thuần túy thường xem đó là sự thổi phồng. simon willison" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI PERSPECTIVE · CODING</span>
+                <span class="story-source">Simon Willison</span>
+              </div>
+              <h3 class="story-title">Khoảng cách nhận thức rõ rệt về AI giữa lập trình viên và người dùng văn bản thuần túy</h3>
+              <p class="story-summary">Simon Willison trích dẫn nhận xét của Maciej Cegłowski về sự phân cực gay gắt: những người dùng AI để viết code hoặc xử lý dữ liệu hầu như đều tin AI là công nghệ mang tính bước ngoặt, trong khi nhóm chỉ tương tác bằng văn bản thuần túy thường xem đó là sự thổi phồng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="security" style="--accent:#b45309">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Security &amp; AppSec</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Cảnh báo trực tiếp cho giới phát triển và vận hành: rò rỉ dữ liệu từ ứng dụng AI, bài học postmortem từ sự cố Compiler Explorer và rủi ro lưu trữ tài khoản cũ.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="sec-gemini-chat-titles-leak" data-search="nghiên cứu viên phát hiện cách lấy live feed tiêu đề chat gemini của người dùng khác một bài viết kỹ thuật (writeup) đạt hơn 260 điểm trên hacker news trình bày cách tác giả thu được luồng cập nhật trực tiếp tiêu đề các cuộc hội thoại gemini của người dùng khác, làm dấy lên lo ngại lớn về kiểm soát truy cập và quyền riêng tư trên các nền tảng ai quy mô lớn. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">APPSEC · PRIVACY LEAK</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Nghiên cứu viên phát hiện cách lấy live feed tiêu đề chat Gemini của người dùng khác</h3>
+              <p class="story-summary">Một bài viết kỹ thuật (writeup) đạt hơn 260 điểm trên Hacker News trình bày cách tác giả thu được luồng cập nhật trực tiếp tiêu đề các cuộc hội thoại Gemini của người dùng khác, làm dấy lên lo ngại lớn về kiểm soát truy cập và quyền riêng tư trên các nền tảng AI quy mô lớn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-compiler-explorer-postmortem" data-search="postmortem chi tiết chuỗi vụ tấn công vào compiler explorer (17–19/12/2026) matt godbolt công bố báo cáo hậu kiểm (postmortem) minh bạch về loạt sự cố bị tấn công nhắm vào hạ tầng compiler explorer kéo dài từ ngày 17 đến 19/12, phân tích cách kẻ tấn công khai thác và các biện pháp cô lập đã triển khai. lobsters / matt godbolt" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">INCIDENT · INFRASTRUCTURE</span>
+                <span class="story-source">Lobsters / Matt Godbolt</span>
+              </div>
+              <h3 class="story-title">Postmortem chi tiết chuỗi vụ tấn công vào Compiler Explorer (17–19/12/2026)</h3>
+              <p class="story-summary">Matt Godbolt công bố báo cáo hậu kiểm (postmortem) minh bạch về loạt sự cố bị tấn công nhắm vào hạ tầng Compiler Explorer kéo dài từ ngày 17 đến 19/12, phân tích cách kẻ tấn công khai thác và các biện pháp cô lập đã triển khai.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-konami-breach-224m" data-search="konami xác nhận bị rò rỉ dữ liệu ảnh hưởng tới 2,24 triệu tài khoản từ năm 2003 hãng game nhật bản konami thông báo tin tặc đã xâm nhập hệ thống lưu trữ dữ liệu tài khoản của cửa hàng trực tuyến konami style, ảnh hưởng tới 2,24 triệu tài khoản có lịch sử kéo dài hơn hai thập kỷ. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DATA BREACH · LEGACY</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Konami xác nhận bị rò rỉ dữ liệu ảnh hưởng tới 2,24 triệu tài khoản từ năm 2003</h3>
+              <p class="story-summary">Hãng game Nhật Bản Konami thông báo tin tặc đã xâm nhập hệ thống lưu trữ dữ liệu tài khoản của cửa hàng trực tuyến Konami Style, ảnh hưởng tới 2,24 triệu tài khoản có lịch sử kéo dài hơn hai thập kỷ.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-nitrokey-fido-level-2" data-search="nitrokey 3 đạt chứng nhận fido level 2 trên nền tảng phần cứng mở nitrokey công bố firmware v2.0 cho dòng khóa bảo mật nitrokey 3 chính thức đạt chứng nhận fido level 2, trở thành lựa chọn hiếm hoi vừa có mã nguồn/phần cứng mở để kiểm chứng vừa đáp ứng chuẩn xác thực khắt khe của doanh nghiệp. lobsters / nitrokey" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AUTH · HARDWARE SECURITY</span>
+                <span class="story-source">Lobsters / Nitrokey</span>
+              </div>
+              <h3 class="story-title">Nitrokey 3 đạt chứng nhận FIDO Level 2 trên nền tảng phần cứng mở</h3>
+              <p class="story-summary">Nitrokey công bố firmware v2.0 cho dòng khóa bảo mật Nitrokey 3 chính thức đạt chứng nhận FIDO Level 2, trở thành lựa chọn hiếm hoi vừa có mã nguồn/phần cứng mở để kiểm chứng vừa đáp ứng chuẩn xác thực khắt khe của doanh nghiệp.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Khung pháp lý Mỹ bước vào giai đoạn mới với nhân sự SEC/CFTC mới, trong khi thị trường crypto đối mặt bài toán kháng lượng tử, rủi ro quản trị RWA và lỗ hổng bridge.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-senate-confirms-sec-cftc" data-search="thượng viện mỹ phê chuẩn các ủy viên sec và cftc mới giữa lúc siết khung quản lý crypto và prediction markets thượng viện mỹ vừa bỏ phiếu thông qua các đề cử ủy viên mới vào ủy ban chứng khoán (sec) và ủy ban giao dịch hàng hóa tương lai (cftc), mở đường cho giai đoạn định hình luật chơi rõ ràng hơn với tài sản số và thị trường dự đoán. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">REGULATION · US MARKETS</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Thượng viện Mỹ phê chuẩn các ủy viên SEC và CFTC mới giữa lúc siết khung quản lý crypto và prediction markets</h3>
+              <p class="story-summary">Thượng viện Mỹ vừa bỏ phiếu thông qua các đề cử ủy viên mới vào Ủy ban Chứng khoán (SEC) và Ủy ban Giao dịch Hàng hóa Tương lai (CFTC), mở đường cho giai đoạn định hình luật chơi rõ ràng hơn với tài sản số và thị trường dự đoán.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-bitcoin-hashstone-quantum-clash" data-search="giới phát triển bitcoin tranh cãi gay gắt về nâng cấp kháng lượng tử hashstone cộng đồng lập trình viên bitcoin đang chia rẽ quanh hai đề xuất bảo vệ ví bitcoin mới trước mối đe dọa máy tính lượng tử, khi đồng tác giả waystone cảnh báo phương án hashstone có thể tạo ra &#x27;rủi ro hệ thống&#x27;. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BITCOIN · POST-QUANTUM</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Giới phát triển Bitcoin tranh cãi gay gắt về nâng cấp kháng lượng tử Hashstone</h3>
+              <p class="story-summary">Cộng đồng lập trình viên Bitcoin đang chia rẽ quanh hai đề xuất bảo vệ ví Bitcoin mới trước mối đe dọa máy tính lượng tử, khi đồng tác giả Waystone cảnh báo phương án Hashstone có thể tạo ra &#x27;rủi ro hệ thống&#x27;.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-ondo-drops-14-delaware-ruling" data-search="token ondo giảm 14% sau phán quyết tòa án delaware về quyền kiểm soát công ty token hóa giá token ondo lao dốc gần 14% trong 24 giờ sau khi tòa án bang delaware ra phán quyết có lợi cho mẹ của cố nhà sáng lập trong cuộc tranh chấp quyền kiểm soát doanh nghiệp token hóa tài sản thực (rwa) này. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">RWA · MARKET MOVE</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Token ONDO giảm 14% sau phán quyết tòa án Delaware về quyền kiểm soát công ty token hóa</h3>
+              <p class="story-summary">Giá token ONDO lao dốc gần 14% trong 24 giờ sau khi tòa án bang Delaware ra phán quyết có lợi cho mẹ của cố nhà sáng lập trong cuộc tranh chấp quyền kiểm soát doanh nghiệp token hóa tài sản thực (RWA) này.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-doge-bridge-exploit-5m" data-search="tin tặc đúc khống 2 septillion doge giả trên cầu nối doge.gay, rút ruột 5 triệu usd kẻ tấn công khai thác lỗ hổng trên cầu nối doge.gay để tạo ra lượng khổng lồ token doge không có tài sản bảo chứng rồi xả lấy crypto thật, chiếm đoạt khoảng 5 triệu usd. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DEFI · BRIDGE EXPLOIT</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Tin tặc đúc khống 2 septillion DOGE giả trên cầu nối doge.gay, rút ruột 5 triệu USD</h3>
+              <p class="story-summary">Kẻ tấn công khai thác lỗ hổng trên cầu nối doge.gay để tạo ra lượng khổng lồ token DOGE không có tài sản bảo chứng rồi xả lấy crypto thật, chiếm đoạt khoảng 5 triệu USD.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Tiến độ hạ tầng cửa ngõ phía Nam lùi nhịp khi sân bay Long Thành đề xuất dời sang cuối 2027, trong khi lãi suất cho vay mua nhà vẫn là biến số lớn nhất cho kế hoạch mua nhà năm 2027.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-long-thanh-delay-2027" data-search="đề xuất lùi thời điểm khai thác thương mại sân bay long thành sang tháng 10/2027 bộ xây dựng chính thức báo cáo chính phủ về việc điều chỉnh mốc đưa cảng hàng không quốc tế long thành giai đoạn 1 vào khai thác thương mại sang tháng 10/2027, thay vì kế hoạch tháng 12 năm nay. thanh niên kinh tế" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">HẠ TẦNG · PHÍA NAM</span>
+                <span class="story-source">Thanh Niên Kinh tế</span>
+              </div>
+              <h3 class="story-title">Đề xuất lùi thời điểm khai thác thương mại sân bay Long Thành sang tháng 10/2027</h3>
+              <p class="story-summary">Bộ Xây dựng chính thức báo cáo Chính phủ về việc điều chỉnh mốc đưa Cảng hàng không quốc tế Long Thành giai đoạn 1 vào khai thác thương mại sang tháng 10/2027, thay vì kế hoạch tháng 12 năm nay.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-bds-2027-lai-suat-cao" data-search="bất động sản 2027: lãi suất cho vay mua nhà neo cao tiếp tục thử thách sức mua mặt bằng lãi suất cho vay mua nhà duy trì ở mức cao, tín dụng tiêu dùng bất động sản tăng chậm và lượng hàng tồn kho gia tăng đang tạo ra lực cản rõ rệt đối với sức mua thị trường bước sang năm 2027. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">LÃI SUẤT · MUA NHÀ</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Bất động sản 2027: Lãi suất cho vay mua nhà neo cao tiếp tục thử thách sức mua</h3>
+              <p class="story-summary">Mặt bằng lãi suất cho vay mua nhà duy trì ở mức cao, tín dụng tiêu dùng bất động sản tăng chậm và lượng hàng tồn kho gia tăng đang tạo ra lực cản rõ rệt đối với sức mua thị trường bước sang năm 2027.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-du-bao-lai-suat-2027-tcbs" data-search="tcbs dự báo tín dụng tăng 15–16% và triển vọng lãi suất ngân hàng năm 2027 chứng khoán kỹ thương (tcbs) dự báo tăng trưởng tín dụng năm 2027 đạt 15–16% nhờ nhu cầu vốn hạ tầng, nhưng biên lãi thuần (nim) của ngân hàng khó cải thiện và chất lượng tài sản đối mặt áp lực, kéo theo mặt bằng lãi suất huy động thực trả tiếp tục là điểm cần theo dõi. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">NGÂN HÀNG · VĨ MÔ</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">TCBS dự báo tín dụng tăng 15–16% và triển vọng lãi suất ngân hàng năm 2027</h3>
+              <p class="story-summary">Chứng khoán Kỹ Thương (TCBS) dự báo tăng trưởng tín dụng năm 2027 đạt 15–16% nhờ nhu cầu vốn hạ tầng, nhưng biên lãi thuần (NIM) của ngân hàng khó cải thiện và chất lượng tài sản đối mặt áp lực, kéo theo mặt bằng lãi suất huy động thực trả tiếp tục là điểm cần theo dõi.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-dia-oc-cuoi-2026-dong-tien-thuc" data-search="nghịch lý địa ốc cuối 2026: thị trường nhiều thách thức nhưng dòng tiền ở thực vẫn chảy mạnh dù thanh khoản chung trải qua nhiều giai đoạn chững lại vì tâm lý phòng thủ, các tháng cuối năm 2026 ghi nhận sự phân hóa rõ nét khi nhóm sản phẩm đáp ứng nhu cầu ở thực và có khả năng khai thác dòng tiền vẫn giữ tỷ lệ hấp thụ tích cực. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BĐS Ở THỰC · THANH KHOẢN</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Nghịch lý địa ốc cuối 2026: Thị trường nhiều thách thức nhưng dòng tiền ở thực vẫn chảy mạnh</h3>
+              <p class="story-summary">Dù thanh khoản chung trải qua nhiều giai đoạn chững lại vì tâm lý phòng thủ, các tháng cuối năm 2026 ghi nhận sự phân hóa rõ nét khi nhóm sản phẩm đáp ứng nhu cầu ở thực và có khả năng khai thác dòng tiền vẫn giữ tỷ lệ hấp thụ tích cực.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-copilot-fusion-agentic-coding": {"title": "Copilot Fusion tối ưu từng lượt xử lý của Agentic Coding để giảm mạnh chi phí vận hành", "topic_name": "AI, Agents & Robotics", "tag": "MUST-READ · AGENTIC CODING", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/copilot-fusion-orchestration/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global", "summary": "GitHub giới thiệu kiến trúc Copilot Fusion kết hợp điều phối đa mô hình (multi-model orchestration), tự động điều chỉnh mức độ suy luận theo từng lượt (turn-based adaptive reasoning), định tuyến thông minh và tối ưu prompt cache nhằm tăng chất lượng coding agent nhưng cắt giảm đáng kể chi phí token.", "takeaways": ["Thay vì dùng một mô hình đắt tiền cho toàn bộ phiên làm việc, hệ thống tự phân loại độ khó từng bước để chọn model và mức reasoning phù hợp.", "Tối ưu prompt caching kết hợp routing thông minh giúp giảm độ trễ lẫn chi phí trên các tác vụ sửa code nhiều bước (multi-turn).", "Định hình chuẩn kiến trúc mới cho các nền tảng AI agent doanh nghiệp: hiệu quả chi phí (token economics) quan trọng ngang với độ thông minh của model."], "why": "Rất sát với bài toán thực tế khi triển khai AI coding agent quy mô team: làm sao giữ chất lượng code cao mà không đốt sạch ngân sách token.", "color": "#c83714"}, "eng-deepseek-3fs": {"title": "3FS: Hệ thống tệp phân tán hiệu năng cao mã nguồn mở từ DeepSeek", "topic_name": "Engineering & DevOps", "tag": "DISTRIBUTED SYSTEMS · STORAGE", "source": "Hacker News / DeepSeek", "url": "https://github.com/deepseek-ai/3fs", "summary": "DeepSeek công khai mã nguồn 3FS (Fire-Flyer File System) — hệ thống tệp phân tán hiệu năng cao được thiết kế để tận dụng tối đa băng thông SSD hiện đại và mạng RDMA cho các workload dữ liệu lớn và huấn luyện/suy luận AI.", "takeaways": ["Giải quyết nút thắt I/O khi đọc ghi dữ liệu song song ở quy mô cụm máy chủ lớn.", "Tài liệu kiến trúc giá trị cho kỹ sư backend/infra quan tâm đến distributed storage, throughput cao và tối ưu phần cứng."], "why": "Ví dụ thực chiến hiếm hoi về thiết kế distributed filesystem ở quy mô production được mở mã nguồn.", "color": "#1d4ed8"}, "eng-luxir-search-engine": {"title": "Luxir: Công cụ tìm kiếm mã nguồn mở kết hợp Full-text, Vector, Faceted Search và Analytics", "topic_name": "Engineering & DevOps", "tag": "SEARCH · BACKEND", "source": "Hacker News", "url": "https://luxir.org/", "summary": "Luxir ra mắt như một giải pháp tìm kiếm mã nguồn mở hợp nhất cả tìm kiếm toàn văn (full-text), tìm kiếm vector (semantic), lọc đa chiều (faceted) và phân tích dữ liệu trong cùng một engine.", "takeaways": ["Giảm độ phức tạp kiến trúc khi không phải đồng bộ dữ liệu giữa Elasticsearch/OpenSearch và một vector DB riêng biệt.", "Đáng theo dõi cho các hệ thống cần hybrid search (từ khóa + ngữ nghĩa) kèm bộ lọc nhanh."], "why": "Xu hướng hợp nhất search + vector đang dần thay thế kiến trúc tách rời nhiều datastore trong các ứng dụng backend hiện đại.", "color": "#1d4ed8"}, "eng-typescript-content-mapper-api": {"title": "Content Mapper API mới của TypeScript tạo bước ngoặt lớn cho hệ sinh thái", "topic_name": "Engineering & DevOps", "tag": "TYPESCRIPT · DX", "source": "Hacker News", "url": "https://colinhacks.com/essays/typescript-content-mappers", "summary": "Bài phân tích chuyên sâu của tác giả Zod (Colin McDonnell) giải thích vì sao Content Mapper API mới trong TypeScript giúp các công cụ build, framework và thư viện ánh xạ file nguồn chuẩn xác hơn mà không cần các bản vá phức tạp.", "takeaways": ["Thu hút hơn 525 điểm trên Hacker News nhờ giải quyết bài toán cố hữu về type-checking cho các định dạng file tùy biến.", "Giúp giảm độ trễ IDE và cải thiện độ ổn định của toolchain frontend/fullstack."], "why": "Hữu ích trực tiếp cho các dự án có phần frontend TypeScript hoặc monorepo dùng nhiều công cụ sinh code.", "color": "#1d4ed8"}, "eng-ruby-41-memory-efficiency": {"title": "Ruby 4.1 trở thành phiên bản tiết kiệm bộ nhớ nhất từ trước đến nay", "topic_name": "Engineering & DevOps", "tag": "RUNTIME · PERFORMANCE", "source": "Lobsters / Rails at Scale", "url": "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/", "summary": "Đội ngũ kỹ thuật tại Rails at Scale phân tích chi tiết các cải tiến về quản lý bộ nhớ và cấu trúc dữ liệu nội bộ giúp Ruby 4.1 giảm đáng kể RAM tiêu thụ trên các dịch vụ web tải cao.", "takeaways": ["Minh họa cách tối ưu ở tầng object layout và GC có thể cắt giảm trực tiếp chi phí hạ tầng cloud/container.", "Nhiều nguyên lý đo đạc memory footprint và giảm allocation có thể áp dụng tương đồng khi tuning JVM."], "why": "Góc nhìn thực tế về tối ưu bộ nhớ runtime — bài toán sống còn khi chạy microservice trên Kubernetes.", "color": "#1d4ed8"}, "eng-protobuf-at-home": {"title": "We have protobuf at home: Bài học thiết kế định dạng tuần tự hóa (serialization)", "topic_name": "Engineering & DevOps", "tag": "SYSTEM DESIGN · PROTOBUF", "source": "Lobsters", "url": "https://linkdd.github.io/blog/posts/2026-12-20-we-have-protobuf-at-home/", "summary": "Bài viết kỹ thuật mổ xẻ cách tự xây dựng cơ chế đóng gói dữ liệu nhị phân tương tự Protocol Buffers, qua đó làm rõ các đánh đổi về backward compatibility, hiệu năng parse và kích thước payload.", "takeaways": ["Giúp hiểu sâu bản chất wire format thay vì chỉ dùng Protobuf/gRPC như một hộp đen.", "Chỉ rõ khi nào nên dùng chuẩn có sẵn và khi nào việc tự thiết kế schema nhị phân là cái bẫy bảo trì."], "why": "Củng cố nền tảng System Design cho kỹ sư backend thường xuyên làm việc với API nội bộ và message broker.", "color": "#1d4ed8"}, "ai-horizon-robotics-chip-licensing": {"title": "Horizon Robotics (Trung Quốc) mở rộng mảng cấp phép chip AI cho xe tự lái", "topic_name": "AI, Agents & Robotics", "tag": "PHYSICAL AI · ROBOTICS", "source": "Tech in Asia", "url": "https://www.techinasia.com/news/chinas-horizon-robotics-expands-chip-licensing-business", "summary": "Horizon Robotics đang đẩy mạnh mô hình cấp phép (licensing) công nghệ chip AI chuyên dụng cho hệ thống hỗ trợ lái và xe tự hành, song song với liên doanh cùng CARIAD (Volkswagen) phát triển hệ thống lái cho các dòng xe VW tại Trung Quốc.", "takeaways": ["Thể hiện xu hướng thương mại hóa mạnh mẽ của Physical AI và chip biên (edge AI) trong ngành ô tô.", "Mô hình licensing giúp Horizon mở rộng quy mô nhanh hơn mà không bị giới hạn bởi năng lực tự sản xuất phần cứng."], "why": "Tín hiệu rõ ràng cho thấy cuộc đua AI đang lan mạnh từ trung tâm dữ liệu sang phần cứng thực tế (xe tự lái, robot).", "color": "#7c3aed"}, "ai-cognition-israel-expansion": {"title": "Startup AI coding Cognition (cha đẻ Devin) mở rộng bán hàng doanh nghiệp tại Israel", "topic_name": "AI, Agents & Robotics", "tag": "AI AGENTS · ENTERPRISE", "source": "Tech in Asia", "url": "https://www.techinasia.com/news/ai-startup-cognition-plans-sales-expansion-israel", "summary": "Cognition hợp tác với đối tác bản địa Proceed Tech để cung cấp giấy phép, tích hợp hệ thống và hỗ trợ kỹ thuật cho các doanh nghiệp công nghệ tại Israel — một trong những thị trường phần mềm mật độ cao nhất thế giới.", "takeaways": ["Các công ty làm autonomous coding agent đang chuyển trọng tâm từ demo gây sốt sang bán hàng enterprise có tích hợp và SLA.", "Cạnh tranh trực tiếp với GitHub Copilot và Claude Code ở phân khúc khách hàng tổ chức."], "why": "Phản ánh tốc độ thâm nhập thực tế của AI coding agent vào các tổ chức phần mềm lớn.", "color": "#7c3aed"}, "ai-block-anthropic-traffic": {"title": "Công cụ chặn lưu lượng bot của Anthropic gây bão thảo luận trên Hacker News", "topic_name": "AI, Agents & Robotics", "tag": "AI ECOSYSTEM · WEB", "source": "Hacker News", "url": "https://github.com/LEXUGE/robotic", "summary": "Dự án mã nguồn mở hướng dẫn chặn crawler/traffic từ Anthropic trên website thu hút hơn 1.339 điểm và gần 570 bình luận trên Hacker News, phản ánh làn sóng phản ứng ngày càng mạnh của chủ sở hữu website trước việc bot AI cào dữ liệu dày đặc.", "takeaways": ["Nhiều admin web phàn nàn bot AI gây tốn băng thông, tải server cao và bỏ qua tinh thần hợp tác của web mở.", "Cuộc chiến giữa AI crawler và cơ chế chống bot (WAF, rate-limit, tarpit) đang trở thành bài toán vận hành phổ biến."], "why": "Liên quan trực tiếp đến quản trị hạ tầng web/DevOps khi lưu lượng từ AI bot ngày càng chiếm tỷ trọng lớn.", "color": "#7c3aed"}, "ai-coding-divide-ceglowski": {"title": "Khoảng cách nhận thức rõ rệt về AI giữa lập trình viên và người dùng văn bản thuần túy", "topic_name": "AI, Agents & Robotics", "tag": "AI PERSPECTIVE · CODING", "source": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/", "summary": "Simon Willison trích dẫn nhận xét của Maciej Cegłowski về sự phân cực gay gắt: những người dùng AI để viết code hoặc xử lý dữ liệu hầu như đều tin AI là công nghệ mang tính bước ngoặt, trong khi nhóm chỉ tương tác bằng văn bản thuần túy thường xem đó là sự thổi phồng.", "takeaways": ["Code có tính kiểm chứng được (chạy được, pass test) nên giá trị thực tế của AI coding dễ đo lường hơn nhiều so với viết văn bản chung chung.", "Giải thích vì sao tốc độ áp dụng AI trong ngành phần mềm đang đi trước phần còn lại của thị trường."], "why": "Góc nhìn ngắn gọn, sắc bén giúp lý giải thực tế triển khai AI trong công việc hằng ngày của kỹ sư.", "color": "#7c3aed"}, "sec-gemini-chat-titles-leak": {"title": "Nghiên cứu viên phát hiện cách lấy live feed tiêu đề chat Gemini của người dùng khác", "topic_name": "Security & AppSec", "tag": "APPSEC · PRIVACY LEAK", "source": "Hacker News", "url": "https://paul.koeck.dev/writeups/gemini-chat-titles", "summary": "Một bài viết kỹ thuật (writeup) đạt hơn 260 điểm trên Hacker News trình bày cách tác giả thu được luồng cập nhật trực tiếp tiêu đề các cuộc hội thoại Gemini của người dùng khác, làm dấy lên lo ngại lớn về kiểm soát truy cập và quyền riêng tư trên các nền tảng AI quy mô lớn.", "takeaways": ["Ngay cả metadata tưởng chừng vô hại như tiêu đề cuộc trò chuyện cũng có thể làm lộ thông tin nội bộ, dự án hoặc bí mật cá nhân.", "Nhắc nhở quan trọng về kiểm tra phân quyền (authorization) và cô lập dữ liệu (tenant isolation) ở các endpoint thời gian thực."], "why": "Bài học AppSec đắt giá cho cả người xây dựng API backend lẫn kỹ sư thường xuyên dùng trợ lý AI cho công việc.", "color": "#b45309"}, "sec-compiler-explorer-postmortem": {"title": "Postmortem chi tiết chuỗi vụ tấn công vào Compiler Explorer (17–19/12/2026)", "topic_name": "Security & AppSec", "tag": "INCIDENT · INFRASTRUCTURE", "source": "Lobsters / Matt Godbolt", "url": "https://www.patreon.com/mattgodbolt/posts/postmortem-on-12-178783593", "summary": "Matt Godbolt công bố báo cáo hậu kiểm (postmortem) minh bạch về loạt sự cố bị tấn công nhắm vào hạ tầng Compiler Explorer kéo dài từ ngày 17 đến 19/12, phân tích cách kẻ tấn công khai thác và các biện pháp cô lập đã triển khai.", "takeaways": ["Các dịch vụ cho phép người dùng thực thi code/biên dịch từ xa luôn là mục tiêu hàng đầu đòi hỏi sandboxing nhiều lớp.", "Tài liệu tham khảo thực tế về quy trình ứng cứu sự cố (incident response) và hardening hạ tầng công cộng."], "why": "Postmortem thật từ hệ thống dev nổi tiếng luôn chứa nhiều bài học phòng thủ thực tiễn hơn lý thuyết sách vở.", "color": "#b45309"}, "sec-konami-breach-224m": {"title": "Konami xác nhận bị rò rỉ dữ liệu ảnh hưởng tới 2,24 triệu tài khoản từ năm 2003", "topic_name": "Security & AppSec", "tag": "DATA BREACH · LEGACY", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/", "summary": "Hãng game Nhật Bản Konami thông báo tin tặc đã xâm nhập hệ thống lưu trữ dữ liệu tài khoản của cửa hàng trực tuyến Konami Style, ảnh hưởng tới 2,24 triệu tài khoản có lịch sử kéo dài hơn hai thập kỷ.", "takeaways": ["Dữ liệu người dùng cũ không được dọn dẹp (data retention) hoặc nằm trên hệ thống legacy luôn là mỏ vàng cho kẻ tấn công.", "Nhấn mạnh tầm quan trọng của việc mã hóa dữ liệu tồn kho và rà soát định kỳ các hệ thống vệ tinh ít được chú ý."], "why": "Lời nhắc thực tế cho các tổ chức tài chính/doanh nghiệp lớn về rủi ro bảo mật từ hệ thống cũ và chính sách lưu giữ dữ liệu.", "color": "#b45309"}, "sec-nitrokey-fido-level-2": {"title": "Nitrokey 3 đạt chứng nhận FIDO Level 2 trên nền tảng phần cứng mở", "topic_name": "Security & AppSec", "tag": "AUTH · HARDWARE SECURITY", "source": "Lobsters / Nitrokey", "url": "https://www.nitrokey.com/blog/2026/nitrokey-3-firmware-v20", "summary": "Nitrokey công bố firmware v2.0 cho dòng khóa bảo mật Nitrokey 3 chính thức đạt chứng nhận FIDO Level 2, trở thành lựa chọn hiếm hoi vừa có mã nguồn/phần cứng mở để kiểm chứng vừa đáp ứng chuẩn xác thực khắt khe của doanh nghiệp.", "takeaways": ["FIDO Level 2 yêu cầu khả năng chống can thiệp vật lý và bảo vệ khóa mật mã cao hơn đáng kể so với mức cơ bản.", "Mở rộng lựa chọn khóa cứng chống phishing (passkey/WebAuthn) cho kỹ sư và đội ngũ DevOps bảo vệ tài khoản cloud, Git và ngân hàng."], "why": "Đáng chú ý cho việc nâng cấp lớp bảo mật tài khoản production và cá nhân bằng phần cứng mở.", "color": "#b45309"}, "fin-senate-confirms-sec-cftc": {"title": "Thượng viện Mỹ phê chuẩn các ủy viên SEC và CFTC mới giữa lúc siết khung quản lý crypto và prediction markets", "topic_name": "Fintech & Markets", "tag": "REGULATION · US MARKETS", "source": "The Block", "url": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179", "summary": "Thượng viện Mỹ vừa bỏ phiếu thông qua các đề cử ủy viên mới vào Ủy ban Chứng khoán (SEC) và Ủy ban Giao dịch Hàng hóa Tương lai (CFTC), mở đường cho giai đoạn định hình luật chơi rõ ràng hơn với tài sản số và thị trường dự đoán.", "takeaways": ["Nhân sự mới tại hai cơ quan quản lý tài chính quyền lực nhất nước Mỹ sẽ quyết định tốc độ cấp phép sản phẩm crypto và phái sinh.", "Thị trường dự đoán (prediction markets) và tài sản token hóa nằm trong tâm điểm giám sát sắp tới."], "why": "Yếu tố vĩ mô/pháp lý có sức ảnh hưởng lớn đến dòng vốn tổ chức và biên độ biến động của thị trường crypto đầu năm 2027.", "color": "#047857"}, "fin-bitcoin-hashstone-quantum-clash": {"title": "Giới phát triển Bitcoin tranh cãi gay gắt về nâng cấp kháng lượng tử Hashstone", "topic_name": "Fintech & Markets", "tag": "BITCOIN · POST-QUANTUM", "source": "The Block", "url": "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236", "summary": "Cộng đồng lập trình viên Bitcoin đang chia rẽ quanh hai đề xuất bảo vệ ví Bitcoin mới trước mối đe dọa máy tính lượng tử, khi đồng tác giả Waystone cảnh báo phương án Hashstone có thể tạo ra 'rủi ro hệ thống'.", "takeaways": ["Chuyển đổi mật mã hậu lượng tử (post-quantum) là bài toán sống còn nhưng cực kỳ nhạy cảm với sự đồng thuận của mạng Bitcoin.", "Bất kỳ thay đổi giao thức lõi nào cũng kéo theo rủi ro tương thích và biến động tâm lý thị trường."], "why": "Chủ đề kỹ thuật lõi đáng theo dõi cho cả góc độ bảo mật mật mã học lẫn đầu tư dài hạn vào Bitcoin.", "color": "#047857"}, "fin-ondo-drops-14-delaware-ruling": {"title": "Token ONDO giảm 14% sau phán quyết tòa án Delaware về quyền kiểm soát công ty token hóa", "topic_name": "Fintech & Markets", "tag": "RWA · MARKET MOVE", "source": "The Block", "url": "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249", "summary": "Giá token ONDO lao dốc gần 14% trong 24 giờ sau khi tòa án bang Delaware ra phán quyết có lợi cho mẹ của cố nhà sáng lập trong cuộc tranh chấp quyền kiểm soát doanh nghiệp token hóa tài sản thực (RWA) này.", "takeaways": ["Cho thấy rủi ro pháp lý và quản trị doanh nghiệp (corporate governance) ở các dự án RWA có thể tác động tức thì lên giá token.", "Nhắc nhở nhà giao dịch không chỉ nhìn biểu đồ kỹ thuật mà cần theo dõi rủi ro sự kiện (event risk) ở tầng pháp nhân."], "why": "Biến động mạnh của một trong những dự án đầu tàu mảng RWA, đáng lưu ý cho danh mục theo dõi crypto/trading.", "color": "#047857"}, "fin-doge-bridge-exploit-5m": {"title": "Tin tặc đúc khống 2 septillion DOGE giả trên cầu nối doge.gay, rút ruột 5 triệu USD", "topic_name": "Fintech & Markets", "tag": "DEFI · BRIDGE EXPLOIT", "source": "The Block", "url": "https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245", "summary": "Kẻ tấn công khai thác lỗ hổng trên cầu nối doge.gay để tạo ra lượng khổng lồ token DOGE không có tài sản bảo chứng rồi xả lấy crypto thật, chiếm đoạt khoảng 5 triệu USD.", "takeaways": ["Nối dài chuỗi tấn công vào cross-chain bridge bằng kịch bản quen thuộc: vượt qua bước xác thực mint để đúc token khống.", "Các giao thức cầu nối nhỏ và thanh khoản mỏng tiếp tục là điểm yếu chí mạng nhất trong hạ tầng DeFi."], "why": "Nhấn mạnh rủi ro đối tác và rủi ro hợp đồng thông minh khi lưu trữ hoặc luân chuyển vốn qua các cầu nối DeFi.", "color": "#047857"}, "vn-long-thanh-delay-2027": {"title": "Đề xuất lùi thời điểm khai thác thương mại sân bay Long Thành sang tháng 10/2027", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "HẠ TẦNG · PHÍA NAM", "source": "Thanh Niên Kinh tế", "url": "https://thanhnien.vn/de-xuat-lui-khai-thac-san-bay-long-thanh-sang-cuoi-2027-185261220205835039.htm", "summary": "Bộ Xây dựng chính thức báo cáo Chính phủ về việc điều chỉnh mốc đưa Cảng hàng không quốc tế Long Thành giai đoạn 1 vào khai thác thương mại sang tháng 10/2027, thay vì kế hoạch tháng 12 năm nay.", "takeaways": ["Kéo giãn thêm gần 1 năm tiến độ giảm tải cho sân bay Tân Sơn Nhất và đồng bộ hạ tầng kết nối khu Đông TP.HCM – Đồng Nai.", "Các kỳ vọng tăng giá BĐS ăn theo sân bay trong ngắn hạn sẽ chịu áp lực điều chỉnh tiến độ."], "why": "Thông tin hạ tầng trọng điểm tác động trực tiếp đến trục giao thông và mặt bằng giá BĐS khu Đông TP.HCM và vùng phụ cận.", "color": "#c83714"}, "vn-bds-2027-lai-suat-cao": {"title": "Bất động sản 2027: Lãi suất cho vay mua nhà neo cao tiếp tục thử thách sức mua", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "LÃI SUẤT · MUA NHÀ", "source": "CafeF BĐS", "url": "https://cafef.vn/bat-dong-san-2027-lai-suat-cao-tiep-tuc-thu-thach-suc-mua-188261220154512981.chn", "summary": "Mặt bằng lãi suất cho vay mua nhà duy trì ở mức cao, tín dụng tiêu dùng bất động sản tăng chậm và lượng hàng tồn kho gia tăng đang tạo ra lực cản rõ rệt đối với sức mua thị trường bước sang năm 2027.", "takeaways": ["Người mua nhà có đòn bẩy tài chính cần tính kỹ áp lực trả nợ sau thời gian hết ưu đãi lãi suất cố định.", "Sức mua yếu đi ở phân khúc đầu cơ có thể tạo dư địa thương lượng tốt hơn cho người mua ở thực sẵn tiền mặt."], "why": "Rất thiết thực cho việc cân đối tỷ lệ vay và thời điểm xuống tiền mua nhà ở thực tại TP.HCM.", "color": "#c83714"}, "vn-du-bao-lai-suat-2027-tcbs": {"title": "TCBS dự báo tín dụng tăng 15–16% và triển vọng lãi suất ngân hàng năm 2027", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "NGÂN HÀNG · VĨ MÔ", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/du-bao-lai-suat-huy-dong-niem-yet-va-lai-suat-ngan-hang-thuc-tra-nam-2027-188261220175915016.chn", "summary": "Chứng khoán Kỹ Thương (TCBS) dự báo tăng trưởng tín dụng năm 2027 đạt 15–16% nhờ nhu cầu vốn hạ tầng, nhưng biên lãi thuần (NIM) của ngân hàng khó cải thiện và chất lượng tài sản đối mặt áp lực, kéo theo mặt bằng lãi suất huy động thực trả tiếp tục là điểm cần theo dõi.", "takeaways": ["Áp lực huy động vốn để đáp ứng tăng trưởng tín dụng 15–16% khiến lãi suất khó giảm sâu trong ngắn hạn.", "Cung cấp bức tranh vĩ mô về sức khỏe hệ thống ngân hàng và chi phí vốn vay năm tới."], "why": "Giúp dự phóng chi phí vay mua nhà cũng như bối cảnh hoạt động chung của ngành ngân hàng – tài chính Việt Nam.", "color": "#c83714"}, "vn-dia-oc-cuoi-2026-dong-tien-thuc": {"title": "Nghịch lý địa ốc cuối 2026: Thị trường nhiều thách thức nhưng dòng tiền ở thực vẫn chảy mạnh", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "BĐS Ở THỰC · THANH KHOẢN", "source": "CafeF BĐS", "url": "https://cafef.vn/nghich-ly-thi-truong-dia-oc-cuoi-nam-2026-con-nhieu-thach-thuc-nhung-dong-tien-thuc-van-chay-manh-188261220154647874.chn", "summary": "Dù thanh khoản chung trải qua nhiều giai đoạn chững lại vì tâm lý phòng thủ, các tháng cuối năm 2026 ghi nhận sự phân hóa rõ nét khi nhóm sản phẩm đáp ứng nhu cầu ở thực và có khả năng khai thác dòng tiền vẫn giữ tỷ lệ hấp thụ tích cực.", "takeaways": ["Thị trường đang sàng lọc mạnh: sản phẩm pháp lý rõ ràng, hạ tầng hoàn thiện và ở được ngay vẫn có người mua.", "Phân khúc đầu cơ, xa trung tâm và thiếu tiện ích thực tế tiếp tục trầm lắng."], "why": "Khẳng định tiêu chí ưu tiên khi tìm mua nhà: bám sát nhu cầu ở thực, pháp lý sạch và tính thanh khoản thực tế.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>
