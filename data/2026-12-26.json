@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-26",
+  "display_date": "Thứ Bảy, 26/12/2026",
+  "issue": "ISSUE 2026-12-26",
+  "brief": [
+    "Điểm nóng Java Supply Chain: Khóa ký của Eclipse Adoptium bị rò rỉ từ CI và bị lợi dụng để ký lại danh sách tải Eclipse Temurin 17 (Linux) trên Marketplace trỏ sang máy chủ lạ trong hơn 4 phút.",
+    "Security & DevOps: Adminer vá lỗ hổng Pre-Auth RCE nghiêm trọng (CVSS 9.8) qua luồng kết nối PostgreSQL nhưng Docker image chính thức vẫn chưa cập nhật; tin tặc khai thác lỗi xử lý nạp tiền rút tiền quỹ công ty Coinbase; wolfSSL vá 3 lỗi vượt xác thực chứng chỉ client nhưng không cấp CVE.",
+    "Engineering & AI: AWS ra mắt bản preview Database Cluster Groups cho Aurora MySQL/PostgreSQL; thư viện JVM Hardwood 1.1 hỗ trợ ghi Apache Parquet song song lên local và S3; Anthropic tung kho 222 bài nghiên cứu mật mã học nhưng bị cộng đồng phản biện về chất lượng thực tế.",
+    "Fintech & Markets: Nhìn lại 12 sự kiện lớn nhất thị trường crypto 2026; Singapore và Hồng Kông dẫn đầu làn sóng token hóa tài sản (RWA) châu Á; tại Việt Nam, SBI Holdings bắt tay FPT, GELEX và VIXEX thúc đẩy kinh tế chuỗi khối.",
+    "Kinh tế & BĐS TP.HCM: Cuối năm lãi vay duy trì ở mức cao và khó tiếp cận vốn do nhiều ngân hàng cạn room; thu nhập người lao động tăng gần 10% vẫn chưa theo kịp giá nhà; hầm Thủ Thiêm cấm toàn bộ xe trong 4 đêm liên tiếp để kiểm định kết cấu."
+  ],
+  "cover": {
+    "id": "cover-adoptium-temurin-17-leaked-key",
+    "topic": "security",
+    "topic_name": "Security & AppSec",
+    "tag": "MUST-READ · JAVA SUPPLY CHAIN",
+    "source": "The Hacker News",
+    "title": "Khóa ký Adoptium bị rò rỉ, bị dùng để ký lại link tải Eclipse Temurin 17 trỏ sang máy chủ lạ",
+    "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+    "summary": "Một tài khoản bot của Eclipse Adoptium đã trỏ liên kết tải bản build Linux của Eclipse Temurin 17 trên Marketplace sang một máy chủ bên ngoài trong hơn 4 phút. Đáng lo ngại, bản danh sách bị chỉnh sửa vẫn mang chữ ký số hợp lệ khớp với khóa ký Marketplace của dự án — xảy ra chỉ vài giờ sau khi khóa này cùng các bí mật CI khác bị rò rỉ.",
+    "takeaways": [
+      "Kẻ tấn công tận dụng khóa ký Marketplace bị lộ từ hệ thống CI để tạo chữ ký hợp lệ cho đường dẫn tải giả mạo, vượt qua lớp kiểm tra chữ ký cơ bản.",
+      "Dù cửa sổ thời gian thay đổi chỉ kéo dài hơn 4 phút, các pipeline CI/CD hoặc hệ thống build tự động tải JDK Temurin 17 (Linux) trong khung giờ đó đều có nguy cơ dính mã độc.",
+      "Team Java/DevOps cần rà soát lại log build/cache image trong 48 giờ qua, ưu tiên pin theo digest SHA-256 cố định thay vì chỉ tin vào URL động hoặc chữ ký marketplace."
+    ],
+    "why": "Đánh trực diện vào chuỗi cung ứng Java/JVM phổ biến nhất hiện nay (Eclipse Temurin) — ảnh hưởng trực tiếp tới các dự án Java Spring Boot và CI/CD pipeline."
+  },
+  "sections": [
+    {
+      "id": "engineering",
+      "name": "Engineering & DevOps",
+      "color": "#1d4ed8",
+      "angle": "Cải tiến đáng chú ý cho hệ sinh thái JVM, quản trị cụm cơ sở dữ liệu quy mô lớn trên AWS và cách định lượng nợ kỹ thuật trong kỷ nguyên code do AI sinh ra.",
+      "items": [
+        {
+          "id": "eng-aws-aurora-cluster-groups",
+          "title": "AWS ra mắt bản preview Database Cluster Groups cho Aurora MySQL và PostgreSQL",
+          "source": "InfoQ",
+          "url": "https://www.infoq.com/news/2026/12/aurora-database-cluster-groups/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+          "tag": "CLOUD · AWS AURORA",
+          "summary": "AWS giới thiệu tính năng Database Cluster Groups ở giai đoạn preview, cho phép gom nhiều cụm Aurora MySQL và PostgreSQL độc lập để quản trị như một nhóm thống nhất. Tính năng này hỗ trợ đồng bộ hóa nâng cấp, bảo trì, thu thập telemetry và sao lưu/khôi phục theo mốc thời gian (PITR) xuyên cụm.",
+          "takeaways": [
+            "Giảm đáng kể công sức vận hành khi hệ thống microservices sử dụng nhiều cụm Aurora tách biệt nhưng cần đồng bộ chính sách backup và cửa sổ bảo trì.",
+            "Hỗ trợ Point-in-Time Recovery (PITR) phối hợp giữa các cụm, giúp xử lý sự cố dữ liệu liên dịch vụ nhất quán hơn."
+          ],
+          "why": "Rất thiết thực cho kiến trúc microservices chạy trên AWS Aurora (đặc biệt trong lĩnh vực fintech cần quản trị backup/audit chặt chẽ)."
+        },
+        {
+          "id": "eng-hardwood-1-1-java-parquet-writer",
+          "title": "Hardwood 1.1: Thư viện Parquet trên JVM mở rộng sang ghi song song lên Local và S3",
+          "source": "InfoQ",
+          "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+          "tag": "JAVA · DATA ENGINEERING",
+          "summary": "Hardwood 1.1 — thư viện JVM thuần túy cho định dạng Apache Parquet — bổ sung khả năng ghi đa luồng (multi-threaded) trực tiếp xuống ổ đĩa cục bộ và Amazon S3 bên cạnh bộ đọc tốc độ cao sẵn có. Bản cập nhật cũng thêm mã hóa ALP và bộ benchmark tự động phát hiện suy giảm hiệu năng.",
+          "takeaways": [
+            "Cho phép ứng dụng Java xử lý đọc/ghi Parquet hiệu năng cao mà không phải kéo theo bộ dependency nặng nề của Hadoop.",
+            "Bản 1.1 có breaking changes khi nâng cấp; tính năng ALP encoding và ColumnWriter hiện vẫn ở trạng thái thử nghiệm."
+          ],
+          "why": "Lựa chọn nhẹ và hiện đại cho các dịch vụ Java/Spring cần xuất hoặc xử lý dữ liệu phân tích lớn dưới dạng Parquet trên S3."
+        },
+        {
+          "id": "eng-tech-debt-not-created-equal",
+          "title": "Không phải mọi nợ kỹ thuật đều như nhau: Cách ưu tiên và thuyết phục lãnh đạo bằng bài toán chi phí",
+          "source": "InfoQ",
+          "url": "https://www.infoq.com/presentations/prioritizing-technical-debt-business-case/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+          "tag": "ARCHITECTURE · TECH DEBT",
+          "summary": "Bài trình bày của Joy Ebertz phân tích cách kỹ sư cấp cao và kiến trúc sư chọn lọc nợ kỹ thuật cần xử lý thay vì chạy theo sự hoàn hảo tốn kém. Tác giả đưa ra 6 câu hỏi đánh giá, cách quy đổi đánh đổi kỹ thuật thành con số kinh doanh, đồng thời cảnh báo mã nguồn do AI tạo ra đang khuếch đại tốc độ tích tụ nợ kỹ thuật.",
+          "takeaways": [
+            "Dùng 6 câu hỏi cốt lõi để phân loại đâu là nợ kỹ thuật đang kìm hãm tốc độ giao hàng hoặc tạo rủi ro vận hành thực sự.",
+            "Chuyển ngôn ngữ kỹ thuật sang tác động chi phí/doanh thu để dễ dàng xin quỹ thời gian refactor từ ban lãnh đạo."
+          ],
+          "why": "Kỹ năng thực chiến cho kỹ sư senior muốn bảo vệ chất lượng hệ thống mà vẫn đồng điệu với mục tiêu kinh doanh."
+        },
+        {
+          "id": "eng-distrobox-2-0-go",
+          "title": "Distrobox 2.0.0 phát hành chính thức, được viết lại hoàn toàn bằng Go",
+          "source": "Phoronix / Lobsters",
+          "url": "https://www.phoronix.com/news/Distrobox-2.0-Released",
+          "tag": "DEVOPS · CONTAINERS",
+          "summary": "Công cụ quản lý môi trường phát triển dựa trên container Distrobox vừa ra mắt phiên bản lớn 2.0.0 sau khi được viết lại từ shell script sang ngôn ngữ Go, hướng tới hiệu năng khởi chạy nhanh hơn và khả năng bảo trì ổn định hơn.",
+          "takeaways": [
+            "Việc chuyển từ POSIX shell sang Go giúp giảm lỗi tương thích môi trường và tăng tốc độ thao tác container dev.",
+            "Tiếp tục là công cụ tiện lợi cho developer chạy nhiều môi trường Linux tách biệt ngay trên máy trạm mà không cần VM nặng."
+          ],
+          "why": "Hữu ích cho workflow phát triển local đa môi trường và kiểm thử trên nhiều bản phân phối Linux."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI, Agents & Robotics",
+      "color": "#7c3aed",
+      "angle": "Cộng đồng kỹ thuật bắt đầu nhìn thực tế hơn vào khoảng cách giữa khối lượng đầu ra khổng lồ của AI và chất lượng kỹ thuật thực sự khi đưa vào sử dụng.",
+      "items": [
+        {
+          "id": "ai-anthropic-222-cryptography-papers",
+          "title": "Anthropic tung kho GitHub 222 nghiên cứu mật mã học nhưng bị cộng đồng soi lại chất lượng",
+          "source": "Schneier on Security",
+          "url": "https://www.schneier.com/blog/archives/2026/12/anthropics-222-cryptography-research-results.html",
+          "tag": "AI RESEARCH · CRITIQUE",
+          "summary": "Anthropic lặng lẽ công bố một kho GitHub chứa tới 222 bài nghiên cứu mật mã học có sự hỗ trợ của AI. Tuy nhiên, các đánh giá ban đầu từ giới chuyên môn không mấy khả quan: AI chứng minh định lý khá tốt với bài toán toán học hẹp, nhưng lại xuất hiện khoảng cách lớn giữa con số gây chú ý và giá trị nghiên cứu thực chất.",
+          "takeaways": [
+            "AI hỗ trợ chứng minh hình thức (formal theorem proving) phát huy tác dụng rõ rệt ở các bài toán toán học thuần túy có phạm vi chặt chẽ.",
+            "Chạy theo số lượng bài nghiên cứu sinh bởi AI dễ tạo ra 'tiếng ồn' học thuật nếu thiếu khâu thẩm định sâu của chuyên gia."
+          ],
+          "why": "Góc nhìn tỉnh táo giúp đánh giá đúng năng lực thật của AI trong các lĩnh vực đòi hỏi độ chính xác tuyệt đối như mật mã và bảo mật."
+        },
+        {
+          "id": "ai-grug-brained-ai-developer",
+          "title": "The Grug Brained AI-Developer: Phụ lục thực dụng khi làm việc cùng LLM",
+          "source": "Lobsters",
+          "url": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+          "tag": "AI CODING · ENGINEERING",
+          "summary": "Bài viết theo phong cách 'Grug Brained Developer' nổi tiếng mang đến góc nhìn tối giản, thực dụng khi đưa LLM vào quy trình lập trình: giữ ngữ cảnh gọn, tránh phức tạp hóa hệ thống agent không cần thiết và luôn kiểm soát độ phức tạp của mã nguồn.",
+          "takeaways": [
+            "Độ phức tạp là kẻ thù số một — dùng LLM để sinh thêm lớp trừu tượng thừa thãi chỉ khiến hệ thống khó gỡ lỗi hơn.",
+            "Ưu tiên các bước nhỏ, dễ kiểm chứng thay vì giao phó toàn bộ kiến trúc cho AI."
+          ],
+          "why": "Nhắc nhở đúng lúc cho lập trình viên đang tích hợp AI coding agent vào công việc hằng ngày."
+        },
+        {
+          "id": "ai-vibe-coded-go-wifi-supplicant",
+          "title": "Thực chiến vibe-coding: Tự tạo trình kết nối WiFi viết bằng Go cho gokrazy",
+          "source": "Lobsters",
+          "url": "https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/",
+          "tag": "VIBE CODING · SYSTEMS",
+          "summary": "Tác giả dự án gokrazy chia sẻ trải nghiệm thực tế khi dùng AI hỗ trợ viết một WiFi supplicant bằng Go để đưa thiết bị lên mạng thành công, cho thấy biên độ ứng dụng của vibe-coding khi có kỹ sư hệ thống giàu kinh nghiệm dẫn dắt và kiểm thử.",
+          "takeaways": [
+            "Vibe-coding hiệu quả nhất cho các công cụ hệ thống có mục tiêu rõ ràng, dễ kiểm thử đầu ra thực tế (kết nối được mạng hay không).",
+            "Kinh nghiệm nền tảng của kỹ sư vẫn là yếu tố quyết định để định hướng thiết kế và xử lý các ca lỗi tầng thấp."
+          ],
+          "why": "Một ví dụ thực tế minh họa cách kỹ sư hệ thống tận dụng AI để tăng tốc làm side-project và công cụ hạ tầng."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security & AppSec",
+      "color": "#b45309",
+      "angle": "Chuỗi sự cố hôm nay phơi bày 3 điểm yếu kinh điển của hệ thống production: Docker image chậm vá, lỗi logic nghiệp vụ nạp tiền và lỗ hổng bảo mật được vá âm thầm không CVE.",
+      "items": [
+        {
+          "id": "sec-adminer-pre-auth-rce-docker",
+          "title": "Adminer vá lỗ hổng Pre-Auth RCE nghiêm trọng (CVSS 9.8), nhưng Docker image chính thức vẫn dính lỗi",
+          "source": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+          "tag": "CRITICAL CVE · DOCKER",
+          "summary": "Adminer phát hành bản 6.3.4 để vá lỗ hổng thực thi mã từ xa không cần xác thực (Pre-Auth RCE, điểm 9.8/10) ngay tại trang đăng nhập thông qua luồng xử lý kết nối PostgreSQL. Đáng chú ý, tác giả cảnh báo Docker image chính thức của Adminer hiện vẫn đang đóng gói phiên bản bị ảnh hưởng.",
+          "takeaways": [
+            "Kẻ tấn công không cần tài khoản vẫn có thể chạy mã tùy ý trên máy chủ web nếu để lộ Adminer ra mạng.",
+            "Không chỉ nâng cấp phiên bản ứng dụng, đội ngũ DevOps cần kiểm tra trực tiếp bản build bên trong Docker image hoặc chặn hoàn toàn quyền truy cập công khai tới Adminer."
+          ],
+          "why": "Adminer thường được dev/ops dựng nhanh bằng Docker để quản trị DB — tuyệt đối không để hở ra internet và cần cập nhật ngay."
+        },
+        {
+          "id": "sec-coinbase-deposit-processing-bug",
+          "title": "Tin tặc khai thác lỗi xử lý nạp tiền của Coinbase để đánh cắp quỹ công ty",
+          "source": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+          "tag": "APPSEC · FINTECH LOGIC BUG",
+          "summary": "Coinbase xác nhận kẻ tấn công đã khai thác một lỗ hổng trong quy trình xử lý nạp tiền (deposit processing) để chiếm đoạt một khoản tiền mặt của chính công ty. Sàn giao dịch cho biết lỗ hổng đã được vá, không có xâm nhập hệ thống và tiền của khách hàng không bị ảnh hưởng.",
+          "takeaways": [
+            "Lỗi logic nghiệp vụ (business logic flaw) trong luồng đối soát/nạp tiền vẫn là mục tiêu ưa thích của tin tặc nhắm vào các nền tảng tài chính.",
+            "Cơ chế tách bạch quỹ công ty và quỹ khách hàng cùng hệ thống phát hiện bất thường sớm giúp giới hạn thiệt hại."
+          ],
+          "why": "Bài học trực tiếp về thiết kế idempotency, đối soát và phòng thủ lỗi logic trong hệ thống core banking/fintech."
+        },
+        {
+          "id": "sec-wolfssl-client-cert-bypass-no-cve",
+          "title": "Phát hiện 3 lỗ hổng vượt xác thực chứng chỉ client trong wolfSSL — đã vá nhưng không cấp CVE",
+          "source": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+          "tag": "APPSEC · MTLS & TLS",
+          "summary": "Nhà nghiên cứu bảo mật Abhinav Agarwal công bố 3 cách vượt qua cơ chế xác thực chứng chỉ client (mTLS) trong thư viện wolfSSL, trong đó có lỗi khiến máy chủ nginx sau khi từ chối chứng chỉ ở request đầu lại chấp nhận request tiếp theo do trạng thái tin cậy CA bị thay đổi. Cả 3 lỗi đều đã được vá nhưng không có mã CVE.",
+          "takeaways": [
+            "Lỗi quản lý trạng thái (state) trong bắt tay TLS/mTLS có thể vô hiệu hóa hoàn toàn lớp xác thực hai chiều.",
+            "Việc các dự án vá lỗi bảo mật âm thầm không cấp CVE khiến công cụ quét lỗ hổng tự động (SCA/SBOM) trong CI/CD dễ bỏ sót."
+          ],
+          "why": "Cảnh báo quan trọng cho các hệ thống dùng mTLS và quy trình quản lý phụ thuộc bảo mật (dependency scanning)."
+        },
+        {
+          "id": "sec-zerotier-data-incident",
+          "title": "ZeroTier công bố sự cố bảo mật dữ liệu người dùng",
+          "source": "ZeroTier / Lobsters",
+          "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+          "tag": "INFRASTRUCTURE · INCIDENT",
+          "summary": "Nền tảng mạng ảo hóa (overlay network / VPN) phổ biến trong giới DevOps và homelab là ZeroTier vừa đăng thông báo chính thức về một sự cố bảo mật dữ liệu.",
+          "takeaways": [
+            "Người dùng và đội ngũ vận hành đang dùng ZeroTier nên theo dõi sát thông báo chi tiết từ trang trạng thái của hãng để kiểm tra phạm vi ảnh hưởng.",
+            "Chủ động xoay vòng API token, kiểm tra lại danh sách thiết bị được ủy quyền trong mạng ảo."
+          ],
+          "why": "ZeroTier được nhiều kỹ sư dùng để kết nối máy chủ nội bộ và homelab — cần nắm kịp thời để rà soát an toàn truy cập."
+        }
+      ]
+    },
+    {
+      "id": "fintech",
+      "name": "Fintech & Markets",
+      "color": "#047857",
+      "angle": "Châu Á tăng tốc mạnh mẽ với hạ tầng token hóa tài sản thực (RWA) và liên minh blockchain doanh nghiệp, khép lại một năm 2026 đầy biến động của thị trường crypto.",
+      "items": [
+        {
+          "id": "fin-crypto-12-biggest-stories-2026",
+          "title": "12 sự kiện lớn nhất của thị trường Crypto năm 2026: Từ thị trường gấu của Bitcoin đến vụ hack Binance 6,3 tỷ USD",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+          "tag": "CRYPTO · 2026 RECAP",
+          "summary": "The Block tổng kết 12 dấu mốc định hình toàn bộ ngành tài sản số trong năm 2026, nổi bật là chu kỳ suy giảm của Bitcoin, động thái bán BTC từ Strategy, làn sóng cổ phiếu token hóa và cú sốc an ninh mạng trị giá 6,3 tỷ USD tại Binance.",
+          "takeaways": [
+            "Năm 2026 chứng kiến sự phân hóa mạnh giữa mảng hạ tầng tài chính truyền thống lên chuỗi (tokenized stocks) và rủi ro tập trung tại các sàn lớn.",
+            "Bức tranh tổng quan giúp đánh giá lại khẩu vị rủi ro và chu kỳ thanh khoản trước khi bước sang năm 2027."
+          ],
+          "why": "Tài liệu điểm lại toàn cảnh thị trường tài sản số năm 2026 chỉ trong một bài đọc."
+        },
+        {
+          "id": "fin-asia-tokenization-push-2026",
+          "title": "Làn sóng token hóa tài sản (RWA) tại châu Á tăng tốc mạnh trong năm 2026, Singapore và Hồng Kông dẫn đầu",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-tokenization-push-2026-455761",
+          "tag": "FINTECH · RWA ASIA",
+          "summary": "Singapore và Hồng Kông tiếp tục giữ vai trò đầu tàu tại châu Á trong việc đưa tài sản thực (RWA) lên blockchain và hoàn thiện hạ tầng thanh toán, lưu ký đi kèm dưới khung pháp lý rõ ràng.",
+          "takeaways": [
+            "Trọng tâm của các trung tâm tài chính châu Á đã chuyển từ thử nghiệm sandbox sang triển khai hạ tầng kết nối trực tiếp ngân hàng truyền thống.",
+            "Tạo sức ép cạnh tranh và chuẩn mực tham chiếu cho các thị trường lân cận tại Đông Nam Á."
+          ],
+          "why": "Sát với xu hướng dịch chuyển công nghệ ngân hàng số và hạ tầng thanh toán tại khu vực SEA."
+        },
+        {
+          "id": "fin-xrp-sol-altcoin-etf-flows-2026",
+          "title": "XRP và SOL thống trị dòng vốn ETF altcoin năm 2026, ZEC và HYPE nổi lên làm đối thủ mới",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/markets/2026-12-24-xrp-sol-dominate-altcoin-etf-flows-2026-zec-hype-emerge-new-contenders-448117",
+          "tag": "MARKETS · ETF FLOWS",
+          "summary": "Dù có lịch sử giao dịch ngắn hơn nhiều so với ETF Bitcoin và Ethereum, các quỹ ETF altcoin mới vẫn ghi nhận lực cầu mạnh từ nhà đầu tư trong năm 2026, với dòng tiền tập trung áp đảo vào XRP và SOL cùng sự nổi lên của ZEC và HYPE.",
+          "takeaways": [
+            "Dòng tiền tổ chức qua kênh ETF đang mở rộng vượt ra ngoài cặp BTC/ETH truyền thống.",
+            "Theo dõi dòng vốn ETF altcoin trở thành chỉ báo quan trọng cho thanh khoản và xu hướng giao dịch."
+          ],
+          "why": "Cập nhật nhanh dòng tiền thị trường cho góc nhìn đầu tư và giao dịch tài sản số."
+        },
+        {
+          "id": "fin-sbi-fpt-gelex-vixex-blockchain",
+          "title": "SBI Holdings, FPT, GELEX và VIXEX hợp tác thúc đẩy kinh tế chuỗi khối tại Việt Nam",
+          "source": "Thanh Niên",
+          "url": "https://thanhnien.vn/sbi-holdings-fpt-gelex-va-vixex-hop-tac-thuc-day-kinh-te-chuoi-khoi-185261225194400144.htm",
+          "tag": "VIETNAM · BLOCKCHAIN",
+          "summary": "Tập đoàn tài chính Nhật Bản SBI Holdings bắt tay cùng FPT, GELEX và VIXEX triển khai hợp tác phát triển kinh tế chuỗi khối, hướng tới kết nối nguồn lực quốc tế, chuẩn mực quản trị và năng lực vận hành hạ tầng tài sản số trong nước.",
+          "takeaways": [
+            "Sự tham gia của các định chế lớn như SBI Holdings và FPT cho thấy mảng hạ tầng blockchain/tài sản số tại Việt Nam đang đi vào giai đoạn bài bản hơn.",
+            "Tập trung vào chuẩn hóa quản trị và kinh nghiệm vận hành chuẩn quốc tế."
+          ],
+          "why": "Tín hiệu đáng chú ý về hệ sinh thái fintech và blockchain nội địa ngay trước thềm năm 2027."
+        }
+      ]
+    },
+    {
+      "id": "vn-economy",
+      "name": "Kinh tế & BĐS TP.HCM",
+      "color": "#c83714",
+      "angle": "Áp lực lãi vay cuối năm và khoảng cách giữa thu nhập với giá nhà tiếp tục là bài toán lớn của người mua ở thực tại TP.HCM, đi kèm thay đổi đáng chú ý về giao thông nội đô.",
+      "items": [
+        {
+          "id": "vn-cuoi-nam-lai-vay-cao-kho-tiep-can-von",
+          "title": "Cuối năm, lãi vay duy trì mức cao và vẫn khó tiếp cận vốn do nhiều ngân hàng cạn room",
+          "source": "Thanh Niên",
+          "url": "https://thanhnien.vn/cuoi-nam-lai-vay-cao-van-kho-tiep-can-von-185261225213952844.htm",
+          "tag": "TÍN DỤNG · LÃI SUẤT",
+          "summary": "Trong những ngày cuối năm 2026, nhu cầu vay vốn cấp bách của người dân và doanh nghiệp gặp khó khăn trong việc giải ngân ngay do hạn mức (room) tín dụng tại nhiều ngân hàng đã chạm trần, trong khi mặt bằng lãi suất cho vay vẫn neo cao.",
+          "takeaways": [
+            "Người có kế hoạch vay mua nhà hoặc giải ngân cuối năm cần tính trước độ trễ hồ sơ sang đầu quý 1/2027 khi room tín dụng mới được cấp.",
+            "Lãi suất vay chưa có dấu hiệu hạ nhiệt nhanh trong ngắn hạn."
+          ],
+          "why": "Tác động trực tiếp đến kế hoạch tài chính và thời điểm chốt vay mua nhà."
+        },
+        {
+          "id": "vn-thu-nhap-tang-giac-mo-an-cu-xa-tam-voi",
+          "title": "Thu nhập người lao động tăng gần 10%, nhưng giấc mơ an cư đô thị vẫn xa tầm với",
+          "source": "CafeF",
+          "url": "https://cafef.vn/thu-nhap-cua-nguoi-lao-dong-tang-nhung-giac-mo-an-cu-van-xa-tam-voi-188261225195016711.chn",
+          "tag": "BĐS Ở THỰC · TP.HCM",
+          "summary": "Dù thu nhập của người lao động Việt Nam cải thiện gần 10% trong 9 tháng năm 2026, tốc độ tăng này vẫn bị bỏ xa bởi mặt bằng giá nhà tại TP.HCM và Hà Nội, khiến khoảng cách giữa khả năng tích lũy và giá mua nhà ngày càng nới rộng.",
+          "takeaways": [
+            "Mức tăng thu nhập tuyến tính không đủ bù đắp tốc độ tăng giá BĐS đô thị trung tâm và cận trung tâm.",
+            "Bài toán an cư của người mua ở thực đòi hỏi chiến lược tích lũy kỷ luật, chọn phân khúc vừa túi tiền và kiểm soát tỷ lệ vay an toàn."
+          ],
+          "why": "Phản ánh sát thực tế thị trường nhà ở cho người trẻ làm công ăn lương tại TP.HCM."
+        },
+        {
+          "id": "vn-4-ty-mua-nha-cu-hay-chung-cu-moi",
+          "title": "Có 4 tỷ đồng tại đô thị lớn: Nên mua nhà cũ cải tạo hay chọn chung cư mới?",
+          "source": "VnExpress",
+          "url": "https://vnexpress.net/co-4-ty-dong-nen-mua-nha-cu-hay-chung-cu-moi-5159925.html",
+          "tag": "TÀI CHÍNH CÁ NHÂN · MUA NHÀ",
+          "summary": "Chuyên gia phân tích bài toán quen thuộc với ngân sách khoảng 4 tỷ đồng: chọn mua nhà phố/nhà hẻm cũ để sửa chữa chưa chắc tiết kiệm hơn mua chung cư mới, do rủi ro đội chi phí cải tạo, phát sinh kỹ thuật và giá nhân công/vật tư tăng cao dịp cuối năm.",
+          "takeaways": [
+            "Nhà cũ cần dự phòng biên độ chi phí sửa chữa và pháp lý/kết cấu kỹ lưỡng, tránh vượt ngân sách ban đầu.",
+            "Chung cư mới cho dòng tiền dự toán rõ ràng hơn và tiện ích sống đồng bộ, phù hợp gia đình trẻ ưu tiên ổn định."
+          ],
+          "why": "Góc nhìn thực tế, dễ áp dụng cho quyết định chọn loại hình nhà ở thực trong tầm giá phổ biến."
+        },
+        {
+          "id": "vn-ham-thu-thiem-cam-xe-4-dem",
+          "title": "Hầm Thủ Thiêm cấm toàn bộ xe trong 4 đêm liên tiếp để kiểm định kết cấu sau 15 năm khai thác",
+          "source": "CafeF",
+          "url": "https://cafef.vn/ham-thu-thiem-cam-toan-bo-xe-trong-4-dem-188261225200012762.chn",
+          "tag": "HẠ TẦNG · TP.HCM",
+          "summary": "Đường hầm vượt sông Sài Gòn (hầm Thủ Thiêm) sẽ cấm toàn bộ phương tiện lưu thông trong 4 đêm liên tiếp nhằm phục vụ công tác kiểm định kết cấu và khả năng chịu lực sau 15 năm đưa vào vận hành.",
+          "takeaways": [
+            "Người dân di chuyển giữa khu Đông (TP. Thủ Đức) và trung tâm Quận 1 vào khung giờ đêm cần chủ động đổi lộ trình qua cầu Ba Son hoặc cầu Thủ Thiêm.",
+            "Đợt kiểm định định kỳ nhằm bảo đảm an toàn vận hành dài hạn cho trục giao thông huyết mạch của thành phố."
+          ],
+          "why": "Thông tin hạ tầng thiết thực hằng ngày cho người sống và di chuyển tại TP.HCM."
+        }
+      ]
+    }
+  ]
+}
