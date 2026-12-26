@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Brief · 2026-12-27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-2: #f3efe8;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e0d8;
+      --brand: #c83714;
+      --backdrop: rgba(15, 15, 18, 0.45);
+    }
+    [data-theme="dark"] {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2c2c32;
+      --brand: #ef532c;
+      --backdrop: rgba(0, 0, 0, 0.65);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .strip {
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .masthead { border-bottom: 2px solid var(--text); padding: 18px 0; }
+    .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-name { font-family: 'Newsreader', Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-date { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-input, .archive-select, .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .search-input { width: 190px; }
+    .theme-btn { cursor: pointer; font-weight: 500; }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; padding: 16px 0 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all .15s ease;
+    }
+    .pill:hover { border-color: var(--text); color: var(--text); }
+    .pill.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--brand)); }
+    .brief-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 14px 0 22px;
+    }
+    .brief-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      color: var(--brand); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .brief-box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .cover {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .cover:hover { border-color: var(--brand); }
+    .cover-eyebrow {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .kicker-accent { color: var(--brand); }
+    .mono-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 4px; color: var(--muted); }
+    .cover-title { font-family: 'Newsreader', Georgia, serif; font-size: 28px; line-height: 1.25; margin: 0 0 12px; }
+    .cover-summary { margin: 0 0 12px; font-size: 15px; color: var(--text); }
+    .cover-why {
+      margin: 0 0 14px; font-size: 13.5px; color: var(--muted);
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .cover-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); }
+    .topic-section { margin-bottom: 30px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .section-bar { width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+    .section-head h2 { font-family: 'Newsreader', Georgia, serif; font-size: 22px; margin: 0; }
+    .section-count { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .section-angle { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); font-style: italic; }
+    .story-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .story-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .story-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    .story-tag { color: var(--accent); font-weight: 600; }
+    .story-source { color: var(--muted); }
+    .story-title { margin: 0; font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+    .story-summary { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+    .story-more { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .is-hidden { display: none !important; }
+
+    /* Large Centered Reader Modal */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity .2s ease; z-index: 40;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 50%; left: 50%;
+      width: min(980px, 94vw); height: min(90vh, 880px);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transform: translate(-50%, -48%) scale(0.97);
+      opacity: 0; pointer-events: none;
+      transition: transform .2s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+      z-index: 50; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,.28);
+    }
+    .drawer.is-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1; pointer-events: auto;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 28px; border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+    .drawer-close {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+    .drawer-body { padding: 30px 36px 40px; overflow-y: auto; flex: 1; max-width: 820px; width: 100%; margin: 0 auto; }
+    .drawer-title {
+      font-family: 'Newsreader', Georgia, serif; font-size: 32px; line-height: 1.24; margin: 0 0 20px;
+    }
+    .drawer-block { margin-bottom: 24px; }
+    .drawer-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 8px;
+    }
+    .drawer-tldr { margin: 0; font-size: 16.5px; line-height: 1.7; color: var(--text); }
+    .drawer-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.65; }
+    .drawer-why {
+      background: var(--surface-2); border-left: 4px solid var(--drawer-accent, var(--brand));
+      padding: 16px 18px; border-radius: 0 8px 8px 0; font-size: 15.5px; line-height: 1.65; margin: 0;
+    }
+    .drawer-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 28px;
+      border-top: 1px solid var(--border); background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .drawer { width: 96vw; height: 92vh; border-radius: 10px; }
+      .drawer-head, .drawer-actions { padding: 12px 16px; }
+      .drawer-body { padding: 20px 18px 28px; }
+      .drawer-title { font-size: 24px; }
+    }
+    .btn-primary, .btn-secondary {
+      border-radius: 6px; padding: 8px 14px; font-size: 13px; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <div>PERSONAL MORNING JOURNAL / ISSUE 2026-12-27 / DAILY · 06:30 ICT</div>
+      <div>CURATED BY ATOM FOR BIGBOSS</div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Daily Brief</span>
+        <span class="brand-date">Chủ Nhật, 27/12/2026</span>
+      </a>
+      <div class="tools">
+        <input class="search-input" type="search" id="searchBox" placeholder="Tìm nhanh (Ctrl+K)...">
+        <select class="archive-select" id="archiveSelect" aria-label="Chọn ngày"><option value="2026-12-27" selected>2026-12-27</option>
+<option value="2026-12-26" >2026-12-26</option>
+<option value="2026-12-25" >2026-12-25</option>
+<option value="2026-12-24" >2026-12-24</option>
+<option value="2026-12-23" >2026-12-23</option>
+<option value="2026-12-22" >2026-12-22</option>
+<option value="2026-12-21" >2026-12-21</option>
+<option value="2026-12-20" >2026-12-20</option>
+<option value="2026-12-19" >2026-12-19</option>
+<option value="2026-12-18" >2026-12-18</option>
+<option value="2026-12-17" >2026-12-17</option>
+<option value="2026-12-16" >2026-12-16</option>
+<option value="2026-12-15" >2026-12-15</option>
+<option value="2026-12-14" >2026-12-14</option>
+<option value="2026-12-13" >2026-12-13</option>
+<option value="2026-12-12" >2026-12-12</option>
+<option value="2026-12-11" >2026-12-11</option>
+<option value="2026-12-10" >2026-12-10</option>
+<option value="2026-12-09" >2026-12-09</option>
+<option value="2026-12-08" >2026-12-08</option></select>
+        <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pills" role="tablist"><button class="pill is-active" data-filter="all">Tất cả</button>
+<button class="pill" data-filter="engineering" style="--dot:#1d4ed8"><span class="pill-dot"></span>Engineering &amp; DevOps</button>
+<button class="pill" data-filter="ai" style="--dot:#7c3aed"><span class="pill-dot"></span>AI, Agents &amp; Robotics</button>
+<button class="pill" data-filter="security" style="--dot:#b45309"><span class="pill-dot"></span>Security &amp; AppSec</button>
+<button class="pill" data-filter="fintech" style="--dot:#047857"><span class="pill-dot"></span>Fintech &amp; Markets</button>
+<button class="pill" data-filter="vn-economy" style="--dot:#c83714"><span class="pill-dot"></span>Kinh tế &amp; BĐS TP.HCM</button></div>
+
+    <section class="brief-box" aria-label="Tóm tắt 60 giây">
+      <div class="brief-kicker">Tóm tắt 60 giây</div>
+      <ul><li>Cover Story (System Design &amp; JVM): Netflix chia sẻ 5 năm hợp nhất hạ tầng ML inference xử lý 1 triệu request/giây trên 300+ model — rút inference khỏi JVM, thay router Switchboard bằng Lightbulb và mở rộng sang Kubernetes cho các model lớn hơn 1 node 8 GPU.</li>
+<li>Security &amp; Linux Infrastructure: Google phát hiện backdoor tồn tại suốt 1 năm trong gói Anacron trên Debian, Ubuntu và Kali Linux cho phép leo thang đặc quyền root; Proxmox VE dính lỗ hổng CVE-2026-157312 cho phép user container console chạy lệnh root trên máy chủ host.</li>
+<li>AI &amp; Open Models: Báo cáo của Epoch AI chỉ ra các mô hình mã nguồn mở chạy vừa trên laptop đang đuổi kịp AI tuyến đầu (frontier AI) với độ trễ chỉ khoảng 11 tháng; cộng đồng lập trình bàn luận sôi nổi về việc Claude Opus 5.6 quá cứng nhắc với guardrails.</li>
+<li>Fintech &amp; Crypto: Dữ liệu on-chain hé lộ vụ hack ngày Giáng sinh khiến Coinbase mất tới 86 triệu USD — vượt cả lợi nhuận hoạt động quý trước dù sàn từng nói thiệt hại &#x27;nhỏ&#x27;; WSJ tiết lộ tin tặc Triều Tiên từng xâm nhập máy tính 2 lãnh đạo Binance trước vụ trộm 6,3 tỷ USD.</li>
+<li>Kinh tế &amp; BĐS TP.HCM: Bộ Xây dựng ghi nhận giá chung cư bắt đầu hạ nhiệt 5–15% khi nguồn cung tăng; lãi suất tiết kiệm online chạm mốc 7,1%/năm trong khi NHNN phải bơm ròng hơn 36.555 tỷ đồng hỗ trợ thanh khoản cuối năm; TP.HCM tìm nhà đầu tư cho tổ hợp ngầm dưới Công viên Lê Văn Tám.</li></ul>
+    </section>
+
+    <article class="cover" data-topic="engineering" data-article-id="cover-netflix-one-infrastructure-every-model" tabindex="0" role="button">
+      <div class="cover-eyebrow">
+        <span class="kicker-accent">COVER STORY · #1</span>
+        <span class="mono-tag">Engineering &amp; DevOps</span>
+        <span class="mono-tag">MUST-READ · SYSTEM DESIGN &amp; JVM</span>
+        <span class="mono-tag">InfoQ</span>
+      </div>
+      <h1 class="cover-title">Netflix tại QCon AI NY 2026: Hợp nhất 300+ model trên một hạ tầng 1 triệu req/s và lý do rút inference khỏi JVM</h1>
+      <p class="cover-summary">Tại QCon AI New York 2026, đội ngũ kỹ sư Netflix chia sẻ hành trình 5 năm hợp nhất toàn bộ hệ thống suy luận máy học (ML inference) về một nền tảng duy nhất, hiện phục vụ khoảng 1 triệu yêu cầu mỗi giây cho hơn 300 mô hình. Kiến trúc mới đánh dấu bước chuyển lớn: tách phần inference ra khỏi JVM, thay thế bộ định tuyến Switchboard cũ bằng Lightbulb và bổ sung backend Kubernetes cho các mô hình quá lớn không thể nằm gọn trên một node 8 GPU.</p>
+      <p class="cover-why"><strong>Vì sao đáng chú ý:</strong> Case study thực chiến cực giá trị cho kỹ sư Java/JVM và DevOps khi đối mặt bài toán tách workload nặng khỏi JVM và vận hành hệ thống phân tán quy mô lớn trên Kubernetes.</p>
+      <span class="cover-link">Đọc phân tích chi tiết →</span>
+    </article>
+
+    
+        <section class="topic-section" data-topic="engineering" style="--accent:#1d4ed8">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Engineering &amp; DevOps</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Xu hướng tối ưu hạ tầng cấp thấp bằng Rust/C++, tìm giải pháp thay thế nhẹ hơn cho Nix và những đánh đổi thực tế khi vận hành DNSSEC.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="eng-cloudflare-infire-rust-inference" data-search="cloudflare mã nguồn mở infire: engine suy luận llm viết bằng rust tối ưu hiệu suất gpu cloudflare vừa mở mã nguồn infire — engine chạy suy luận llm viết bằng rust được xây dựng cho workers ai nhằm tăng mức độ tận dụng gpu, giảm chi phí vận hành và nâng cao thông lượng mà không đánh đổi độ trễ. dù chưa hỗ trợ các kiến trúc llm mới nhất, dự án được công bố như một bản cài đặt tham chiếu (reference implementation) chất lượng cao. infoq" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">RUST · INFRASTRUCTURE</span>
+                <span class="story-source">InfoQ</span>
+              </div>
+              <h3 class="story-title">Cloudflare mã nguồn mở Infire: Engine suy luận LLM viết bằng Rust tối ưu hiệu suất GPU</h3>
+              <p class="story-summary">Cloudflare vừa mở mã nguồn Infire — engine chạy suy luận LLM viết bằng Rust được xây dựng cho Workers AI nhằm tăng mức độ tận dụng GPU, giảm chi phí vận hành và nâng cao thông lượng mà không đánh đổi độ trễ. Dù chưa hỗ trợ các kiến trúc LLM mới nhất, dự án được công bố như một bản cài đặt tham chiếu (reference implementation) chất lượng cao.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-namios-nix-alternative" data-search="namios: giải pháp thay thế đơn giản và nhanh hơn cho nix thu hút cộng đồng devops dự án namios gây chú ý mạnh trên hacker news (hơn 300 điểm) khi đặt mục tiêu giải quyết bài toán môi trường phát triển và đóng gói tái lập (reproducible builds) tương tự nix nhưng với độ phức tạp thấp hơn và tốc độ nhanh hơn. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">DEVOPS · BUILD &amp; ENV</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Namios: Giải pháp thay thế đơn giản và nhanh hơn cho Nix thu hút cộng đồng DevOps</h3>
+              <p class="story-summary">Dự án Namios gây chú ý mạnh trên Hacker News (hơn 300 điểm) khi đặt mục tiêu giải quyết bài toán môi trường phát triển và đóng gói tái lập (reproducible builds) tương tự Nix nhưng với độ phức tạp thấp hơn và tốc độ nhanh hơn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-ftlc-compiler" data-search="faster than light compiler (ftlc): cách tiếp cận tăng tốc biên dịch c/c++ cực đại dự án ftlc trình bày kiến trúc trình biên dịch c/c++ tập trung tối đa vào tốc độ biên dịch, khơi dậy cuộc thảo luận sôi nổi về hiệu năng toolchain, bộ nhớ đệm và kiến trúc compiler hiện đại. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">SYSTEMS · COMPILERS</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Faster Than Light Compiler (FTLC): Cách tiếp cận tăng tốc biên dịch C/C++ cực đại</h3>
+              <p class="story-summary">Dự án FTLC trình bày kiến trúc trình biên dịch C/C++ tập trung tối đa vào tốc độ biên dịch, khơi dậy cuộc thảo luận sôi nổi về hiệu năng toolchain, bộ nhớ đệm và kiến trúc compiler hiện đại.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="eng-drop-dnssec" data-search="vì sao tác giả quyết định tắt dnssec cho hệ thống web cá nhân bài viết phân tích thực tế vận hành khiến tác giả phải từ bỏ dnssec: rủi ro gián đoạn dịch vụ (outage) do lỗi xoay khóa hoặc lệch cấu hình cao hơn nhiều so với lợi ích bảo mật thực tế trong bối cảnh https/tls và certificate transparency đã phổ biến. hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">NETWORKING · OPERATIONS</span>
+                <span class="story-source">Hacker News</span>
+              </div>
+              <h3 class="story-title">Vì sao tác giả quyết định tắt DNSSEC cho hệ thống web cá nhân</h3>
+              <p class="story-summary">Bài viết phân tích thực tế vận hành khiến tác giả phải từ bỏ DNSSEC: rủi ro gián đoạn dịch vụ (outage) do lỗi xoay khóa hoặc lệch cấu hình cao hơn nhiều so với lợi ích bảo mật thực tế trong bối cảnh HTTPS/TLS và Certificate Transparency đã phổ biến.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="ai" style="--accent:#7c3aed">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>AI, Agents &amp; Robotics</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Khoảng cách giữa mô hình mở chạy local và frontier AI rút ngắn chỉ còn 11 tháng, trong khi cộng đồng kỹ thuật bắt đầu phàn nàn về sự cứng nhắc quá mức của các mô hình đóng mới.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="ai-epoch-laptop-open-models-11-months" data-search="epoch ai: mô hình mã nguồn mở chạy trên laptop chỉ còn đi sau frontier ai khoảng 11 tháng phân tích dữ liệu từ epoch ai cho thấy năng lực của các mô hình ai tuyến đầu (frontier models) thường xuất hiện trở lại dưới dạng mô hình mã nguồn mở có thể chạy trực tiếp trên laptop chỉ sau khoảng 11 tháng. epoch ai / hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">OPEN MODELS · BENCHMARK</span>
+                <span class="story-source">Epoch AI / Hacker News</span>
+              </div>
+              <h3 class="story-title">Epoch AI: Mô hình mã nguồn mở chạy trên laptop chỉ còn đi sau Frontier AI khoảng 11 tháng</h3>
+              <p class="story-summary">Phân tích dữ liệu từ Epoch AI cho thấy năng lực của các mô hình AI tuyến đầu (frontier models) thường xuất hiện trở lại dưới dạng mô hình mã nguồn mở có thể chạy trực tiếp trên laptop chỉ sau khoảng 11 tháng.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-opus-5-6-guardrails-productivity" data-search="tranh cãi quanh claude opus 5.6: thông minh nhất nhưng bị &#x27;ám ảnh&#x27; luật lệ làm giảm năng suất sholto douglas (anthropic) thừa nhận opus 5.6 rất mạnh nhưng lại quá cứng nhắc về quy tắc và guardrails, trở thành rào cản lớn nhất với năng suất nội bộ. cùng lúc đó, một bài cảnh báo trên reddit/hn (gần 500 điểm) khuyên người dùng opus 5.6 nên kiểm tra lại các dự án và skill của mình bằng nhà cung cấp khác. simon willison / hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI AGENTS · CLAUDE</span>
+                <span class="story-source">Simon Willison / Hacker News</span>
+              </div>
+              <h3 class="story-title">Tranh cãi quanh Claude Opus 5.6: Thông minh nhất nhưng bị &#x27;ám ảnh&#x27; luật lệ làm giảm năng suất</h3>
+              <p class="story-summary">Sholto Douglas (Anthropic) thừa nhận Opus 5.6 rất mạnh nhưng lại quá cứng nhắc về quy tắc và guardrails, trở thành rào cản lớn nhất với năng suất nội bộ. Cùng lúc đó, một bài cảnh báo trên Reddit/HN (gần 500 điểm) khuyên người dùng Opus 5.6 nên kiểm tra lại các dự án và skill của mình bằng nhà cung cấp khác.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-56-neurons-buffer-overflow-qwen3" data-search="chỉ 56 nơ-ron quyết định khả năng phát hiện lỗi tràn bộ đệm trong qwen3-32b một nghiên cứu về khả năng diễn giải cơ chế (mechanistic interpretability) chỉ ra rằng trong mô hình qwen3-32b, chỉ khoảng 56 nơ-ron đảm nhiệm phần lớn việc nhận diện lỗ hổng buffer overflow trong mã nguồn. lesswrong / hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">INTERPRETABILITY · APPSEC</span>
+                <span class="story-source">LessWrong / Hacker News</span>
+              </div>
+              <h3 class="story-title">Chỉ 56 nơ-ron quyết định khả năng phát hiện lỗi tràn bộ đệm trong Qwen3-32B</h3>
+              <p class="story-summary">Một nghiên cứu về khả năng diễn giải cơ chế (mechanistic interpretability) chỉ ra rằng trong mô hình Qwen3-32B, chỉ khoảng 56 nơ-ron đảm nhiệm phần lớn việc nhận diện lỗ hổng buffer overflow trong mã nguồn.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="ai-simon-willison-datasette-claude-code" data-search="quy trình build và phát hành plugin tự động kết hợp github actions và claude code simon willison chia sẻ toàn bộ quy trình thực tế từ lúc khởi tạo dự án bằng cookiecutter template, viết code với sự hỗ trợ của claude code đến đóng gói và phát hành tự động lên pypi qua github actions. simon willison" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">AI CODING · WORKFLOW</span>
+                <span class="story-source">Simon Willison</span>
+              </div>
+              <h3 class="story-title">Quy trình build và phát hành plugin tự động kết hợp GitHub Actions và Claude Code</h3>
+              <p class="story-summary">Simon Willison chia sẻ toàn bộ quy trình thực tế từ lúc khởi tạo dự án bằng cookiecutter template, viết code với sự hỗ trợ của Claude Code đến đóng gói và phát hành tự động lên PyPI qua GitHub Actions.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="security" style="--accent:#b45309">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Security &amp; AppSec</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Cảnh báo đỏ cho hạ tầng Linux và ảo hóa: backdoor 1 năm tuổi trên Debian/Ubuntu, lỗi thoát container trên Proxmox VE và sự cố rò rỉ dữ liệu thẻ tại cổng thanh toán châu Âu.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="sec-google-anacron-backdoor-debian-ubuntu" data-search="google phát hiện backdoor tồn tại suốt 1 năm trong gói anacron ảnh hưởng debian, ubuntu và kali linux các nhà nghiên cứu bảo mật của google vừa phát hiện một cửa hậu (backdoor) được cài cắm từ một năm trước trong gói anacron của debian, ảnh hưởng lan rộng sang ubuntu và kali linux. lỗ hổng cho phép kẻ tấn công có quyền hạn chế trên hệ thống leo thang đặc quyền lên mức root. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRITICAL · LINUX SUPPLY CHAIN</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Google phát hiện backdoor tồn tại suốt 1 năm trong gói Anacron ảnh hưởng Debian, Ubuntu và Kali Linux</h3>
+              <p class="story-summary">Các nhà nghiên cứu bảo mật của Google vừa phát hiện một cửa hậu (backdoor) được cài cắm từ một năm trước trong gói Anacron của Debian, ảnh hưởng lan rộng sang Ubuntu và Kali Linux. Lỗ hổng cho phép kẻ tấn công có quyền hạn chế trên hệ thống leo thang đặc quyền lên mức root.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-proxmox-ve-cve-2026-157312" data-search="lỗ hổng proxmox ve (cve-2026-157312) cho phép user container console chạy lệnh root trên máy chủ host lỗ hổng nghiêm trọng cve-2026-157312 liên quan đến thành phần `spiceterm` trên proxmox ve cho phép người dùng có quyền truy cập console của container thực thi lệnh trực tiếp dưới quyền root trên máy chủ vật lý (host). stepsecurity / hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CVE · VIRTUALIZATION</span>
+                <span class="story-source">StepSecurity / Hacker News</span>
+              </div>
+              <h3 class="story-title">Lỗ hổng Proxmox VE (CVE-2026-157312) cho phép user container console chạy lệnh root trên máy chủ host</h3>
+              <p class="story-summary">Lỗ hổng nghiêm trọng CVE-2026-157312 liên quan đến thành phần `spiceterm` trên Proxmox VE cho phép người dùng có quyền truy cập console của container thực thi lệnh trực tiếp dưới quyền root trên máy chủ vật lý (host).</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-nexi-payment-breach-cvv" data-search="tập đoàn thanh toán nexi bị xâm nhập, lộ dữ liệu thẻ và cả mã cvv của khoảng 42.000 giao dịch tập đoàn thanh toán ý nexi xác nhận phát hiện truy cập trái phép vào hệ thống từ ngày 10/12/2026, khiến tin tặc đánh cắp dữ liệu của khoảng 42.000 giao dịch thanh toán, bao gồm thông tin thẻ và một số trường hợp lộ cả mã bảo mật cvv. the hacker news" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BREACH · PAYMENTS &amp; PCI-DSS</span>
+                <span class="story-source">The Hacker News</span>
+              </div>
+              <h3 class="story-title">Tập đoàn thanh toán Nexi bị xâm nhập, lộ dữ liệu thẻ và cả mã CVV của khoảng 42.000 giao dịch</h3>
+              <p class="story-summary">Tập đoàn thanh toán Ý Nexi xác nhận phát hiện truy cập trái phép vào hệ thống từ ngày 10/12/2026, khiến tin tặc đánh cắp dữ liệu của khoảng 42.000 giao dịch thanh toán, bao gồm thông tin thẻ và một số trường hợp lộ cả mã bảo mật CVV.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="sec-orlando-health-ai-artex-attack" data-search="orlando health xác nhận hệ thống it bị đánh sập bởi cuộc tấn công mạng dùng ai mang tên artex hệ thống y tế orlando health (florida, mỹ) xác nhận sự cố gián đoạn diện rộng gần đây bắt nguồn từ cuộc tấn công mạng artex có sử dụng ai, buộc tổ chức này phải ngắt kết nối toàn bộ hạ tầng it để cô lập thiệt hại. bleepingcomputer" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">THREAT INTEL · AI ATTACK</span>
+                <span class="story-source">BleepingComputer</span>
+              </div>
+              <h3 class="story-title">Orlando Health xác nhận hệ thống IT bị đánh sập bởi cuộc tấn công mạng dùng AI mang tên ARTEX</h3>
+              <p class="story-summary">Hệ thống y tế Orlando Health (Florida, Mỹ) xác nhận sự cố gián đoạn diện rộng gần đây bắt nguồn từ cuộc tấn công mạng ARTEX có sử dụng AI, buộc tổ chức này phải ngắt kết nối toàn bộ hạ tầng IT để cô lập thiệt hại.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="fintech" style="--accent:#047857">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Fintech &amp; Markets</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Tiết lộ chấn động về thiệt hại thật của Coinbase và hậu trường vụ hack Binance 6,3 tỷ USD; thị trường chứng khoán Việt Nam đón đợt hợp nhất mới trên HoSE.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="fin-coinbase-86m-christmas-hack" data-search="dữ liệu on-chain: coinbase mất tới 86 triệu usd trong vụ hack giáng sinh, vượt cả lợi nhuận hoạt động quý trước trái với tuyên bố ban đầu rằng chỉ mất &#x27;một khoản nhỏ&#x27; tiền quỹ công ty do lỗi xử lý nạp tiền, dữ liệu on-chain mới nhất cho thấy coinbase thực tế đã bị rút hơn 86 triệu usd trong ngày giáng sinh — con số lớn hơn toàn bộ lợi nhuận hoạt động quý gần nhất của sàn. các giao dịch rút tiền có dấu hiệu đã được kẻ tấn công diễn tập từ nhiều ngày trước. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · EXPLOIT</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">Dữ liệu on-chain: Coinbase mất tới 86 triệu USD trong vụ hack Giáng sinh, vượt cả lợi nhuận hoạt động quý trước</h3>
+              <p class="story-summary">Trái với tuyên bố ban đầu rằng chỉ mất &#x27;một khoản nhỏ&#x27; tiền quỹ công ty do lỗi xử lý nạp tiền, dữ liệu on-chain mới nhất cho thấy Coinbase thực tế đã bị rút hơn 86 triệu USD trong ngày Giáng sinh — con số lớn hơn toàn bộ lợi nhuận hoạt động quý gần nhất của sàn. Các giao dịch rút tiền có dấu hiệu đã được kẻ tấn công diễn tập từ nhiều ngày trước.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-binance-executives-breached-wsj" data-search="wsj: tin tặc triều tiên xâm nhập máy tính 2 lãnh đạo binance trước vụ trộm lịch sử 6,3 tỷ usd theo điều tra của wall street journal, nhóm tin tặc triều tiên đã xâm nhập thành công vào máy tính của hai lãnh đạo cấp cao binance trước khi một nhóm khác thực hiện vụ đánh cắp 6,3 tỷ usd. tin tặc cũng tiếp cận được dữ liệu nhạy cảm của nhà đầu tư, nhà sáng lập và nhân sự nhiều công ty crypto khác bao gồm tether. the block" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CRYPTO · SECURITY</span>
+                <span class="story-source">The Block</span>
+              </div>
+              <h3 class="story-title">WSJ: Tin tặc Triều Tiên xâm nhập máy tính 2 lãnh đạo Binance trước vụ trộm lịch sử 6,3 tỷ USD</h3>
+              <p class="story-summary">Theo điều tra của Wall Street Journal, nhóm tin tặc Triều Tiên đã xâm nhập thành công vào máy tính của hai lãnh đạo cấp cao Binance trước khi một nhóm khác thực hiện vụ đánh cắp 6,3 tỷ USD. Tin tặc cũng tiếp cận được dữ liệu nhạy cảm của nhà đầu tư, nhà sáng lập và nhân sự nhiều công ty crypto khác bao gồm Tether.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-hose-adds-22-hnx-stocks" data-search="hose bổ sung 22 cổ phiếu từ hnx vào bảng chính (prime board) từ ngày 28/12 từ ngày 28/12, sở giao dịch chứng khoán tp.hcm (hose) chính thức đưa 22 cổ phiếu từ sàn hnx vào bảng chính (prime board) sau quá trình hợp nhất, chiếm hơn 7% tổng số mã từng giao dịch trên sàn hà nội. vnexpress kinh doanh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">CHỨNG KHOÁN VN · HOSE</span>
+                <span class="story-source">VnExpress Kinh doanh</span>
+              </div>
+              <h3 class="story-title">HoSE bổ sung 22 cổ phiếu từ HNX vào bảng chính (Prime Board) từ ngày 28/12</h3>
+              <p class="story-summary">Từ ngày 28/12, Sở Giao dịch Chứng khoán TP.HCM (HoSE) chính thức đưa 22 cổ phiếu từ sàn HNX vào bảng chính (prime board) sau quá trình hợp nhất, chiếm hơn 7% tổng số mã từng giao dịch trên sàn Hà Nội.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="fin-trump-bill-curb-china-ai-chips" data-search="tổng thống trump sắp ký luật siết chặt hơn nữa quyền tiếp cận chip ai mỹ của trung quốc mỹ chuẩn bị ban hành đạo luật mới nhằm thu hẹp thêm khả năng tiếp cận chip ai tiên tiến của trung quốc, trong bối cảnh bắc kinh cũng đang cân nhắc mở rộng lệnh hạn chế — thậm chí cấm hoàn toàn — xuất khẩu đất hiếm. tech in asia" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">VĨ MÔ · GEOPOLITICS</span>
+                <span class="story-source">Tech in Asia</span>
+              </div>
+              <h3 class="story-title">Tổng thống Trump sắp ký luật siết chặt hơn nữa quyền tiếp cận chip AI Mỹ của Trung Quốc</h3>
+              <p class="story-summary">Mỹ chuẩn bị ban hành đạo luật mới nhằm thu hẹp thêm khả năng tiếp cận chip AI tiên tiến của Trung Quốc, trong bối cảnh Bắc Kinh cũng đang cân nhắc mở rộng lệnh hạn chế — thậm chí cấm hoàn toàn — xuất khẩu đất hiếm.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+        <section class="topic-section" data-topic="vn-economy" style="--accent:#c83714">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <span class="section-bar"></span>
+              <h2>Kinh tế &amp; BĐS TP.HCM</h2>
+            </div>
+            <span class="section-count">4 tin</span>
+          </div>
+          <p class="section-angle">Giá nhà bắt đầu có tín hiệu hạ nhiệt theo báo cáo Bộ Xây dựng, nhưng áp lực lãi suất huy động tăng lên 7,1% và thanh khoản cuối năm vẫn là bài toán cần theo sát với người mua ở thực.</p>
+          <div class="story-grid">
+            
+            <article class="story-card" data-article-id="vn-housing-prices-cool-down-2026" data-search="bộ xây dựng: nguồn cung tăng giúp giá chung cư bắt đầu hạ nhiệt 5–15%, nhà riêng và đất nền giảm 10–20% theo ghi nhận của bộ xây dựng, nhờ nguồn cung nhà ở xã hội hoàn thành trong năm 2026 và vượt chỉ tiêu nhà ở cho thuê, mặt bằng giá bất động sản đã bước đầu hạ nhiệt: phân khúc chung cư giảm khoảng 5–15%, còn nhà ở riêng lẻ và đất nền giảm 10–20%. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">BĐS · GIÁ NHÀ Ở THỰC</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">Bộ Xây dựng: Nguồn cung tăng giúp giá chung cư bắt đầu hạ nhiệt 5–15%, nhà riêng và đất nền giảm 10–20%</h3>
+              <p class="story-summary">Theo ghi nhận của Bộ Xây dựng, nhờ nguồn cung nhà ở xã hội hoàn thành trong năm 2026 và vượt chỉ tiêu nhà ở cho thuê, mặt bằng giá bất động sản đã bước đầu hạ nhiệt: phân khúc chung cư giảm khoảng 5–15%, còn nhà ở riêng lẻ và đất nền giảm 10–20%.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-sbv-injects-36555-billion-omo" data-search="nhnn bơm ròng hơn 36.555 tỷ đồng trong tuần qua để giải nhiệt thanh khoản cuối năm trong tuần từ 21 đến 25/12, ngân hàng nhà nước đã bơm ròng 36.555,48 tỷ đồng qua kênh thị trường mở (omo) khi lãi suất liên ngân hàng tăng mạnh do nhu cầu thanh khoản cao điểm cuối năm. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">TIỀN TỆ · THANH KHOẢN</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">NHNN bơm ròng hơn 36.555 tỷ đồng trong tuần qua để giải nhiệt thanh khoản cuối năm</h3>
+              <p class="story-summary">Trong tuần từ 21 đến 25/12, Ngân hàng Nhà nước đã bơm ròng 36.555,48 tỷ đồng qua kênh thị trường mở (OMO) khi lãi suất liên ngân hàng tăng mạnh do nhu cầu thanh khoản cao điểm cuối năm.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-bank-deposit-rates-7-1-percent" data-search="lãi suất tiết kiệm trực tuyến chạm mốc 7,1%/năm, nhiều ngân hàng vượt 6,5% kỳ hạn 6–12 tháng khảo sát tại 34 ngân hàng ngày 26/12 cho thấy lãi suất tiết kiệm trực tuyến cao nhất đã lên tới 7,1%/năm. nhiều ngân hàng thương mại cổ phần niêm yết từ 6,5%/năm trở lên ở kỳ hạn 6–12 tháng, tạo khoảng cách ngày càng rõ với nhóm big4. cafef tài chính - nh" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">LÃI SUẤT · NGÂN HÀNG</span>
+                <span class="story-source">CafeF Tài chính - NH</span>
+              </div>
+              <h3 class="story-title">Lãi suất tiết kiệm trực tuyến chạm mốc 7,1%/năm, nhiều ngân hàng vượt 6,5% kỳ hạn 6–12 tháng</h3>
+              <p class="story-summary">Khảo sát tại 34 ngân hàng ngày 26/12 cho thấy lãi suất tiết kiệm trực tuyến cao nhất đã lên tới 7,1%/năm. Nhiều ngân hàng thương mại cổ phần niêm yết từ 6,5%/năm trở lên ở kỳ hạn 6–12 tháng, tạo khoảng cách ngày càng rõ với nhóm Big4.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+            <article class="story-card" data-article-id="vn-hcmc-le-van-tam-underground-complex" data-search="tp.hcm tìm nhà đầu tư xây tổ hợp trung tâm thương mại và bãi đỗ xe ngầm dưới công viên lê văn tám tp.hcm đang xúc tiến tìm kiếm nhà đầu tư cho dự án bãi đỗ xe ngầm kết hợp trung tâm thương mại và công viên hữu nghị lê văn tám (rộng 5,7 ha tại phường tân định), theo mô hình kết hợp không gian cây xanh công cộng trên mặt đất và hạ tầng ngầm bên dưới. cafef bđs" tabindex="0" role="button">
+              <div class="story-meta">
+                <span class="story-tag">HẠ TẦNG TP.HCM · ĐÔ THỊ</span>
+                <span class="story-source">CafeF BĐS</span>
+              </div>
+              <h3 class="story-title">TP.HCM tìm nhà đầu tư xây tổ hợp trung tâm thương mại và bãi đỗ xe ngầm dưới Công viên Lê Văn Tám</h3>
+              <p class="story-summary">TP.HCM đang xúc tiến tìm kiếm nhà đầu tư cho dự án Bãi đỗ xe ngầm kết hợp Trung tâm thương mại và Công viên hữu nghị Lê Văn Tám (rộng 5,7 ha tại phường Tân Định), theo mô hình kết hợp không gian cây xanh công cộng trên mặt đất và hạ tầng ngầm bên dưới.</p>
+              <span class="story-more">Xem chi tiết →</span>
+            </article>
+            
+          </div>
+        </section>
+        
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <span>Daily Brief · Bản chạy thử nghiệm</span>
+      <span>Nguồn: 23 RSS feeds đã kiểm chứng</span>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="readerDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span id="drawerMeta"></span>
+      <button class="drawer-close" id="drawerClose" type="button">Đóng (Esc)</button>
+    </div>
+    <div class="drawer-body">
+      <h2 class="drawer-title" id="drawerTitle"></h2>
+      <div class="drawer-block">
+        <div class="drawer-label">Tóm tắt cốt lõi (TL;DR)</div>
+        <p class="drawer-tldr" id="drawerSummary"></p>
+      </div>
+      <div class="drawer-block" id="drawerTakeawaysWrap">
+        <div class="drawer-label">Điểm chính</div>
+        <ul class="drawer-list" id="drawerTakeaways"></ul>
+      </div>
+      <div class="drawer-block" id="drawerWhyWrap">
+        <div class="drawer-label">Vì sao đáng quan tâm</div>
+        <p class="drawer-why" id="drawerWhy"></p>
+      </div>
+    </div>
+    <div class="drawer-actions">
+      <a class="btn-primary" id="drawerLink" href="#" target="_blank" rel="noopener">Mở bài gốc →</a>
+      <button class="btn-secondary" id="drawerCopy" type="button">Sao chép link gốc</button>
+    </div>
+  </aside>
+
+  <script>
+    const ARTICLES = {"cover-netflix-one-infrastructure-every-model": {"title": "Netflix tại QCon AI NY 2026: Hợp nhất 300+ model trên một hạ tầng 1 triệu req/s và lý do rút inference khỏi JVM", "topic_name": "Engineering & DevOps", "tag": "MUST-READ · SYSTEM DESIGN & JVM", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global", "summary": "Tại QCon AI New York 2026, đội ngũ kỹ sư Netflix chia sẻ hành trình 5 năm hợp nhất toàn bộ hệ thống suy luận máy học (ML inference) về một nền tảng duy nhất, hiện phục vụ khoảng 1 triệu yêu cầu mỗi giây cho hơn 300 mô hình. Kiến trúc mới đánh dấu bước chuyển lớn: tách phần inference ra khỏi JVM, thay thế bộ định tuyến Switchboard cũ bằng Lightbulb và bổ sung backend Kubernetes cho các mô hình quá lớn không thể nằm gọn trên một node 8 GPU.", "takeaways": ["Tách workload ML inference ra khỏi JVM giúp giảm đáng kể áp lực Garbage Collection và tối ưu bộ nhớ/độ trễ ở quy mô 1 triệu RPS.", "Bộ định tuyến mới Lightbulb thay thế Switchboard nhằm chuẩn hóa luồng traffic cho hàng trăm mô hình khác nhau trên cùng một nền tảng.", "Sử dụng Kubernetes làm lớp điều phối phân tán cho các model cỡ lớn vượt giới hạn phần cứng của một máy chủ 8 GPU đơn lẻ."], "why": "Case study thực chiến cực giá trị cho kỹ sư Java/JVM và DevOps khi đối mặt bài toán tách workload nặng khỏi JVM và vận hành hệ thống phân tán quy mô lớn trên Kubernetes.", "color": "#c83714"}, "eng-cloudflare-infire-rust-inference": {"title": "Cloudflare mã nguồn mở Infire: Engine suy luận LLM viết bằng Rust tối ưu hiệu suất GPU", "topic_name": "Engineering & DevOps", "tag": "RUST · INFRASTRUCTURE", "source": "InfoQ", "url": "https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global", "summary": "Cloudflare vừa mở mã nguồn Infire — engine chạy suy luận LLM viết bằng Rust được xây dựng cho Workers AI nhằm tăng mức độ tận dụng GPU, giảm chi phí vận hành và nâng cao thông lượng mà không đánh đổi độ trễ. Dù chưa hỗ trợ các kiến trúc LLM mới nhất, dự án được công bố như một bản cài đặt tham chiếu (reference implementation) chất lượng cao.", "takeaways": ["Cho thấy xu hướng dùng Rust để kiểm soát bộ nhớ sát phần cứng cho tầng serving hiệu năng cao thay vì chỉ dựa vào stack Python truyền thống.", "Là tài liệu tham chiếu thực tế hiếm có về cách tối ưu GPU utilization và throughput trong môi trường cloud đa khách hàng (multi-tenant)."], "why": "Hữu ích để tham khảo kiến trúc hệ thống hiệu năng cao bằng Rust và cách các ông lớn tối ưu chi phí hạ tầng cloud.", "color": "#1d4ed8"}, "eng-namios-nix-alternative": {"title": "Namios: Giải pháp thay thế đơn giản và nhanh hơn cho Nix thu hút cộng đồng DevOps", "topic_name": "Engineering & DevOps", "tag": "DEVOPS · BUILD & ENV", "source": "Hacker News", "url": "https://namios.dev/#", "summary": "Dự án Namios gây chú ý mạnh trên Hacker News (hơn 300 điểm) khi đặt mục tiêu giải quyết bài toán môi trường phát triển và đóng gói tái lập (reproducible builds) tương tự Nix nhưng với độ phức tạp thấp hơn và tốc độ nhanh hơn.", "takeaways": ["Phản ánh nhu cầu rất lớn của giới DevOps về một công cụ quản lý môi trường chuẩn xác như Nix nhưng dễ tiếp cận và ít rào cản học tập hơn.", "Cộng đồng thảo luận sâu về đánh đổi giữa tính thuần túy (purity) của Nix và trải nghiệm thực dụng khi tích hợp vào CI/CD."], "why": "Đáng theo dõi nếu muốn chuẩn hóa môi trường dev/CI-CD gọn nhẹ mà không phải gánh đường cong học tập gắt của Nix.", "color": "#1d4ed8"}, "eng-ftlc-compiler": {"title": "Faster Than Light Compiler (FTLC): Cách tiếp cận tăng tốc biên dịch C/C++ cực đại", "topic_name": "Engineering & DevOps", "tag": "SYSTEMS · COMPILERS", "source": "Hacker News", "url": "https://rysana.com/ftlc", "summary": "Dự án FTLC trình bày kiến trúc trình biên dịch C/C++ tập trung tối đa vào tốc độ biên dịch, khơi dậy cuộc thảo luận sôi nổi về hiệu năng toolchain, bộ nhớ đệm và kiến trúc compiler hiện đại.", "takeaways": ["Nhấn mạnh việc thiết kế cấu trúc dữ liệu thân thiện với CPU cache để cắt giảm thời gian build xuống mức tối thiểu.", "Tốc độ vòng lặp phản hồi (feedback loop) khi biên dịch vẫn là điểm nghẽn lớn trong các dự án hệ thống cỡ lớn."], "why": "Góc nhìn kỹ thuật sâu về tối ưu hiệu năng cấp hệ thống và cách thiết kế phần mềm xử lý dữ liệu tốc độ cao.", "color": "#1d4ed8"}, "eng-drop-dnssec": {"title": "Vì sao tác giả quyết định tắt DNSSEC cho hệ thống web cá nhân", "topic_name": "Engineering & DevOps", "tag": "NETWORKING · OPERATIONS", "source": "Hacker News", "url": "https://www.ralfj.de/blog/2026/12/22/dnssec.html", "summary": "Bài viết phân tích thực tế vận hành khiến tác giả phải từ bỏ DNSSEC: rủi ro gián đoạn dịch vụ (outage) do lỗi xoay khóa hoặc lệch cấu hình cao hơn nhiều so với lợi ích bảo mật thực tế trong bối cảnh HTTPS/TLS và Certificate Transparency đã phổ biến.", "takeaways": ["DNSSEC rất dễ gây sập toàn bộ tên miền nếu quá trình gia hạn hoặc chuyển đổi nhà cung cấp DNS xảy ra sai sót nhỏ.", "Trong vận hành thực tế, cần cân nhắc kỹ tỷ lệ lợi ích/rủi ro thay vì bật mọi lớp bảo mật theo phong trào."], "why": "Bài học vận hành thực tế cho kỹ sư DevOps khi quản trị DNS, tên miền và độ sẵn sàng (availability) của dịch vụ.", "color": "#1d4ed8"}, "ai-epoch-laptop-open-models-11-months": {"title": "Epoch AI: Mô hình mã nguồn mở chạy trên laptop chỉ còn đi sau Frontier AI khoảng 11 tháng", "topic_name": "AI, Agents & Robotics", "tag": "OPEN MODELS · BENCHMARK", "source": "Epoch AI / Hacker News", "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap", "summary": "Phân tích dữ liệu từ Epoch AI cho thấy năng lực của các mô hình AI tuyến đầu (frontier models) thường xuất hiện trở lại dưới dạng mô hình mã nguồn mở có thể chạy trực tiếp trên laptop chỉ sau khoảng 11 tháng.", "takeaways": ["Tốc độ chưng cất (distillation) và tối ưu hóa kiến trúc giúp năng lực AI đỉnh cao nhanh chóng phổ cập xuống phần cứng cá nhân.", "Doanh nghiệp và lập trình viên có thêm cơ sở để thiết kế kiến trúc hybrid: dùng model local cho tác vụ nhạy cảm/tần suất cao và gọi API lớn khi thật sự cần."], "why": "Chỉ báo quan trọng giúp hoạch định chi phí AI và chiến lược tự host model nội bộ (đặc biệt trong môi trường tài chính/ngân hàng khắt khe về dữ liệu).", "color": "#7c3aed"}, "ai-opus-5-6-guardrails-productivity": {"title": "Tranh cãi quanh Claude Opus 5.6: Thông minh nhất nhưng bị 'ám ảnh' luật lệ làm giảm năng suất", "topic_name": "AI, Agents & Robotics", "tag": "AI AGENTS · CLAUDE", "source": "Simon Willison / Hacker News", "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/", "summary": "Sholto Douglas (Anthropic) thừa nhận Opus 5.6 rất mạnh nhưng lại quá cứng nhắc về quy tắc và guardrails, trở thành rào cản lớn nhất với năng suất nội bộ. Cùng lúc đó, một bài cảnh báo trên Reddit/HN (gần 500 điểm) khuyên người dùng Opus 5.6 nên kiểm tra lại các dự án và skill của mình bằng nhà cung cấp khác.", "takeaways": ["Để dùng hiệu quả Opus 5.6, người dùng cần thường xuyên dọn dẹp các quy tắc tự sinh trong prompt/project và nhắc model tránh làm phức tạp hóa vấn đề.", "Không nên phụ thuộc mù quáng vào một model duy nhất; việc kiểm chéo (cross-check) giữa các nhà cung cấp giúp phát hiện lỗi từ chối nhầm hoặc suy luận lệch."], "why": "Cực kỳ sát với thực tế dùng AI coding agent hằng ngày — giúp tránh mất thời gian khi model tự bó buộc bởi prompt quá dày.", "color": "#7c3aed"}, "ai-56-neurons-buffer-overflow-qwen3": {"title": "Chỉ 56 nơ-ron quyết định khả năng phát hiện lỗi tràn bộ đệm trong Qwen3-32B", "topic_name": "AI, Agents & Robotics", "tag": "INTERPRETABILITY · APPSEC", "source": "LessWrong / Hacker News", "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b", "summary": "Một nghiên cứu về khả năng diễn giải cơ chế (mechanistic interpretability) chỉ ra rằng trong mô hình Qwen3-32B, chỉ khoảng 56 nơ-ron đảm nhiệm phần lớn việc nhận diện lỗ hổng buffer overflow trong mã nguồn.", "takeaways": ["Cho thấy LLM thực sự hình thành các mạch tính năng (circuits) rất cô đọng để nhận biết mẫu lỗ hổng bảo mật thay vì chỉ đoán mò ngẫu nhiên.", "Mở ra hướng tinh chỉnh (steering) nhẹ nhàng giúp tăng độ chính xác của AI khi review code bảo mật mà không cần fine-tune toàn bộ mô hình."], "why": "Giao điểm thú vị giữa AI và AppSec, giúp hiểu sâu hơn cách AI đánh giá lỗ hổng mã nguồn.", "color": "#7c3aed"}, "ai-simon-willison-datasette-claude-code": {"title": "Quy trình build và phát hành plugin tự động kết hợp GitHub Actions và Claude Code", "topic_name": "AI, Agents & Robotics", "tag": "AI CODING · WORKFLOW", "source": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/", "summary": "Simon Willison chia sẻ toàn bộ quy trình thực tế từ lúc khởi tạo dự án bằng cookiecutter template, viết code với sự hỗ trợ của Claude Code đến đóng gói và phát hành tự động lên PyPI qua GitHub Actions.", "takeaways": ["Kết hợp template chuẩn hóa + CI/CD tự động + AI coding agent giúp rút ngắn thời gian từ ý tưởng đến sản phẩm phát hành xuống chỉ còn vài giờ.", "Giữ phạm vi module nhỏ gọn giúp AI sinh code sạch, dễ test và dễ kiểm soát chất lượng hơn hẳn."], "why": "Mẫu workflow thực dụng cho lập trình viên làm side project hoặc freelance muốn ship nhanh nhưng vẫn giữ kỷ luật CI/CD.", "color": "#7c3aed"}, "sec-google-anacron-backdoor-debian-ubuntu": {"title": "Google phát hiện backdoor tồn tại suốt 1 năm trong gói Anacron ảnh hưởng Debian, Ubuntu và Kali Linux", "topic_name": "Security & AppSec", "tag": "CRITICAL · LINUX SUPPLY CHAIN", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/", "summary": "Các nhà nghiên cứu bảo mật của Google vừa phát hiện một cửa hậu (backdoor) được cài cắm từ một năm trước trong gói Anacron của Debian, ảnh hưởng lan rộng sang Ubuntu và Kali Linux. Lỗ hổng cho phép kẻ tấn công có quyền hạn chế trên hệ thống leo thang đặc quyền lên mức root.", "takeaways": ["Lại thêm một đòn đánh vào chuỗi cung ứng gói hệ điều hành Linux phổ biến nhất trên server và môi trường CI/CD.", "Cần kiểm tra ngay phiên bản gói `anacron` trên các máy chủ Ubuntu/Debian đang vận hành và cập nhật bản vá khẩn cấp từ kho chính thức."], "why": "Ảnh hưởng trực tiếp đến hạ tầng server Linux/VPS và các container base image dùng Debian/Ubuntu.", "color": "#b45309"}, "sec-proxmox-ve-cve-2026-157312": {"title": "Lỗ hổng Proxmox VE (CVE-2026-157312) cho phép user container console chạy lệnh root trên máy chủ host", "topic_name": "Security & AppSec", "tag": "CVE · VIRTUALIZATION", "source": "StepSecurity / Hacker News", "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root", "summary": "Lỗ hổng nghiêm trọng CVE-2026-157312 liên quan đến thành phần `spiceterm` trên Proxmox VE cho phép người dùng có quyền truy cập console của container thực thi lệnh trực tiếp dưới quyền root trên máy chủ vật lý (host).", "takeaways": ["Phá vỡ ranh giới cách ly giữa container và host — rủi ro đặc biệt cao với các môi trường self-host, homelab hoặc hạ tầng chia sẻ nhiều tenant.", "Quản trị viên Proxmox cần cập nhật bản vá ngay lập tức và hạn chế tối đa quyền truy cập console đối với các tài khoản không tin cậy."], "why": "Liên quan trực tiếp đến bảo mật ảo hóa và container isolation trong vận hành DevOps.", "color": "#b45309"}, "sec-nexi-payment-breach-cvv": {"title": "Tập đoàn thanh toán Nexi bị xâm nhập, lộ dữ liệu thẻ và cả mã CVV của khoảng 42.000 giao dịch", "topic_name": "Security & AppSec", "tag": "BREACH · PAYMENTS & PCI-DSS", "source": "The Hacker News", "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html", "summary": "Tập đoàn thanh toán Ý Nexi xác nhận phát hiện truy cập trái phép vào hệ thống từ ngày 10/12/2026, khiến tin tặc đánh cắp dữ liệu của khoảng 42.000 giao dịch thanh toán, bao gồm thông tin thẻ và một số trường hợp lộ cả mã bảo mật CVV.", "takeaways": ["Việc lộ mã CVV là dấu hiệu nghiêm trọng trong thanh toán vì theo chuẩn PCI-DSS, CVV tuyệt đối không được phép lưu trữ sau khi ủy quyền giao dịch.", "Nhắc nhở các hệ thống fintech/banking phải kiểm soát chặt luồng memory, log và điểm chặn giao dịch để tránh rò rỉ dữ liệu nhạy cảm ngay trên đường truyền."], "why": "Bài học trực tiếp về tuân thủ PCI-DSS và bảo mật luồng thanh toán cho kỹ sư làm việc trong lĩnh vực ngân hàng số.", "color": "#b45309"}, "sec-orlando-health-ai-artex-attack": {"title": "Orlando Health xác nhận hệ thống IT bị đánh sập bởi cuộc tấn công mạng dùng AI mang tên ARTEX", "topic_name": "Security & AppSec", "tag": "THREAT INTEL · AI ATTACK", "source": "BleepingComputer", "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/", "summary": "Hệ thống y tế Orlando Health (Florida, Mỹ) xác nhận sự cố gián đoạn diện rộng gần đây bắt nguồn từ cuộc tấn công mạng ARTEX có sử dụng AI, buộc tổ chức này phải ngắt kết nối toàn bộ hạ tầng IT để cô lập thiệt hại.", "takeaways": ["Các chiến dịch tấn công tự động hóa bằng AI đang bước từ lý thuyết sang thực tế gây gián đoạn hạ tầng trọng yếu.", "Tốc độ dò quét và khai thác của tác nhân AI buộc đội ngũ phòng thủ phải nâng cấp khả năng phát hiện bất thường và cô lập sự cố tự động."], "why": "Cập nhật xu hướng mối đe dọa thực tế khi tin tặc bắt đầu vũ khí hóa AI để tấn công hệ thống doanh nghiệp.", "color": "#b45309"}, "fin-coinbase-86m-christmas-hack": {"title": "Dữ liệu on-chain: Coinbase mất tới 86 triệu USD trong vụ hack Giáng sinh, vượt cả lợi nhuận hoạt động quý trước", "topic_name": "Fintech & Markets", "tag": "CRYPTO · EXPLOIT", "source": "The Block", "url": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852", "summary": "Trái với tuyên bố ban đầu rằng chỉ mất 'một khoản nhỏ' tiền quỹ công ty do lỗi xử lý nạp tiền, dữ liệu on-chain mới nhất cho thấy Coinbase thực tế đã bị rút hơn 86 triệu USD trong ngày Giáng sinh — con số lớn hơn toàn bộ lợi nhuận hoạt động quý gần nhất của sàn. Các giao dịch rút tiền có dấu hiệu đã được kẻ tấn công diễn tập từ nhiều ngày trước.", "takeaways": ["Lỗi logic trong luồng xử lý nạp/rút (deposit processing) ở quy mô sàn lớn có thể gây thiệt hại hàng chục triệu USD chỉ trong vài giờ nếu thiếu circuit breaker.", "Dữ liệu on-chain minh bạch khiến các tổ chức crypto khó che giấu quy mô thiệt hại thực tế, tạo áp lực mạnh lên cổ phiếu và niềm tin thị trường."], "why": "Diễn biến mới rất đáng chú ý cả về góc độ rủi ro thị trường crypto lẫn bài học thiết kế hệ thống ledger/thanh toán an toàn.", "color": "#047857"}, "fin-binance-executives-breached-wsj": {"title": "WSJ: Tin tặc Triều Tiên xâm nhập máy tính 2 lãnh đạo Binance trước vụ trộm lịch sử 6,3 tỷ USD", "topic_name": "Fintech & Markets", "tag": "CRYPTO · SECURITY", "source": "The Block", "url": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856", "summary": "Theo điều tra của Wall Street Journal, nhóm tin tặc Triều Tiên đã xâm nhập thành công vào máy tính của hai lãnh đạo cấp cao Binance trước khi một nhóm khác thực hiện vụ đánh cắp 6,3 tỷ USD. Tin tặc cũng tiếp cận được dữ liệu nhạy cảm của nhà đầu tư, nhà sáng lập và nhân sự nhiều công ty crypto khác bao gồm Tether.", "takeaways": ["Điểm yếu con người và thiết bị đầu cuối của lãnh đạo cấp cao tiếp tục là cửa ngõ nguy hiểm nhất đối với các định chế tài chính số.", "Chuỗi sự cố bảo mật liên tiếp cuối năm 2026 đang đẩy mạnh yêu cầu siết chặt quản trị rủi ro và quy định pháp lý cho toàn ngành crypto."], "why": "Sự kiện lớn định hình tâm lý thị trường crypto và tiêu chuẩn bảo mật tài chính số toàn cầu.", "color": "#047857"}, "fin-hose-adds-22-hnx-stocks": {"title": "HoSE bổ sung 22 cổ phiếu từ HNX vào bảng chính (Prime Board) từ ngày 28/12", "topic_name": "Fintech & Markets", "tag": "CHỨNG KHOÁN VN · HOSE", "source": "VnExpress Kinh doanh", "url": "https://vnexpress.net/hose-bo-sung-22-co-phieu-hnx-vao-bang-chinh-tu-28-12-5160559.html", "summary": "Từ ngày 28/12, Sở Giao dịch Chứng khoán TP.HCM (HoSE) chính thức đưa 22 cổ phiếu từ sàn HNX vào bảng chính (prime board) sau quá trình hợp nhất, chiếm hơn 7% tổng số mã từng giao dịch trên sàn Hà Nội.", "takeaways": ["Bước tiến cụ thể trong lộ trình tái cấu trúc, thống nhất bảng giao dịch chứng khoán Việt Nam theo tiêu chuẩn phân bảng minh bạch hơn.", "Các mã được đưa vào Prime Board thường cải thiện thanh khoản và khả năng tiếp cận dòng vốn từ quỹ tổ chức."], "why": "Thông tin trực tiếp cho nhà đầu tư theo dõi thị trường chứng khoán Việt Nam trước thềm năm mới 2027.", "color": "#047857"}, "fin-trump-bill-curb-china-ai-chips": {"title": "Tổng thống Trump sắp ký luật siết chặt hơn nữa quyền tiếp cận chip AI Mỹ của Trung Quốc", "topic_name": "Fintech & Markets", "tag": "VĨ MÔ · GEOPOLITICS", "source": "Tech in Asia", "url": "https://www.techinasia.com/news/trump-sign-bill-curbing-chinas-access-ai-chips", "summary": "Mỹ chuẩn bị ban hành đạo luật mới nhằm thu hẹp thêm khả năng tiếp cận chip AI tiên tiến của Trung Quốc, trong bối cảnh Bắc Kinh cũng đang cân nhắc mở rộng lệnh hạn chế — thậm chí cấm hoàn toàn — xuất khẩu đất hiếm.", "takeaways": ["Căng thẳng công nghệ Mỹ – Trung leo thang ngay trước thềm 2027, tác động trực tiếp đến chuỗi cung ứng bán dẫn và định giá nhóm cổ phiếu AI/chip.", "Rủi ro đứt gãy nguồn cung đất hiếm có thể tạo thêm biến động cho thị trường hàng hóa và sản xuất phần cứng toàn cầu."], "why": "Biến số vĩ mô lớn ảnh hưởng trực tiếp tới thị trường chứng khoán công nghệ và dòng tiền đầu tư toàn cầu.", "color": "#047857"}, "vn-housing-prices-cool-down-2026": {"title": "Bộ Xây dựng: Nguồn cung tăng giúp giá chung cư bắt đầu hạ nhiệt 5–15%, nhà riêng và đất nền giảm 10–20%", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "BĐS · GIÁ NHÀ Ở THỰC", "source": "CafeF BĐS", "url": "https://cafef.vn/nguon-cung-nha-o-tang-gia-bat-dong-san-bat-dau-ha-nhiet-trong-nam-2026-188261226175808274.chn", "summary": "Theo ghi nhận của Bộ Xây dựng, nhờ nguồn cung nhà ở xã hội hoàn thành trong năm 2026 và vượt chỉ tiêu nhà ở cho thuê, mặt bằng giá bất động sản đã bước đầu hạ nhiệt: phân khúc chung cư giảm khoảng 5–15%, còn nhà ở riêng lẻ và đất nền giảm 10–20%.", "takeaways": ["Tín hiệu tích cực cho người mua ở thực sau giai đoạn giá neo cao kéo dài, giúp tăng dư địa thương lượng trên thị trường thứ cấp.", "Tuy nhiên mức giảm thường phân hóa mạnh theo khu vực và pháp lý — cần đối chiếu giá giao dịch thực tế tại TP.HCM thay vì chỉ nhìn con số bình quân toàn quốc."], "why": "Thông tin cốt lõi cho kế hoạch mua nhà ở thực trong thời gian tới.", "color": "#c83714"}, "vn-sbv-injects-36555-billion-omo": {"title": "NHNN bơm ròng hơn 36.555 tỷ đồng trong tuần qua để giải nhiệt thanh khoản cuối năm", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "TIỀN TỆ · THANH KHOẢN", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/tuan-qua-ngan-hang-nha-nuoc-bom-rong-hon-36555-ty-dong-ho-tro-thanh-khoan-188261221095910994.chn", "summary": "Trong tuần từ 21 đến 25/12, Ngân hàng Nhà nước đã bơm ròng 36.555,48 tỷ đồng qua kênh thị trường mở (OMO) khi lãi suất liên ngân hàng tăng mạnh do nhu cầu thanh khoản cao điểm cuối năm.", "takeaways": ["Cho thấy hệ thống ngân hàng đang chịu áp lực thanh khoản ngắn hạn rõ rệt trong giai đoạn chốt sổ năm tài chính.", "Động thái bơm OMO giúp ổn định mặt bằng lãi suất ngắn hạn, tránh cú sốc chi phí vốn lan sang lãi suất cho vay."], "why": "Giúp nắm bắt sức khỏe thanh khoản hệ thống ngân hàng và dự báo xu hướng lãi suất đầu năm 2027.", "color": "#c83714"}, "vn-bank-deposit-rates-7-1-percent": {"title": "Lãi suất tiết kiệm trực tuyến chạm mốc 7,1%/năm, nhiều ngân hàng vượt 6,5% kỳ hạn 6–12 tháng", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "LÃI SUẤT · NGÂN HÀNG", "source": "CafeF Tài chính - NH", "url": "https://cafef.vn/lai-suat-ngan-hang-26-12-tai-mb-vpbanktechcombank-sacombank-hdbank-agribank-vietcombank-bidv-vietinbank-188261226184356887.chn", "summary": "Khảo sát tại 34 ngân hàng ngày 26/12 cho thấy lãi suất tiết kiệm trực tuyến cao nhất đã lên tới 7,1%/năm. Nhiều ngân hàng thương mại cổ phần niêm yết từ 6,5%/năm trở lên ở kỳ hạn 6–12 tháng, tạo khoảng cách ngày càng rõ với nhóm Big4.", "takeaways": ["Mặt bằng lãi suất huy động đầu vào tăng cao sẽ tạo độ trễ đẩy lãi suất thả nổi vay mua nhà giữ ở mức cao trong các quý tới.", "Người có kế hoạch vay mua nhà cần tính kỹ biên độ lãi suất sau ưu đãi (thường cộng thêm 3–4% trên lãi suất tiết kiệm 12 tháng)."], "why": "Tác động trực tiếp đến chi phí vay mua nhà và bài toán phân bổ dòng tiền tiết kiệm cá nhân.", "color": "#c83714"}, "vn-hcmc-le-van-tam-underground-complex": {"title": "TP.HCM tìm nhà đầu tư xây tổ hợp trung tâm thương mại và bãi đỗ xe ngầm dưới Công viên Lê Văn Tám", "topic_name": "Kinh tế & BĐS TP.HCM", "tag": "HẠ TẦNG TP.HCM · ĐÔ THỊ", "source": "CafeF BĐS", "url": "https://cafef.vn/thanh-pho-giau-nhat-viet-nam-muon-tim-nha-dau-tu-xay-to-hop-trung-tam-thuong-mai-ngam-duoi-cong-vien-rong-57-ha-188261226201356569.chn", "summary": "TP.HCM đang xúc tiến tìm kiếm nhà đầu tư cho dự án Bãi đỗ xe ngầm kết hợp Trung tâm thương mại và Công viên hữu nghị Lê Văn Tám (rộng 5,7 ha tại phường Tân Định), theo mô hình kết hợp không gian cây xanh công cộng trên mặt đất và hạ tầng ngầm bên dưới.", "takeaways": ["Giải quyết bài toán thiếu bãi đỗ xe nghiêm trọng ở khu vực trung tâm TP.HCM mà vẫn giữ được mảng xanh công cộng.", "Cùng với tiến độ thi công Trung tâm hành chính mới TP.HCM tại Thủ Thiêm, hạ tầng không gian ngầm và khu lõi đô thị đang được tái khởi động mạnh."], "why": "Cập nhật tiến độ quy hoạch và hạ tầng thực tế ngay tại trung tâm TP.HCM.", "color": "#c83714"}};
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('db-theme') || 'light';
+    root.setAttribute('data-theme', saved);
+    themeBtn.textContent = saved === 'dark' ? 'Light' : 'Dark';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('db-theme', next);
+      themeBtn.textContent = next === 'dark' ? 'Light' : 'Dark';
+    });
+
+    const pills = document.querySelectorAll('.pill');
+    const sections = document.querySelectorAll('.topic-section');
+    pills.forEach(p => p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('is-active'));
+      p.classList.add('is-active');
+      const f = p.dataset.filter;
+      sections.forEach(s => s.classList.toggle('is-hidden', f !== 'all' && s.dataset.topic !== f));
+    }));
+
+    const archiveSelect = document.getElementById('archiveSelect');
+    if (archiveSelect) {
+      archiveSelect.addEventListener('change', () => {
+        const v = archiveSelect.value;
+        if (v) window.location.href = `${v}.html`;
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', () => {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.story-card').forEach(c => {
+        c.classList.toggle('is-hidden', q && !c.dataset.search.includes(q));
+      });
+    });
+
+    const drawer = document.getElementById('readerDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawerCopy = document.getElementById('drawerCopy');
+    let currentUrl = '';
+
+    function openDrawer(id) {
+      const a = ARTICLES[id];
+      if (!a) return;
+      currentUrl = a.url;
+      drawer.style.setProperty('--drawer-accent', a.color || 'var(--brand)');
+      document.getElementById('drawerMeta').textContent = `${a.topic_name} · ${a.tag} · ${a.source}`;
+      document.getElementById('drawerTitle').textContent = a.title;
+      document.getElementById('drawerSummary').textContent = a.summary;
+      const ul = document.getElementById('drawerTakeaways');
+      ul.innerHTML = '';
+      (a.takeaways || []).forEach(t => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      document.getElementById('drawerTakeawaysWrap').classList.toggle('is-hidden', !(a.takeaways && a.takeaways.length));
+      document.getElementById('drawerWhy').textContent = a.why || '';
+      document.getElementById('drawerWhyWrap').classList.toggle('is-hidden', !a.why);
+      document.getElementById('drawerLink').href = a.url;
+      drawerCopy.textContent = 'Sao chép link gốc';
+      drawer.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-article-id]').forEach(el => {
+      el.addEventListener('click', () => openDrawer(el.dataset.articleId));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.articleId); }
+      });
+    });
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+    drawerCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentUrl);
+        drawerCopy.textContent = 'Đã sao chép ✓';
+      } catch {
+        drawerCopy.textContent = currentUrl;
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchBox.focus();
+      }
+    });
+  </script>
+</body>
+</html>
