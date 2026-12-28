@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-29",
+  "display_date": "Thứ Ba, 29/12/2026",
+  "issue": "ISSUE 2026-12-29",
+  "brief": [
+    "Cover Story (Fintech & Crypto): Việt Nam chính thức cấp phép sàn giao dịch tài sản số đầu tiên cho SCEX (Sacom Crypto Asset Exchange), đánh dấu bước ngoặt hình thành thị trường crypto được quản lý.",
+    "Engineering & DevOps: Grab chia sẻ kiến trúc tái thiết kế Merchant Data Service để chặn lỗi dây chuyền (cascading failures); bản tin Java tuần qua nổi bật với TomEE 11 GA và Jakarta Agentic AI 1.0 RC; Linux man-pages ngừng bảo trì vì thiếu kinh phí.",
+    "AI, Agents & Robotics: Anthropic gỡ bỏ module quét thiết bị (Umber Finch) khỏi Claude Desktop sau làn sóng phản ứng dữ dội; Google bổ sung lớp chặn phá mã cho Gemini; BYD tăng cổ phần tại hãng chip robotics & xe tự hành Horizon Robotics.",
+    "Security & AppSec: Báo động đỏ chuỗi cung ứng khi kho chính thức Ansible Galaxy bị xâm nhập, Google phát hiện backdoor trong gói anacron của Debian, và Apache ActiveMQ dính lỗ hổng RCE không cần xác thực qua WebSocket.",
+    "Kinh tế & BĐS TP.HCM: TP.HCM đề xuất nâng lợi nhuận định mức nhà ở xã hội lên 12–15% làm dấy lên lo ngại tăng giá thuê; 20 ngân hàng giữ lãi suất huy động 12 tháng từ 6%/năm trở lên; NHNN rút ngắn kỳ hạn hoán đổi ngoại tệ xuống 7 ngày để giữ thanh khoản và tỷ giá."
+  ],
+  "cover": {
+    "id": "cover-vietnam-scex-crypto-license",
+    "topic": "fintech",
+    "topic_name": "Fintech & Markets",
+    "tag": "MUST-READ · VIETNAM CRYPTO & FINTECH",
+    "source": "The Block",
+    "title": "Việt Nam chính thức cấp phép sàn giao dịch crypto đầu tiên cho SCEX",
+    "url": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936",
+    "summary": "Việt Nam vừa cấp giấy phép hoạt động cho sàn giao dịch tiền mã hóa đầu tiên — Sacom Crypto Asset Exchange (SCEX), mở màn cho khung pháp lý và thị trường tài sản số được quản lý chính thức trong nước. Động thái này tạo tiền đề rõ ràng cho dòng tiền tổ chức, hạ tầng thanh toán và dịch vụ lưu ký tài sản số tại Việt Nam bước sang giai đoạn minh bạch hơn.",
+    "takeaways": [
+      "SCEX trở thành đơn vị tiên phong được cấp phép chính thức, mở đường cho các định chế tài chính và fintech nội địa tham gia sâu hơn vào mảng tài sản số.",
+      "Việc hợp pháp hóa kênh giao dịch trong nước giúp giảm rủi ro pháp lý cho nhà đầu tư cá nhân và thúc đẩy nhu cầu xây dựng hạ tầng core-trading, KYC/AML và custody đạt chuẩn ngân hàng.",
+      "Thị trường sẽ cần theo dõi tiếp các quy định chi tiết về thuế, thanh khoản và cơ chế kết nối với hệ thống ngân hàng truyền thống trong năm 2027."
+    ],
+    "why": "Cột mốc lịch sử trực tiếp tác động tới cả ngành Fintech Việt Nam lẫn hoạt động đầu tư/trading cá nhân của BigBoss."
+  },
+  "sections": [
+    {
+      "id": "engineering",
+      "name": "Engineering & DevOps",
+      "color": "#1d4ed8",
+      "angle": "Bài học thực chiến về chống lỗi dây chuyền từ Grab, loạt bản phát hành mới của hệ sinh thái Java/Jakarta và những chuyển động đáng chú ý ở tầng hạ tầng Git/Linux.",
+      "items": [
+        {
+          "id": "eng-grab-merchant-data-resilience",
+          "title": "Grab tái thiết kế Shared Merchant Data Service để chặn đứng lỗi dây chuyền (Cascading Failures)",
+          "source": "InfoQ",
+          "url": "https://www.infoq.com/news/2026/12/grab-merchant-data-resilience/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+          "tag": "SYSTEM DESIGN · RESILIENCE",
+          "summary": "Grab công bố kiến trúc thiết kế lại dịch vụ dữ liệu merchant dùng chung nhằm cô lập sự cố sập cache, kết hợp đồng bộ admission control, cô lập tải (workload isolation), circuit breakers, kiểm soát lưu lượng và client-side caching để bảo vệ các luồng đọc quan trọng.",
+          "takeaways": [
+            "Tách biệt tải giữa các luồng đọc cốt lõi và luồng phụ giúp ngăn hiệu ứng domino khi tầng cache gặp sự cố hoặc traffic tăng đột biến.",
+            "Kết hợp client-side caching với admission control ở phía server giảm mạnh áp lực retry storm lên database."
+          ],
+          "why": "Case study system design chuẩn mực từ một siêu ứng dụng Đông Nam Á — áp dụng trực tiếp được cho các hệ thống backend/fintech chịu tải cao."
+        },
+        {
+          "id": "eng-java-news-roundup-dec21",
+          "title": "Java News Roundup: Apache TomEE 11 GA, Jakarta Agentic AI 1.0 RC, Micronaut, Keycloak & jHive",
+          "source": "InfoQ",
+          "url": "https://www.infoq.com/news/2026/12/java-news-roundup-dec21-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+          "tag": "JAVA · JVM ECOSYSTEM",
+          "summary": "Bản tin tổng hợp hệ sinh thái Java tuần cuối tháng 12 ghi nhận bản GA của Apache TomEE 11, bản ứng viên đầu tiên (RC) của chuẩn Jakarta Agentic AI 1.0, các bản vá bảo trì của Micronaut và Keycloak, Quarkus hỗ trợ Bazel, cùng dự án mới jHive cho mạng nơ-ron và LLM trên Java.",
+          "takeaways": [
+            "Jakarta Agentic AI 1.0 tiến tới RC cho thấy hệ sinh thái Enterprise Java đang chuẩn hóa mạnh mẽ việc tích hợp AI agent.",
+            "Keycloak và Micronaut có bản cập nhật bảo trì mới — các đội ngũ vận hành IAM/microservices Java nên kiểm tra changelog để lên kế hoạch nâng cấp."
+          ],
+          "why": "Cập nhật nhanh toàn cảnh hệ sinh thái Java/JVM và các công cụ quen thuộc như Keycloak."
+        },
+        {
+          "id": "eng-beyond-git-bottleneck",
+          "title": "Vượt qua nút thắt cổ chai của Git: Cách scale Git trên mọi server",
+          "source": "Hacker News",
+          "url": "https://www.source.dev/journal/beyond-the-git-bottleneck",
+          "tag": "DEVOPS · INFRASTRUCTURE",
+          "summary": "Bài viết kỹ thuật phân tích những giới hạn cố hữu khi vận hành và mở rộng hệ thống Git quy mô lớn (monorepo, nhiều CI runner clone/fetch đồng thời) cùng các kỹ thuật tối ưu lưu trữ, packfile và I/O trên hạ tầng server thông thường.",
+          "takeaways": [
+            "Nút thắt lớn nhất của Git server ở quy mô lớn nằm ở chi phí tính toán packfile và I/O đĩa khi nhiều pipeline CI kéo code song song.",
+            "Tối ưu kiến trúc lưu trữ và cơ chế cache đọc giúp giảm mạnh độ trễ build/deploy mà không cần đầu tư phần cứng đắt đỏ."
+          ],
+          "why": "Hữu ích cho DevOps khi tối ưu tốc độ CI/CD và quản trị hạ tầng source control nội bộ."
+        },
+        {
+          "id": "eng-linux-man-pages-unmaintained",
+          "title": "Dự án Linux man-pages ngừng bảo trì do thiếu kinh phí tài trợ",
+          "source": "Hacker News / LWN",
+          "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+          "tag": "LINUX · OPEN SOURCE",
+          "summary": "Người duy trì dự án Linux man-pages thông báo dừng công việc bảo trì vì không còn nguồn tài trợ — thông tin ngay lập tức thu hút hơn 450 điểm và 200 bình luận trên Hacker News về bài toán bền vững của các dự án hạ tầng mã nguồn mở cốt lõi.",
+          "takeaways": [
+            "Ngay cả những tài liệu kỹ thuật nền tảng nhất của hệ sinh thái Linux vẫn phụ thuộc vào số ít maintainer thiếu nguồn lực tài chính.",
+            "Cảnh báo rủi ro dài hạn về chất lượng tài liệu syscall/kernel nếu cộng đồng và các tập đoàn lớn không sớm tiếp sức."
+          ],
+          "why": "Tin nóng trong cộng đồng Linux/Systems, nhắc lại thực trạng phụ thuộc vào các dự án mã nguồn mở thiết yếu."
+        },
+        {
+          "id": "eng-openssh-10-7",
+          "title": "OpenSSH 10.7 chính thức phát hành",
+          "source": "Lobsters / OpenSSH",
+          "url": "https://www.openssh.org/releasenotes.html",
+          "tag": "DEVOPS · SECURITY TOOLS",
+          "summary": "Nhóm phát triển OpenSSH vừa ra mắt phiên bản 10.7 với các bản sửa lỗi, cải thiện độ ổn định và cập nhật bảo mật cho bộ công cụ truy cập máy chủ phổ biến nhất thế giới.",
+          "takeaways": [
+            "OpenSSH là lớp cổng truy cập trọng yếu của hầu hết hạ tầng Linux và pipeline CI/CD.",
+            "Đội ngũ DevOps nên rà soát release notes trước khi lên lịch cập nhật cho bastion host và server production."
+          ],
+          "why": "Bản phát hành quan trọng đối với mọi kỹ sư quản trị server Linux và hạ tầng Cloud."
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI, Agents & Robotics",
+      "color": "#7c3aed",
+      "angle": "Tranh cãi lớn về quyền riêng tư trên công cụ AI desktop, các hãng lớn đồng loạt siết rào chắn mật mã học, và bước tiến phần cứng cho robotics.",
+      "items": [
+        {
+          "id": "ai-anthropic-removes-umber-finch",
+          "title": "Anthropic gỡ bỏ module quét hệ thống (Umber Finch) khỏi Claude Desktop sau làn sóng phản ứng",
+          "source": "BleepingComputer / Hacker News",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+          "tag": "AI TOOLS · PRIVACY",
+          "summary": "Anthropic buộc phải vô hiệu hóa cơ chế thu thập dấu vân tay thiết bị mang tên Umber Finch trên Claude Desktop (Windows và macOS) sau khi giới nghiên cứu phát hiện module này quét dữ liệu hệ thống quá sâu, châm ngòi cho làn sóng chỉ trích và công cụ kiểm tra độc lập trên Hacker News (hơn 800 điểm).",
+          "takeaways": [
+            "Cộng đồng kỹ sư đã nhanh chóng phát hành script kiểm tra (Umber-Finch-check) để rà soát xem module này đã từng chạy trên máy cá nhân hay chưa.",
+            "Sự cố đặt ra câu hỏi lớn về mức độ minh bạch và quyền kiểm soát dữ liệu khi cài đặt các ứng dụng AI desktop có quyền truy cập hệ thống sâu."
+          ],
+          "why": "Cực kỳ đáng chú ý với lập trình viên thường xuyên dùng công cụ AI coding trên máy cá nhân và máy công ty."
+        },
+        {
+          "id": "ai-google-gemini-cryptanalysis-safeguards",
+          "title": "Google triển khai lớp bảo vệ chống phá mã chuyên biệt cho Gemini",
+          "source": "Google DeepMind / The Hacker News",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "tag": "AI SAFETY · MODELS",
+          "summary": "Google DeepMind công bố tích hợp các cơ chế bảo vệ mới vào dòng mô hình Gemini mới nhất và cập nhật chính sách sử dụng, cấm dùng AI để phá vỡ hoặc làm suy yếu các chuẩn mật mã phổ biến — nối bước động thái tương tự của OpenAI và Anthropic.",
+          "takeaways": [
+            "Các phòng lab AI hàng đầu đang đồng loạt coi năng lực hỗ trợ phân tích/phá mã tự động của LLM là rủi ro an ninh mạng thực sự.",
+            "Đội ngũ bảo mật hợp pháp vẫn có thể dùng Gemini cho các tác vụ phòng thủ như di chuyển codebase sang mật mã hậu lượng tử (post-quantum cryptography)."
+          ],
+          "why": "Cho thấy năng lực kỹ thuật của các mô hình AI mới đã chạm tới ngưỡng nhạy cảm đối với hạ tầng bảo mật toàn cầu."
+        },
+        {
+          "id": "ai-mind-of-deepseek-engineer",
+          "title": "The Mind of a DeepSeek Engineer: Tư duy kỹ thuật đằng sau phòng lab AI gây chấn động",
+          "source": "Hacker News",
+          "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+          "tag": "AI RESEARCH · CULTURE",
+          "summary": "Bài phân tích thu hút gần 200 điểm trên Hacker News khắc họa cách làm việc, tư duy tối ưu từ gốc và văn hóa kỹ thuật đặc thù của các kỹ sư tại DeepSeek trong cuộc đua tối ưu chi phí huấn luyện và suy luận mô hình lớn.",
+          "takeaways": [
+            "Nhấn mạnh triết lý ưu tiên đột phá kiến trúc và tối ưu sát phần cứng thay vì chỉ dựa vào việc đốt thêm GPU.",
+            "Cung cấp góc nhìn thực tế về cách các nhóm nghiên cứu tinh gọn cạnh tranh trực tiếp với những tập đoàn AI tỷ USD."
+          ],
+          "why": "Đọc rất cuốn cho kỹ sư muốn hiểu sâu hơn về văn hóa tối ưu hệ thống và động lực phát triển của các mô hình AI mã nguồn mở."
+        },
+        {
+          "id": "ai-byd-horizon-robotics-stake",
+          "title": "BYD tăng cổ phần tại hãng chip lái tự động & robotics Horizon Robotics",
+          "source": "Tech in Asia",
+          "url": "https://www.techinasia.com/news/byd-boost-stake-chinese-chipmaker-horizon-robotics",
+          "tag": "PHYSICAL AI · ROBOTICS",
+          "summary": "Gã khổng lồ xe điện BYD lên kế hoạch gia tăng tỷ lệ sở hữu tại Horizon Robotics — nhà sản xuất chip xử lý AI biên cho xe tự hành và hệ thống robotics đang chiếm khoảng 1/3 thị phần xe thông minh tại Trung Quốc.",
+          "takeaways": [
+            "Các hãng phần cứng lớn đang tự chủ sâu chuỗi cung ứng chip Physical AI để tối ưu đồng bộ giữa phần cứng cảm biến và mô hình điều khiển.",
+            "Hệ sinh thái chip biên (edge AI) cho xe tự hành đang trở thành bệ phóng trực tiếp cho ngành robotics thương mại."
+          ],
+          "why": "Tín hiệu rõ nét cho thấy cuộc đua Physical AI đang chuyển mạnh sang kiểm soát tầng silicon và phần cứng thực tế."
+        },
+        {
+          "id": "ai-owasp-llm-nist-procurement-cli",
+          "title": "Ra mắt bộ checklist & CLI đánh giá nhà cung cấp AI theo chuẩn OWASP LLM v2.0 và NIST AI 600-1",
+          "source": "Hacker News / GitHub",
+          "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
+          "tag": "AI GOVERNANCE · CLI",
+          "summary": "Dự án mã nguồn mở mới cung cấp bộ tiêu chí và công cụ dòng lệnh (CLI) giúp doanh nghiệp rà soát rủi ro bảo mật, tuân thủ và quản trị khi mua sắm hoặc tích hợp các dịch vụ LLM/AI từ bên thứ ba theo hai khung chuẩn OWASP LLM v2.0 và NIST AI 600-1.",
+          "takeaways": [
+            "Chuẩn hóa quy trình thẩm định vendor AI vốn đang rất rời rạc tại các doanh nghiệp công nghệ và tài chính.",
+            "Có thể tích hợp trực tiếp vào quy trình review kiến trúc và đánh giá rủi ro bảo mật trước khi đưa AI vào production."
+          ],
+          "why": "Tài liệu và công cụ tham khảo thực dụng cho môi trường ngân hàng/fintech khi cần đưa AI vào vận hành an toàn."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security & AppSec",
+      "color": "#b45309",
+      "angle": "Ngày báo động đỏ về bảo mật chuỗi cung ứng: từ kho Ansible Galaxy, gói Debian anacron, thư viện PyPI cho tới RCE trên Apache ActiveMQ và sự cố sandbox của Mistral AI.",
+      "items": [
+        {
+          "id": "sec-ansible-galaxy-breach",
+          "title": "Xâm nhập nghiêm trọng vào kho lưu trữ chính thức Ansible Galaxy",
+          "source": "Hacker News / Lava Security",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise",
+          "tag": "SUPPLY CHAIN · DEVOPS",
+          "summary": "Các nhà nghiên cứu bảo mật công bố phát hiện vụ xâm nhập quy mô lớn vào Ansible Galaxy — kho lưu trữ role và collection chính thức của Ansible, thu hút hơn 400 điểm trên Hacker News vì mức độ ảnh hưởng trực tiếp tới hạ tầng tự động hóa của hàng loạt doanh nghiệp.",
+          "takeaways": [
+            "Các pipeline tự động hóa cài đặt role/collection trực tiếp từ Ansible Galaxy mà không ghim phiên bản/checksum đều đối mặt rủi ro thực thi mã độc trên server production.",
+            "Cần rà soát ngay lịch sử cài đặt gần đây, khóa chặt phiên bản phụ thuộc và ưu tiên mirror nội bộ cho các playbook hạ tầng."
+          ],
+          "why": "Cảnh báo mức độ cao nhất cho kỹ sư DevOps dùng Ansible trong quản trị cấu hình và CI/CD."
+        },
+        {
+          "id": "sec-debian-anacron-backdoor",
+          "title": "Google phát hiện backdoor trong gói `anacron` của Debian Linux",
+          "source": "Schneier on Security",
+          "url": "https://www.schneier.com/blog/archives/2026/12/backdoor-in-debian-linux.html",
+          "tag": "LINUX · BACKDOOR",
+          "summary": "Trong quá trình kiểm toán các gói phần mềm Debian, Google phát hiện một backdoor cài cắm trong `anacron` (ảnh hưởng các phiên bản 2.3-46 đến 2.3-53), cho phép kẻ tấn công thực thi payload 4KB khớp mã băm SHA-256 chỉ định với quyền root.",
+          "takeaways": [
+            "Gợi nhắc kịch bản tấn công chuỗi cung ứng kiểu XZ Utils, nhắm thẳng vào tiện ích hệ thống chạy với đặc quyền cao.",
+            "Các đội vận hành server dùng nhánh Debian mới/testing cần kiểm tra ngay phiên bản gói `anacron` đang cài đặt."
+          ],
+          "why": "Sự cố chuỗi cung ứng lõi Linux cực kỳ nghiêm trọng mà mọi kỹ sư hệ thống/DevOps cần nắm ngay."
+        },
+        {
+          "id": "sec-apache-activemq-rce",
+          "title": "Lỗ hổng nghiêm trọng trên Apache ActiveMQ Classic cho phép RCE không cần xác thực qua WebSocket",
+          "source": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+          "tag": "JAVA · CRITICAL CVE",
+          "summary": "Apache vừa công bố lỗ hổng thực thi mã từ xa (RCE) không cần đăng nhập trên message broker Apache ActiveMQ Classic đối với mọi hệ thống có bật và mở kết nối WebSocket. Các bản vá 5.19.13 và 6.4.1 đã được phát hành.",
+          "takeaways": [
+            "Chỉ cần WebSocket connector được bật và có thể truy cập mạng là kẻ tấn công có thể chiếm quyền thực thi mã mà không cần tài khoản.",
+            "Cần nâng cấp ngay lên ActiveMQ 5.19.13 / 6.4.1 hoặc tắt/cô lập cổng WebSocket nếu không thực sự sử dụng."
+          ],
+          "why": "Lỗ hổng RCE trực tiếp đánh vào middleware quen thuộc trong hệ sinh thái Java/Spring Boot."
+        },
+        {
+          "id": "sec-mistral-vibe-sandbox-breach",
+          "title": "Mistral AI xác nhận bị xâm nhập Vibe sandbox, yêu cầu khách hàng xoay vòng credentials",
+          "source": "BleepingComputer / The Hacker News",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+          "tag": "CLOUD · AI SECURITY",
+          "summary": "Mistral AI thông báo tới khách hàng về vụ xâm nhập vào một số môi trường cloud sandbox của trợ lý Vibe hồi đầu tháng 11, tiềm ẩn nguy cơ lộ mã nguồn GitHub, tệp tải lên và các bí mật (secrets) lưu trong phiên làm việc.",
+          "takeaways": [
+            "Các môi trường cloud sandbox chạy tác vụ coding cho AI đang trở thành mục tiêu béo bở mới vì tập trung nhiều token và source code.",
+            "Nguyên tắc tối thượng: không cấp token dài hạn hoặc quyền rộng cho sandbox AI, và luôn sẵn sàng cơ chế xoay vòng secret nhanh."
+          ],
+          "why": "Bài học trực tiếp về rủi ro AppSec khi đưa mã nguồn và credentials vào các nền tảng AI coding trên cloud."
+        },
+        {
+          "id": "sec-pypi-adalflow-backdoor",
+          "title": "Hacker cài backdoor vào 9 bản phát hành `adalflow` trên PyPI để đánh cắp AI API key & cloud credentials",
+          "source": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+          "tag": "PYPI · CREDENTIAL STEALER",
+          "summary": "Trong vòng 2 giờ ngày 24/12, kẻ tấn công đã đẩy 9 phiên bản độc hại (1.1.5 đến 1.1.13) của thư viện Python `adalflow` lên PyPI, chứa mã độc đánh cắp khóa API AI, thông tin đăng nhập cloud, khóa SSH và có cơ chế tồn tại ngay cả sau khi gỡ gói.",
+          "takeaways": [
+            "Kẻ tấn công đang nhắm có chủ đích vào các thư viện liên quan đến AI/LLM để thu hoạch API key và tài khoản cloud của lập trình viên.",
+            "Bắt buộc dùng lockfile có hash verification và công cụ quét dependency trong CI để chặn các bản phát hành bị chiếm quyền đột ngột."
+          ],
+          "why": "Cảnh báo thực tế cho bất kỳ kỹ sư nào đang xây dựng công cụ/agent bằng hệ sinh thái Python."
+        }
+      ]
+    },
+    {
+      "id": "fintech",
+      "name": "Fintech & Markets",
+      "color": "#047857",
+      "angle": "Biến động lớn từ dòng tiền Bitcoin của Mt. Gox, áp lực chính trị lên lãi suất Fed và xu hướng ngân hàng châu Á mở rộng quy mô lẫn nâng cấp bảo mật hậu lượng tử.",
+      "items": [
+        {
+          "id": "fin-mtgox-moves-1-66b-btc",
+          "title": "Mt. Gox dịch chuyển 1,66 tỷ USD Bitcoin sang ví mới sau 6 tháng im ắng",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896",
+          "tag": "CRYPTO · MARKET CATALYST",
+          "summary": "Các địa chỉ liên quan tới Mt. Gox vừa bất ngờ chuyển lượng Bitcoin trị giá khoảng 1,66 tỷ USD sang các ví mới chưa từng có lịch sử giao dịch sau 6 tháng không có động thái, làm dấy lên lo ngại về nguồn cung phân phối mới ra thị trường.",
+          "takeaways": [
+            "Những đợt luân chuyển quy mô tỷ USD từ Mt. Gox thường kích hoạt biến động mạnh về tâm lý và thanh khoản ngắn hạn trên thị trường crypto.",
+            "Trader và các hệ thống bot cần lưu ý quản trị rủi ro đòn bẩy trước khả năng xuất hiện các nhịp quét thanh khoản bất ngờ cuối năm."
+          ],
+          "why": "Tín hiệu on-chain cực lớn cần theo dõi sát nếu BigBoss đang theo dõi thị trường crypto hoặc vận hành chiến lược trading."
+        },
+        {
+          "id": "fin-trump-fed-rates-pressure",
+          "title": "Ông Trump gọi Fed là 'kẻ thù nguy hiểm nhất nước Mỹ', gia tăng sức ép hạ lãi suất",
+          "source": "CNBC Finance",
+          "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html",
+          "tag": "MACRO · INTEREST RATES",
+          "summary": "Tổng thống Mỹ Donald Trump tiếp tục công kích gay gắt Cục Dự trữ Liên bang (Fed) và kêu gọi mạnh mẽ việc cắt giảm lãi suất, làm nóng trở lại lo ngại về tính độc lập của ngân hàng trung ương Mỹ và lộ trình chính sách tiền tệ năm 2027.",
+          "takeaways": [
+            "Căng thẳng giữa Nhà Trắng và Fed tạo thêm biến số khó lường cho lợi suất trái phiếu Mỹ, tỷ giá USD và định giá tài sản rủi ro.",
+            "Diễn biến lãi suất USD tác động gián tiếp nhưng rõ rệt tới áp lực tỷ giá VND và mặt bằng lãi suất tại Việt Nam."
+          ],
+          "why": "Yếu tố vĩ mô cốt lõi chi phối đồng thời cả thị trường chứng khoán, crypto lẫn tỷ giá/lãi suất trong nước."
+        },
+        {
+          "id": "fin-south-korea-pqc-roadmap",
+          "title": "Hàn Quốc công bố lộ trình mật mã hậu lượng tử (PQC) cho ngành tài chính và crypto",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910",
+          "tag": "FINTECH · REGULATION",
+          "summary": "Ủy ban Dịch vụ Tài chính Hàn Quốc (FSC) công bố kế hoạch thành lập hội đồng công-tư vào tháng 1/2027 để xây dựng lộ trình và bộ hướng dẫn chuyển đổi sang mật mã hậu lượng tử cho toàn bộ ngành ngân hàng, tài chính và tiền mã hóa.",
+          "takeaways": [
+            "Hàn Quốc trở thành một trong những thị trường tài chính đầu tiên tại châu Á đặt khung thời gian cụ thể cho lộ trình PQC ở cấp cơ quan quản lý.",
+            "Xu hướng này sẽ sớm lan sang chuẩn tuân thủ của các ngân hàng số và tổ chức thanh toán trong khu vực."
+          ],
+          "why": "Rất liên quan tới góc nhìn dài hạn về bảo mật hệ thống ngân hàng số và hạ tầng fintech."
+        },
+        {
+          "id": "fin-japan-megabanks-india-credit",
+          "title": "Các ngân hàng lớn Nhật Bản rót hàng tỷ USD đặt cược vào làn sóng tín dụng tại Ấn Độ",
+          "source": "CNBC Economy",
+          "url": "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html",
+          "tag": "BANKING · ASIA MARKETS",
+          "summary": "Trong khi nhiều ngân hàng phương Tây tỏ ra thận trọng, các megabank Nhật Bản đang mạnh tay chi hàng tỷ USD để mua cổ phần và mở rộng hiện diện tại thị trường tín dụng tăng trưởng nhanh của Ấn Độ.",
+          "takeaways": [
+            "Dòng vốn ngân hàng châu Á đang dịch chuyển mạnh sang các thị trường mới nổi có quy mô dân số trẻ và tốc độ số hóa tài chính cao.",
+            "Cạnh tranh trong mảng tín dụng tiêu dùng và ngân hàng số khu vực châu Á - Thái Bình Dương tiếp tục nóng lên."
+          ],
+          "why": "Bức tranh dòng vốn và chiến lược mở rộng của các định chế tài chính lớn trong khu vực."
+        },
+        {
+          "id": "fin-nomura-sells-laser-digital",
+          "title": "Nomura bán công ty con crypto Laser Digital cho đối tác Anh do biên lợi nhuận thấp",
+          "source": "The Block",
+          "url": "https://www.theblock.co/news/business/2026-12-28-nomura-to-sell-crypto-subsidiary-laser-digital-457905",
+          "tag": "INSTITUTIONAL CRYPTO",
+          "summary": "Tập đoàn tài chính Nhật Bản Nomura lên kế hoạch bán lại đơn vị tài sản số Laser Digital cho một doanh nghiệp tại Anh vì hiệu quả sinh lời thấp, chuyển sang mô hình hợp tác thông qua đối tác Marex thay vì tự vận hành toàn bộ.",
+          "takeaways": [
+            "Cho thấy ngay cả các định chế tài chính lớn cũng đang siết chặt bài toán hiệu quả vốn (ROI) với các mảng kinh doanh crypto tự dựng.",
+            "Mô hình hợp tác hạ tầng/đối tác (partnership) đang được ưu tiên hơn so với việc gánh chi phí vận hành cố định quá lớn."
+          ],
+          "why": "Góc nhìn thực tế về tính bền vững mô hình kinh doanh trong mảng tài sản số tổ chức."
+        }
+      ]
+    },
+    {
+      "id": "vn-economy",
+      "name": "Kinh tế & BĐS TP.HCM",
+      "color": "#c83714",
+      "angle": "Chính sách nhà ở xã hội tại TP.HCM và quy định tồn kho 5 năm có nhiều chuyển động mới, trong khi lãi suất huy động cuối năm duy trì nền cao quanh 6%/năm.",
+      "items": [
+        {
+          "id": "vn-hcmc-social-housing-rent",
+          "title": "TP.HCM đề xuất nâng lợi nhuận định mức nhà ở xã hội lên 12–15%, dấy lên lo ngại tăng giá thuê",
+          "source": "Thanh Niên Kinh tế",
+          "url": "https://thanhnien.vn/lo-gia-thue-nha-o-xa-hoi-tang-18526122821094548.htm",
+          "tag": "TP.HCM · NHÀ Ở XÃ HỘI",
+          "summary": "TP.HCM đang lấy ý kiến dự thảo Nghị quyết trình HĐND TP trong tháng 1/2027, đề xuất nâng lợi nhuận định mức lên 15% với nhà ở xã hội cho thuê, 12% với phần bán/thuê mua và tăng tỷ lệ sàn thương mại lên tối đa 30% (so với mức 10% và 20% hiện hành).",
+          "takeaways": [
+            "Cơ chế ưu đãi mới nhằm thu hút doanh nghiệp tham gia xây dựng nguồn cung nhà ở xã hội vốn đang rất thiếu tại TP.HCM.",
+            "Tuy nhiên, việc nâng biên lợi nhuận định mức làm dấy lên lo ngại chi phí đầu vào sẽ đẩy giá thuê và giá bán vượt khỏi tầm với của nhóm thu nhập trung bình."
+          ],
+          "why": "Tin trực tiếp về chính sách nguồn cung nhà ở giá vừa túi tiền tại TP.HCM cho người mua ở thực."
+        },
+        {
+          "id": "vn-social-housing-5yr-commercial",
+          "title": "Nhà ở xã hội tồn kho sau 5 năm có thể được bán theo cơ chế thương mại",
+          "source": "VnExpress BĐS",
+          "url": "https://vnexpress.net/nha-o-xa-hoi-ton-kho-sau-5-nam-co-the-duoc-ban-theo-co-che-thuong-mai-5161114.html",
+          "tag": "LUẬT ĐẤT ĐAI · CHÍNH SÁCH",
+          "summary": "Quy định mới mở hướng cho phép các căn nhà ở xã hội đủ điều kiện bán nhưng không tiêu thụ hết sau 5 năm kể từ ngày mở bán được chuyển sang bán theo cơ chế nhà ở thương mại.",
+          "takeaways": [
+            "Giúp tháo gỡ bài toán chôn vốn cho chủ đầu tư ở những dự án nhà ở xã hội có vị trí xa trung tâm hoặc kén đối tượng mua.",
+            "Người mua cần lưu ý kỹ điều kiện pháp lý, nghĩa vụ tiền sử dụng đất và lịch sử chuyển đổi khi tiếp cận các sản phẩm loại này."
+          ],
+          "why": "Cập nhật chính sách quan trọng giúp hiểu rõ hơn cơ chế vận hành và pháp lý thị trường nhà ở."
+        },
+        {
+          "id": "vn-bank-deposit-rates-6pct",
+          "title": "Lãi suất ngân hàng cuối năm 2026: 20 ngân hàng niêm yết từ 6%/năm trở lên ở kỳ hạn 12 tháng",
+          "source": "CafeF Tài chính - NH",
+          "url": "https://cafef.vn/lai-suat-ngan-hang-28-12-tai-mb-vpbanktechcombank-sacombank-hdbank-agribank-vietcombank-bidv-vietinbank-188261228183153234.chn",
+          "tag": "LÃI SUẤT · TÀI CHÍNH CÁ NHÂN",
+          "summary": "Mặt bằng lãi suất huy động trực tuyến cuối năm duy trì ở mức cao với 20 ngân hàng niêm yết từ 6%/năm trở lên cho kỳ hạn 12 tháng, và mức cao nhất ở kỳ hạn 18 tháng chạm 7,1%/năm.",
+          "takeaways": [
+            "Lãi suất đầu vào giữ nền từ 6%/năm là chỉ báo quan trọng cho thấy lãi suất cho vay mua nhà thả nổi trong nửa đầu 2027 khó giảm sâu.",
+            "Người có kế hoạch vay mua nhà cần tính dư biên độ an toàn cho dòng tiền trả nợ sau khi hết giai đoạn ưu đãi."
+          ],
+          "why": "Liên quan trực tiếp tới bài toán tích lũy tiền gửi và tính toán phương án vay mua nhà của BigBoss."
+        },
+        {
+          "id": "vn-sbv-fx-swap-7days",
+          "title": "Vì sao Ngân hàng Nhà nước liên tục hoán đổi ngoại tệ nhưng rút ngắn kỳ hạn xuống chỉ còn 7 ngày?",
+          "source": "CafeF Tài chính - NH",
+          "url": "https://cafef.vn/vi-sao-ngan-hang-nha-nuoc-lien-tuc-hoan-doi-ngoai-te-nhung-ngay-cang-rut-ngan-ky-han-188261228093024213.chn",
+          "tag": "VĨ MÔ · TỶ GIÁ & LÃI SUẤT",
+          "summary": "Ngân hàng Nhà nước đã rút ngắn kỳ hạn các giao dịch hoán đổi ngoại tệ từ khoảng 6 tháng xuống còn 7 ngày nhằm bơm thanh khoản VND đúng thời điểm cao điểm cuối năm, hạ nhiệt lãi suất liên ngân hàng mà vẫn giữ quyền chủ động bảo vệ tỷ giá.",
+          "takeaways": [
+            "Việc dùng kỳ hạn ngắn 7 ngày cho thấy nhà điều hành đang giữ kỷ luật tiền tệ rất chặt, tránh bơm thanh khoản dư thừa kéo dài gây áp lực lên tỷ giá và lạm phát.",
+            "Cung tiền và lãi suất trong giai đoạn chuyển giao sang 2027 sẽ tiếp tục được điều tiết linh hoạt nhưng thận trọng."
+          ],
+          "why": "Giúp nắm nhanh sức khỏe thanh khoản hệ thống ngân hàng và xu hướng lãi suất trong nước."
+        },
+        {
+          "id": "vn-etax-mobile-land-tax-bug",
+          "title": "Bộ Tài chính lý giải việc người dân đã nộp thuế đất nhưng eTax Mobile vẫn báo nợ",
+          "source": "CafeF BĐS",
+          "url": "https://cafef.vn/bo-tai-chinh-ly-giai-viec-nguoi-dan-da-nop-thue-dat-nhung-etax-mobile-van-bao-no-188261228195551736.chn",
+          "tag": "THUẾ ĐẤT · PHÁP LÝ BĐS",
+          "summary": "Bộ Tài chính giải thích nguyên nhân dẫn đến tình trạng nhiều người dân đã hoàn thành nghĩa vụ thuế sử dụng đất phi nông nghiệp nhưng ứng dụng eTax Mobile vẫn hiển thị khoản nợ, đồng thời công bố hướng chuẩn hóa và đối soát dữ liệu để khắc phục.",
+          "takeaways": [
+            "Sai lệch chủ yếu đến từ quá trình đồng bộ dữ liệu cũ giữa cơ quan thuế địa phương và hệ thống định danh điện tử.",
+            "Người sở hữu hoặc chuẩn bị giao dịch nhà đất nên giữ biên lai nộp thuế và kiểm tra sớm trên eTax Mobile để tránh ách tắc khi làm thủ tục sang tên."
+          ],
+          "why": "Thông tin thực tế rất hữu ích khi kiểm tra nghĩa vụ tài chính và pháp lý nhà đất."
+        }
+      ]
+    }
+  ]
+}
